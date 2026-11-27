@@ -108,9 +108,21 @@ async function loadPackages() {
   const pk = await api('/api/packages');
   const sel = $('#pkg');
   if (!pk.length) { $('#list').innerHTML = '<div class="empty">No package has a claims.json yet.</div>'; return; }
-  sel.innerHTML = pk.map(p => `<option value="${esc(p.pkg)}">${esc(p.pkg)} (${p.counts.pending} pending)</option>`).join('');
+  // Only packages with open claims (pending or rejected) are listed, plus one asked for by name.
+  // An unknown name is an error, never a silent fallback to another package (Nov 27, 2026).
   const want = new URLSearchParams(location.search).get('pkg');
-  sel.value = (want && pk.some(p => p.pkg === want)) ? want : (pk.find(p => p.counts.pending) || pk[0]).pkg;
+  const isOpen = p => p.counts.pending || p.counts.rejected;
+  const shown = pk.filter(p => isOpen(p) || p.pkg === want);
+  if (want && !pk.some(p => p.pkg === want)) {
+    const names = pk.filter(isOpen).map(p => p.pkg).join(', ') || 'none';
+    $('#list').innerHTML = `<div class="empty">No package named "${esc(want)}". Packages with open claims: ${esc(names)}.</div>`;
+    sel.innerHTML = '<option value="">choose a package</option>' + shown.map(p => `<option value="${esc(p.pkg)}">${esc(p.pkg)} (${p.counts.pending} pending)</option>`).join('');
+    sel.value = '';
+    return;
+  }
+  if (!shown.length) { $('#list').innerHTML = '<div class="empty">No package has open claims.</div>'; return; }
+  sel.innerHTML = shown.map(p => `<option value="${esc(p.pkg)}">${esc(p.pkg)} (${p.counts.pending} pending)</option>`).join('');
+  sel.value = want || shown[0].pkg;
   await openPkg(sel.value);
 }
 async function openPkg(pkg, keepActive) {
@@ -257,7 +269,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'u' && state.active) doAct(state.active, 'reset');
   else if (k === 'e' && state.active && (cl[i].locations || []).length) { e.preventDefault(); doAct(state.active, 'edit', 0); }
 });
-$('#pkg').addEventListener('change', e => { state.file = null; history.replaceState(null, '', '?pkg=' + e.target.value); openPkg(e.target.value); });
+$('#pkg').addEventListener('change', e => { if (!e.target.value) return; state.file = null; history.replaceState(null, '', '?pkg=' + e.target.value); openPkg(e.target.value); });
 $('#approveAll').addEventListener('click', async () => {
   const b = $('#approveAll');
   if (!b.dataset.armed) {

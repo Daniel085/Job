@@ -56,7 +56,10 @@ All resume HTML files follow a 2-page print-optimized format with CSS page break
 1. Read `applications/generic/resume-designed.html` as the base template (the user builds it once from `examples/applications/northwind-platform-pm/resume-northwind-platform-pm.html`)
 2. Read target job requirements from `jobs/descriptions/` or the job posting URL
 3. Read `Profile.md` for relevant experience matching job requirements
-4. Customize the "Professional Summary" and the most recent role's description to the posting; reorder bullets so the matching evidence comes first
+4. Read `docs/Writing-Style.md` and run `python3 -I scripts/style-examples.py` to see the user's latest wording edits. Then customize the summary and bullets to the posting, to this formula:
+   - Every bullet opens with a true past-tense verb at the weakest tier the evidence supports, carries one accomplishment in about 20 words, and ends on the result where Profile.md has one. Never invent a number.
+   - Keep the summary under about 80 words.
+   - Order bullets for the posting, and list the posting's terms the record cannot back as interview questions.
 5. Keep the `<style>` block; it carries the page-break rules
 6. Render with `scripts/build-resume.sh <html> <pdf>`, which fails if the result is not exactly 2 pages
 7. Save as `applications/{company-role}/resume-{company-role}.html`, next to the cover letter, PDFs, and `application-checklist.md` for that role
@@ -74,6 +77,8 @@ Tailored cover letters live in `applications/{company-role}/cover-letter-{compan
 5. One-line close on availability: "I am available now and would welcome a conversation about [where to start]."
 
 Target length: 60% of a first draft. Build the PDF with `scripts/build-letter.sh <letter.md> <out.pdf>`.
+
+Voice, the gap paragraph, and the close follow `docs/Writing-Style.md`; read it and the output of `python3 -I scripts/style-examples.py` before drafting.
 
 Every new package lists its claims (anything inferred, combined, or newly worded) in `applications/{company-role}/claims.json`, with the exact text and file for every place a claim appears, and the checklist's "Claims to confirm" heading carries `<!-- claims:start -->` / `<!-- claims:end -->` markers. The user approves, edits, or rejects each claim in the claims review tool (below); the PDFs are rendered only once nothing is pending. See `examples/applications/northwind-platform-pm/claims.json`.
 
@@ -418,6 +423,8 @@ Proceed with these updates? (Yes/No)
 ### Scripts (`scripts/`)
 - `sweep-boards.py` - Sweeps Greenhouse, Ashby, and Lever boards for postings with matching titles: `--preset pm` (default), `--preset gtm` (sales, revenue, growth, commercial, customer success, partnerships leadership), or `--titles REGEX`; edit the slug lists. Standard library only.
 - `lint-claims.sh` - Greps application materials for phrases that have already been corrected once (add your own patterns)
+- `lint-style.sh` - Greps application materials for phrasing that reads as machine-written (`docs/Writing-Style.md`)
+- `style-examples.py` - Prints the user's own wording edits from every package's `claims.json`, newest first; read before drafting
 - `build-resume.sh` - Renders a resume HTML to PDF with headless Chrome and fails if it is not two pages
 - `build-letter.sh` - Renders a cover letter Markdown file to a one-page PDF (headless Chrome; no pandoc)
 - `render.py` - The renderer behind both build scripts and the review page: stages files in a temp dir, prints with Chrome (through LaunchServices on macOS), checks page counts
@@ -470,7 +477,7 @@ The most common error in AI-drafted materials is attributing what a **product** 
 3. **Never upgrade a verb while tailoring.** "Led" in Profile.md does not become "built from scratch" in a cover letter. Reuse the Profile.md phrasing or quote it.
 4. **Public product facts stay product facts.** "The platform applies consent before an agent acts" is fine. "The candidate designed consent enforcement" is not, unless Profile.md says so.
 5. **Every new material has its claims listed for review** in `claims.json` (and the checklist), and Profile.md is updated only after the user confirms. Do not render final PDFs while claims are pending.
-6. **Run `scripts/lint-claims.sh` before sending or committing** application materials. Add a pattern every time a correction lands.
+6. **Run `scripts/lint-claims.sh` and `scripts/lint-style.sh` before sending or committing** application materials. Add a pattern every time a correction lands.
 7. **Inherited text is not verified text.** Lines from an old resume carry the same risk as new inferences. When a line is challenged, fix it everywhere it appears.
 8. **Management claims are exact.** "Mentored" or "onboarded" is not "managed." When a posting asks for people management and the record has none, the letter says so.
 9. **Never name a company's customers or partners in external material** unless the user confirms they are public and approves. Say "launch partners" or "enterprise customers."

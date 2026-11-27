@@ -23,7 +23,7 @@ All three systems put the whole application on one page, so there is one review 
 - **The user does:** resume and letter upload (the pane has no file-upload tool); voluntary disclosures (gender, race, veteran, disability, sexual orientation, pronouns); consent, privacy, attestation, and acknowledgment boxes; export-control and residency questions until the profile has an approved answer; anything company-specific with no approved answer.
 - **Never overwrite** a field that already has a value. The helper refuses; report it instead. The user may have typed there.
 - **Find controls by label or name, never by DOM position.** A Workday run once lost a work entry to a guessed `querySelector('button')`.
-- **Location and current company:** fill them only from approved values in `application-profile.json`; otherwise leave them for the user.
+- **Location and current company:** fill them only from approved values in `application-profile.json`; otherwise leave them for the user. Where a form asks for the "current or most recent" company and title and the user is between roles, use the first `work_history` entry.
 - Desired salary: leave blank when optional. If required, ask the user.
 
 ## The helper
@@ -117,6 +117,7 @@ Greenhouse's Country, Location, and yes/no questions, and Ashby's location and "
 - Every other field has a random id, so match it by label: Legal First Name, Legal Last Name, Phone Number, LinkedIn Profile, GitHub Profile, Other Website.
 - Work-authorization questions are radio groups; use `__ats.radio`.
 - Interview-recording consent ("consent to be recorded" / "Opt out") is the user's.
+- From the first real Ashby run (November 2026): `__ats.fill` held on name, email, LinkedIn, and phone. Some yes/no questions are two buttons, not radios: click them by coordinate from a screenshot. Location can be a country list rather than a city search. A required mailing address is the user's. After the resume upload, check that Ashby's resume parsing has not overwritten filled fields.
 
 **Lever** (`jobs.lever.co/.../apply`):
 - Plain HTML with stable names: `name` (full name), `email`, `phone`, `location`, `org` (current company), `urls[LinkedIn]`, `urls[GitHub]`, `urls[Portfolio]`, `urls[Other]`.

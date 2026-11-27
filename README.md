@@ -71,6 +71,7 @@ This repository is the public template. Your search lives in your own **private*
 | Use LinkedIn without getting your account restricted | [`docs/LinkedIn-Workflow.md`](docs/LinkedIn-Workflow.md) |
 | Find referral paths | [`docs/Network-Lead-Research.md`](docs/Network-Lead-Research.md) |
 | Understand form filling and the autofill tools we rejected | [`docs/Form-Fill-Design.md`](docs/Form-Fill-Design.md) |
+| Make drafts sound like you | [`docs/Writing-Style.md`](docs/Writing-Style.md) |
 | See the rules Claude follows | [`CLAUDE.md`](CLAUDE.md) |
 | See a complete package for a fictional candidate | [`examples/`](examples/) |
 
@@ -350,6 +351,8 @@ Run scripts from the repository root. Scripts that use Chrome, Docker, or the ne
 | `scripts/build-resume.sh in.html out.pdf` | Render a resume; fails unless two pages |
 | `scripts/build-letter.sh in.md out.pdf` | Render a letter; fails unless one page |
 | `scripts/lint-claims.sh [files]` | Check for corrected phrases; exits 1 on a hit |
+| `scripts/lint-style.sh [files]` | Check for phrasing that reads as machine-written; exits 1 on a hit |
+| `python3 -I scripts/style-examples.py [N]` | Your own wording edits, newest first: the reference for tone |
 
 ---
 
@@ -389,6 +392,8 @@ scripts/
   build-resume.sh            two-page resume render
   build-letter.sh            one-page letter render
   lint-claims.sh             corrected-phrase linter
+  lint-style.sh              machine-written-phrasing linter
+  style-examples.py          your wording edits, the reference for tone
 
 .claude/
   launch.json                attaches the desktop browser pane to the review page

@@ -63,6 +63,9 @@ The contact header uses single line breaks; `scripts/build-letter.sh` keeps them
 - No "mentored" dressed as "managed," and no "managed" when the record says "mentored."
 - Strip phrasing that reads as machine-written before sending: "the shape of," "it's not X, it's Y," "I should say plainly," rhetorical triplets, and a closing line that restates the posting back at the company.
 
+- Name what would be new in one plain sentence, then the nearest true experience. No apology.
+- Close on one sentence about what you would do first, with customers or users as the subject, then the availability line. More in `docs/Writing-Style.md`.
+
 ## Length and tone
 
 Three hundred to three hundred fifty words. Short declarative sentences. First person, active voice, no superlatives. The reader is a hiring manager or recruiter skimming thirty of these; the letter should give them the one thing they need to decide to call you, and no reason to doubt it.

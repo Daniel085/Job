@@ -115,6 +115,14 @@ After every run, the roles that fell short go in a table under the run's heading
 
 One line per role, with the reason stated as the posting's requirement against the record. A role can move out of this table later: when a pay rule changes, when the candidate opens a location, or when the posting is reissued at a different level. Re-score it under the new rule and say so.
 
+## Screened-out roles
+
+A pass drops many product titles before scoring: hybrid or in-office only, below the level sought, a pay band under the floor, not a product management role, or posted more than 60 days ago. Log every one of them, so a later question ("didn't we see a role at that company?") has an answer in the files.
+
+- In `jobs/Similar-Job-Postings.md`, under the run's heading, one line: **Screened out before scoring (N):** Company, title (reason); Company, title (reason); ... Reasons are short: `hybrid`, `in-office`, `below level`, `pay under floor`, `not PM`, `stale`, `non-US`.
+- If you keep `jobs/pipeline.csv`, add one row each with stage `screened_out`, no score, the pass date, the source, pay and location if known, the link, and the reason in the notes. Skip a role already in the file (match on link or company and title). Count these rows as "postings seen," not as roles evaluated.
+- Interns, and titles that only contain "product" (product marketing, design, analyst, operations), are not logged: the sweep script drops them by title already.
+
 ## Keeping the tracker
 
 - The status block at the top lists what is submitted and awaiting a response, what is prepared and not yet submitted, what is waiting on the candidate, and when the next sweep is due. Update it on every change; it is what the candidate reads first.

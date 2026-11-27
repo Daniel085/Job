@@ -33,6 +33,7 @@ Use `linkedin.com/jobs/search/?keywords=...` with location and remote filters se
 ## Record
 
 - Add a dated section to `jobs/Similar-Job-Postings.md`: full entries at 75 or above, a below-threshold table for the rest, one line each for roles already tracked. Include the LinkedIn job id in every link so the next pull de-duplicates.
+- Log every posting dropped before scoring (hybrid, in-office, below level, pay under floor, stale) as a "Screened out before scoring" line in the run's section, as described in `docs/AI-Assistant-Job-Search.md` (Screened-out roles).
 - Save descriptions worth keeping to `jobs/descriptions/`.
 - Update the status block and the "Last Updated" line. Commit with a message naming the date and the count of new roles.
 
