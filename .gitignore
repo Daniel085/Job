@@ -6,3 +6,7 @@ __pycache__/
 setup/inputs/resume.*
 setup/inputs/linkedin-profile.txt
 setup/inputs/additional-info.txt
+
+# LinkedIn data exports name other people; never commit them
+Connections.csv
+*LinkedInDataExport*

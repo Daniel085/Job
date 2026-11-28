@@ -344,6 +344,8 @@ Run scripts from the repository root. Scripts that use Chrome, Docker, or the ne
 | Command | What it does |
 |---|---|
 | `python3 -I scripts/sweep-boards.py out.json` | Sweeps the Greenhouse, Ashby, and Lever boards listed in the script |
+| `python3 -I scripts/contact-companies.py Connections.csv out.json` | Job boards at the companies your LinkedIn connections work at, with senior product roles listed |
+| `python3 -I scripts/workday-search.py tenant:wdN:site ...` | Title search on large employers' Workday career sites |
 | `python3 -I scripts/mobius-search.py out.json` | Weekly MobiusEngine pull: senior remote PM titles, US, last 7 days (`--days`, `--max-jobs`, `--count-only`) |
 | `python3 -I scripts/linkedin-reconcile.py ids.txt` | Which LinkedIn job ids are already in the tracker |
 | `python3 -I scripts/form-questions.py <url> applications/<pkg>` | Greenhouse form pre-flight |
@@ -383,6 +385,8 @@ interviews/                  resume-interview notes (private)
 
 scripts/
   sweep-boards.py            board sweep (Greenhouse, Ashby, Lever)
+  contact-companies.py       boards at your connections' companies
+  workday-search.py          Workday career-site title search
   mobius-search.py           MobiusEngine weekly pull
   treg-sandbox/              Dockerfile for the Treg CLI sandbox
   linkedin-reconcile.py      LinkedIn ids against the tracker

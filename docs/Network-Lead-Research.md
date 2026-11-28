@@ -30,6 +30,19 @@ Both files name real people. They stay off any public branch, or the names are r
 - Short. Lead with a concrete hook: their post, a shared employer, a real overlap. One ask per message.
 - Separate facts from inferences in the lead write-up, so the candidate knows which parts rest on a LinkedIn highlight and which on a guess.
 
+## Companies your contacts work at
+
+The boards worth sweeping are often the ones where you already know someone. LinkedIn's data export lists every connection's current company, so one pass can check them all.
+
+1. **Request the export.** On LinkedIn: Me, Settings & Privacy, Data privacy, Get a copy of your data. Choose "Want something in particular?", tick Connections, and request the archive. The email with the download link usually arrives within about ten minutes. The file you need is `Connections.csv` inside the zip.
+2. **Keep it out of this repository.** It holds other people's names and email addresses. Leave it in Downloads or a scratch folder and pass its path to the script. On a Mac, Claude Code's sandbox cannot read the Downloads folder; copy the zip somewhere it can read (Claude can run the copy in the app's Terminal panel), then unzip it there.
+3. **Run the sweep.** `python3 -I scripts/contact-companies.py <path>/Connections.csv <scratch>/contact-companies.json`. It counts connections per company (names are never written), guesses each company's board on Greenhouse, Ashby, and Lever, skips boards the standing sweep already covers, and lists senior product roles in the US or remote. Change the filters with `--titles` and `--locations`.
+4. **Check large employers on Workday.** Big companies run their own career sites. For the ones on Workday, `python3 -I scripts/workday-search.py tenant:wdN:site ...` searches by title (read the three parts from the careers page's address bar). Companies on other systems (Google, Meta, Apple, Microsoft, Amazon) need their own sites in the browser.
+5. **Score and record as usual.** Read every match on the employer's posting first: a slug guessed from a generic word can land on the wrong company's board. Score with `docs/AI-Assistant-Job-Search.md`, log screened-out roles, and add useful new boards to `scripts/sweep-boards.py` so the weekly sweep covers them from then on.
+6. **Save the company list** (company and connection count only, no names) to `network/`, which stays private like the rest of that folder.
+
+Each company row in the output shows how many connections work there, so a role found this way comes with a referral path to check (see Method above).
+
 ## Browser notes
 
 - Never navigate a tab that holds an unsaved draft; LinkedIn does not save post drafts. Open a separate tab for research and confirm its tab id before using it.

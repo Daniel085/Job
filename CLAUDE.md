@@ -429,6 +429,8 @@ Proceed with these updates? (Yes/No)
 - `build-letter.sh` - Renders a cover letter Markdown file to a one-page PDF (headless Chrome; no pandoc)
 - `render.py` - The renderer behind both build scripts and the review page: stages files in a temp dir, prints with Chrome (through LaunchServices on macOS), checks page counts
 - `claims-review/` - Local web app for approving or editing claims in context, checking line breaks, and rendering both PDFs (see Claims Review Tool)
+- `contact-companies.py Connections.csv out.json` - Checks Greenhouse, Ashby, and Lever boards at every company in a LinkedIn connections export and lists senior product roles (`docs/Network-Lead-Research.md`, "Companies your contacts work at")
+- `workday-search.py tenant:wdN:site ...` - Searches large employers' Workday career sites by title
 - `mobius-search.py out.json` - Weekly pull of senior remote PM postings from MobiusEngine Jobs Data (Workday, iCIMS, and about 30 other systems), through the Treg CLI in the Docker sandbox in `treg-sandbox/` (build and sign-in steps in its Dockerfile). Paid per job from your own balance; output is licensed for personal use only. See `docs/AI-Assistant-Job-Search.md`
 - `form-questions.py <greenhouse-job-url> applications/{pkg}` - Reads a Greenhouse form's questions through the public board API and drafts `form-answers.md` (PROFILE / DRAFT / USER owners) before you apply. See `docs/Form-Fill-Design.md`
 
