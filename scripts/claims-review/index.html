@@ -229,7 +229,9 @@ function checkWraps() {
     ? `Line breaks: ${found.length} to look at<ul>${found.map(x => '<li>' + esc(x) + '</li>').join('')}</ul>`
     : 'Line breaks: no stranded words or wrapped headers';
 }
-$('#frame').addEventListener('load', () => setTimeout(checkWraps, 300));
+// The frame can reload (after an approve) with an older claim in its URL while select() has already moved on,
+// and a message posted to a loading frame is lost. Re-send the current claim whenever the frame finishes loading.
+$('#frame').addEventListener('load', () => { highlight(); setTimeout(checkWraps, 300); });
 function highlight() { $('#frame').contentWindow && $('#frame').contentWindow.postMessage({ activate: state.active }, '*'); }
 window.addEventListener('message', e => { if (e.data && e.data.claim) select(e.data.claim); });
 
