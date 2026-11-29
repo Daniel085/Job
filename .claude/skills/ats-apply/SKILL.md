@@ -124,6 +124,16 @@ Greenhouse's Country, Location, and yes/no questions, and Ashby's location and "
 - Custom questions are `cards[<uuid>][field<n>]`.
 - EEO questions are native selects (`eeo[gender]`, `eeo[race]`, `eeo[veteran]`). Protected; never touched.
 
+**Phenom** (company career sites on Phenom People, for example `careers.<company>.com/us/en/apply?jobSeqNo=...`; first run November 2026). Not one page: My information, My experience, Application questions, Voluntary disclosures, Self Identify, Review, then Submit. No sign-in. Stop for the user before each Next, as on Workday.
+- The user uploads the resume first; Phenom parses it into the form. Check the parse. On the first run it wrote an all-caps surname in the wrong case, left the most recent job marked "I currently work here," ran each job's bullets into one line, and left education blank. The resume template's parse fixes (`templates/resume-template-guide.md`, "ATS can't parse my resume") address the first, third, and fourth.
+- Native selects ignore values set from script: they read back, then revert. Use `form_input` by ref for every select and text field. Radios: click the label by coordinate from a screenshot.
+- "How did you hear" loads a dependent, required "Source" list only after a real change event, and the list depends on the answer (job boards under Third Party Job Board, the company's own site under Career Site). Ask the user which to pick if their source is not listed.
+- Experience takes five entries at most, with no add button; older roles live on the attached resume. End dates are a month picker: set the date with `form_input`, then click the month in the picker.
+- School is a type-ahead that matches the institution's list spelling ("University of California-San Diego"): type a short distinctive part and pick from the list. Field of study is a fixed list; leave it blank if the major is missing. Remove an empty extra education entry, since its School field is required.
+- The cover letter goes under "Additional attachments" (the user uploads). Websites: one "+Add Website" per URL.
+- A feedback pop-up appears mid-form and can overlap the "previously employed" radios; one click meant for its close button changed that answer. Re-read it before the first Next.
+- Application questions can include an employer-agreement question (non-compete or similar), a public-official referral question, and a government-employment question for the applicant or family. All three are the user's. Review does not display the Application questions section.
+
 ## Standard fill, from the profile
 
 | Field | Value source | Greenhouse | Ashby | Lever |

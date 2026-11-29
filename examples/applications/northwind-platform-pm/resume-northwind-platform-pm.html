@@ -57,7 +57,10 @@
       margin-bottom: 10px;
     }
     h1 {
-      font-size: 26px;
+      /* Small caps look capitalized but keep the name's own case in the text layer; uppercase
+         text makes parsers guess ("O'rorke"). Write the name in normal case below. */
+      font-variant-caps: all-small-caps;
+      font-size: 32px;
       font-weight: 600;
       color: #1a365d;
       letter-spacing: 0.5px;
@@ -143,8 +146,18 @@
       font-size: 10px;
     }
     ul {
-      margin-left: 15px;
+      margin-left: 4px;
       color: #4a5568;
+      list-style: none;
+    }
+    /* The bullet is generated content, not a list marker, so it lands in the PDF's text layer.
+       ATS parsers split on it; with list markers they can run a job's bullets into one paragraph. */
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+    }
+    li::before {
+      content: "\2022\00a0";
     }
     li {
       margin-bottom: 2px;
@@ -153,6 +166,10 @@
       font-weight: 600;
       color: #1a365d;
       font-size: 10.5px;
+    }
+    .edu-degree {
+      color: #4a5568;
+      font-size: 10px;
     }
     .edu-details {
       color: #718096;
@@ -178,7 +195,7 @@
 </head>
 <body>
   <header>
-    <h1>JORDAN AVERY</h1>
+    <h1>Jordan Avery</h1>
     <div class="contact-info">
       555-010-0199 <span>|</span>
       <a href="mailto:jordan.avery@example.com">jordan.avery@example.com</a> <span>|</span>
@@ -267,7 +284,12 @@
 
   <section>
     <h2>Education</h2>
-    <div class="cert-item"><span class="edu-school">University of Oregon</span> — B.A. Economics <span class="edu-details">(2014)</span></div>
+    <!-- One line each for school, degree, and details, so ATS parsers read the degree. -->
+    <div class="education-item">
+      <div class="edu-school">University of Oregon</div>
+      <div class="edu-degree">Bachelor of Arts (B.A.), Economics</div>
+      <div class="edu-details">2014</div>
+    </div>
   </section>
 </body>
 </html>

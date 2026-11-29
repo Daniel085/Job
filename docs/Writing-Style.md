@@ -37,6 +37,8 @@ Before drafting, run `python3 -I scripts/style-examples.py` and read your latest
 ## Resumes
 
 - Bullet formula: a true past-tense verb at the weakest supported tier, one accomplishment, about 20 words, ending on the result where the profile has one. Never invent a number.
+- **Use the posting's own words where the record backs them.** Some applicant-tracking systems (Workday, iCIMS, Phenom's AI match) rank applicants partly on whether the posting's terms appear. While tailoring, list the posting's key terms; where Profile.md supports one, use the posting's exact word ("authorization" for an OAuth access model you documented, "event-driven" for webhooks you shipped). A term the record cannot back stays out and goes on the checklist as an interview question. New wording is a claim, as always. No keyword lists.
+- **Keep the template's parse fixes:** bullets as `li::before` content, the name in normal case shown in small caps, education one line each for school, degree, and details (see `templates/resume-template-guide.md`).
 - **No bullet whose last line holds only one or two words.** The claims review's "Line breaks" panel flags them; trim a word or two.
 - Summary under about 80 words, in sentences that flow into each other rather than a list of facts joined by periods.
 

@@ -41,7 +41,7 @@ Claude will:
 ### 1. Header Section
 **Replace:**
 ```html
-<h1>JORDAN AVERY</h1>
+<h1>Jordan Avery</h1>
 <div class="contact-info">
   555-010-0199 <span>|</span>
   <a href="mailto:jordan.avery@example.com">jordan.avery@example.com</a> <span>|</span>
@@ -52,7 +52,7 @@ Claude will:
 
 **With:**
 ```html
-<h1>[Your Name]</h1>
+<h1>[Your Name]</h1> <!-- normal case; the CSS shows it in small caps -->
 <div class="contact-info">
   <a href="mailto:[your.email@example.com]">[your.email@example.com]</a>
   <span>•</span>
@@ -138,12 +138,12 @@ The example resume has no Technical Skills grid. For product managers a skills g
 **Replace:**
 ```html
 <div class="education-item">
-  <div class="degree-info">
-    <span class="degree">[Degree]</span> — <span class="school">[University]</span>
-  </div>
-  <div>[Department/Major]</div>
+  <div class="edu-school">[University]</div>
+  <div class="edu-degree">[Degree], [Major]</div>
+  <div class="edu-details">[Honors, coursework, or year]</div>
 </div>
 ```
+One line each for school, degree, and details. A one-line "School — Degree" entry left the education section blank in at least one applicant-tracking parser (Phenom, November 2026).
 
 ---
 
@@ -298,7 +298,11 @@ A: Remove content or reduce font size. Target ~280-320 words per page.
 A: Ensure "Background graphics" enabled in print settings.
 
 **Q: ATS can't parse my resume**
-A: Don't modify the HTML structure. The semantic tags (header, section, h1, h2, ul, li) are ATS-friendly.
+A: Don't modify the HTML structure. The semantic tags (header, section, h1, h2, ul, li) are ATS-friendly. Three details in the CSS matter to parsers, found when a Phenom career site misread an earlier version (November 2026):
+- Bullets are drawn with `li::before` content, not list markers, so a "•" lands in the PDF's text and parsers can split one bullet from the next.
+- The name is written in normal case and shown in small caps (`font-variant-caps: all-small-caps`). `text-transform: uppercase` puts capitals in the PDF text, and parsers then guess the case ("O'rorke").
+- Education is one line each for school, degree, and details.
+To check, extract the PDF's text (any PDF-to-text tool) and read it top to bottom as a parser would.
 
 **Q: How do I add a new job?**
 A: Copy an existing `<div class="job">...</div>` block and replace content.
