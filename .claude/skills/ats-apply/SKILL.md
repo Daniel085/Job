@@ -118,6 +118,7 @@ Greenhouse's Country, Location, and yes/no questions, and Ashby's location and "
 - Work-authorization questions are radio groups; use `__ats.radio`.
 - Interview-recording consent ("consent to be recorded" / "Opt out") is the user's.
 - From the first real Ashby run (November 2026): `__ats.fill` held on name, email, LinkedIn, and phone. Some yes/no questions are two buttons, not radios: click them by coordinate from a screenshot. Location can be a country list rather than a city search. A required mailing address is the user's. After the resume upload, check that Ashby's resume parsing has not overwritten filled fields.
+- From Ashby's own product-manager form (November 2026): `__ats.fill` held on name, email, LinkedIn, and three long textareas. The location picker accepts a small town name and lists it as "City, State, United States"; pick that entry. The sponsorship Yes/No buttons are clicked by coordinate. Choosing a product-area radio can open a new required follow-up question below it; that question is the candidate's to answer, so list it in the report and leave it.
 
 **Lever** (`jobs.lever.co/.../apply`):
 - Plain HTML with stable names: `name` (full name), `email`, `phone`, `location`, `org` (current company), `urls[LinkedIn]`, `urls[GitHub]`, `urls[Portfolio]`, `urls[Other]`.

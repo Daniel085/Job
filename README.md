@@ -72,6 +72,7 @@ This repository is the public template. Your search lives in your own **private*
 | Find referral paths | [`docs/Network-Lead-Research.md`](docs/Network-Lead-Research.md) |
 | Understand form filling and the autofill tools we rejected | [`docs/Form-Fill-Design.md`](docs/Form-Fill-Design.md) |
 | Make drafts sound like you | [`docs/Writing-Style.md`](docs/Writing-Style.md) |
+| Decide what LinkedIn Premium is worth to you | [`docs/Premium-Features-Plan.md`](docs/Premium-Features-Plan.md) |
 | See the rules Claude follows | [`CLAUDE.md`](CLAUDE.md) |
 | See a complete package for a fictional candidate | [`examples/`](examples/) |
 

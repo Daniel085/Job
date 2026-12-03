@@ -78,6 +78,19 @@ Good seeds are postings you would apply to today, at the level you are targeting
 - Aggregator boards for companies on other applicant-tracking systems
 - Web search queries built from the pattern: [list the five to ten queries used]
 
+To widen the sweep into a new industry, add a slice of boards to the slug lists in `scripts/sweep-boards.py`, for example a healthcare slice. Check that each slug answers on the public Greenhouse, Ashby, or Lever API before adding it; companies on Workday go to `scripts/workday-search.py` instead. Note the slice and the date here.
+
+## Standing searches (LinkedIn)
+
+The keyword searches run on LinkedIn with each sweep, kept here so they live in one place instead of in dated tracker notes. Each runs with the location set to United States, the remote filter on, and the date filter at the past 14 days, as `docs/LinkedIn-Workflow.md` describes. Edit the list when the pattern above changes, and log each run under Re-runs.
+
+1. "[title from the pattern] [main surface]", for example "Staff Product Manager API"
+2. "[title] [second surface]", for example "Principal Product Manager platform"
+3. "[title] [domain]", for example "Senior Product Manager payments"
+4. "[adjacent title] [main surface]", for example "Group Product Manager developer"
+5. [optional: a search for one industry slice]
+6. [optional: a search for a skill the seeds share]
+
 ## Re-runs
 
 | Date | Filters | Sources | Result |

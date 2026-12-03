@@ -419,6 +419,7 @@ Proceed with these updates? (Yes/No)
 - `Claude-User-Guide.md` - User guide for working with Claude Code
 - `LinkedIn-Workflow.md` - Pulling the LinkedIn tracker and searches, and recording them
 - `Network-Lead-Research.md` - Finding and ranking referral paths in the user's network
+- `Premium-Features-Plan.md` - Which LinkedIn Premium Career features the repository covers, which can be built from public data, and a build order (plan only; nothing built)
 
 ### Scripts (`scripts/`)
 - `sweep-boards.py` - Sweeps Greenhouse, Ashby, and Lever boards for postings with matching titles: `--preset pm` (default), `--preset gtm` (sales, revenue, growth, commercial, customer success, partnerships leadership), or `--titles REGEX`; edit the slug lists. Standard library only.
