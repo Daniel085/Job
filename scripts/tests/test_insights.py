@@ -121,6 +121,17 @@ class Funnel(unittest.TestCase):
         self.assertTrue(page.startswith("<!DOCTYPE html>"))
         self.assertIn("<svg", page)
 
+    def test_closed_without_application_is_not_applied(self):
+        head = open(os.path.join(ROOT, "templates", "pipeline-template.csv")).read().strip()
+        rows = ["a,Acme,PM,80,closed,2026-01-01,,,sweep,,,,yes,no,,,,",
+                "b,Bolt,PM,80,closed,2026-01-01,2026-01-03,,sweep,,,,yes,no,,,,"]
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "pipeline.csv")
+            with open(p, "w") as f:
+                f.write(head + "\n" + "\n".join(rows) + "\n")
+            md = run("funnel.py", "--pipeline", p, "--outreach", os.path.join(tmp, "none.csv"))
+        self.assertIn("| Applied | 1 |", md)
+
 
 class GapStudy(unittest.TestCase):
     def test_example(self):

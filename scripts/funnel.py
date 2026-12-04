@@ -10,7 +10,8 @@ Prints Markdown tables; --html also writes a self-contained page with bar charts
 
 Inputs (headers in templates/pipeline-template.csv and templates/outreach-template.csv):
   pipeline.csv   one row per role seen. Stages: screened_out, not_pursued, prepared, applied, screen,
-                 interview, offer, rejected, closed (the posting closed with no answer), withdrawn.
+                 interview, offer, rejected, closed (the posting closed with no answer;
+                 counted as applied only when applied_date is set), withdrawn.
                  Set stage to the furthest point reached and outcome_date to the date of the first
                  answer (screen invitation or rejection). Without outcome_date, days to answer is blank.
   outreach.csv   one row per message: sent_date, contact_type, company, channel, replied (yes/no),
@@ -30,7 +31,9 @@ import jobdata as jd  # noqa: E402
 
 POSITIVE = {"screen", "interview", "offer", "hired", "accepted"}
 ANSWERED = POSITIVE | {"rejected"}
-APPLIED = ANSWERED | {"applied", "closed", "withdrawn"}
+# "closed" is not here: a posting often closes before an application goes in. A closed role that was
+# applied to still counts as applied through its applied_date.
+APPLIED = ANSWERED | {"applied", "withdrawn"}
 
 
 def score_band(s):
