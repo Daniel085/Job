@@ -21,6 +21,16 @@ One complete application package, the unit this repository works in:
 ### jobs/Similar-Job-Postings.md
 An example tracker: a status block at the top, one entry per role at or above the 75 bar with a strengths-and-gaps fit analysis, and a table of below-threshold roles with the reason, so a posting is never re-evaluated by accident.
 
+### jobs/snapshots/, jobs/pipeline.csv, jobs/outreach.csv
+Inputs for the insight scripts, consistent with the example tracker: two sweep snapshots three weeks apart (one posting reposted, one closed, one board that did not answer), ten roles in the pipeline at every stage, and six outreach messages (counts only; names stay in `outreach/log.md`). Try them:
+
+```bash
+python3 -I scripts/hiring-signals.py --dir examples/jobs/snapshots
+python3 -I scripts/pay-bands.py --pipeline examples/jobs/pipeline.csv --snapshot-dir examples/jobs/snapshots --figure 220000
+python3 -I scripts/funnel.py --pipeline examples/jobs/pipeline.csv --outreach examples/jobs/outreach.csv
+python3 -I scripts/gap-study.py --tracker examples/jobs/Similar-Job-Postings.md --snapshot-dir examples/jobs/snapshots
+```
+
 ## How to Use These Examples
 
 1. **Setting up your Profile.md?** Read `Profile-example.md` next to `/templates/Profile-template.md`.

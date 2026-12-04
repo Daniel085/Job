@@ -1,0 +1,11 @@
+id,company,role,score,stage,found_date,applied_date,outcome_date,source,comp_min,comp_max,location,remote,referral,package,link,next_step,notes
+1,Lumen Ledger,"Senior Product Manager, Public API",79,screen,2025-11-14,2025-11-20,2025-11-28,referral,170000,210000,"Remote, US",yes,yes,lumen-ledger-api-pm,https://jobs.example.com/lumen-ledger/sr-pm-api,Hiring manager round,Referred by a former colleague
+2,Bayline,"Staff Product Manager, Platform",77,rejected,2025-11-18,2025-11-24,2025-12-10,sweep,190000,230000,"Remote, US",yes,no,bayline-platform-pm,https://jobs.example.com/bayline/staff-pm-platform,,Form rejection
+3,Copperleaf,"Principal Product Manager, Developer Experience",84,interview,2025-11-26,2025-12-01,2025-12-09,linkedin,205000,250000,"Remote, US",yes,no,copperleaf-devex-pm,https://jobs.example.com/copperleaf/principal-pm-devex,Panel on January 14,
+4,Stonepath,"Senior Product Manager, Integrations",75,closed,2025-11-28,2025-12-03,,direct,160000,195000,"Remote, US",yes,no,stonepath-integrations-pm,https://jobs.example.com/stonepath/sr-pm-integrations,,Posting closed with no answer
+5,Fernhill,"Product Manager, APIs",,screened_out,2025-12-05,,,sweep,120000,150000,"Austin, TX",no,,,https://jobs.example.com/fernhill/pm-apis,,Band top under the floor
+6,Harbor Data,"Staff Product Manager, Integrations",76,applied,2026-01-08,2026-01-09,,sweep,185000,230000,"Remote, US",yes,no,harbor-data-integrations-pm,https://jobs.example.com/harbor-data/staff-pm-integrations,Wait for reply,
+7,Northwind Payments,"Staff Product Manager, Platform APIs",81,prepared,2026-01-12,,,sweep,195000,245000,"Remote, US",yes,no,northwind-platform-pm,https://jobs.example.com/northwind/staff-pm-platform-apis,Confirm three claims,
+8,Meridian Cloud,"Director of PM, Developer Platform",62,not_pursued,2026-01-12,,,sweep,230000,310000,"Remote, US",yes,no,,https://jobs.example.com/meridian/director-pm-devplatform,,Requires managing PMs
+9,Cobalt Billing,"Senior PM, API Monetization",48,not_pursued,2026-01-12,,,sweep,160000,200000,"New York, NY",hybrid,no,,https://jobs.example.com/cobalt/sr-pm-api-monetization,,Pricing is the whole job
+10,Tidewater,"Principal PM, Consumer Payments App",40,not_pursued,2026-01-12,,,linkedin,210000,260000,"San Francisco, CA",no,no,,https://jobs.example.com/tidewater/principal-pm-consumer,,Consumer growth; on-site

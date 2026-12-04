@@ -43,6 +43,7 @@ This repository is the public template. Your search lives in your own **private*
 **Decides what is worth your time**
 - Scores every posting from 0 to 100 against your profile, with written strengths and gaps.
 - Keeps every role it evaluated, including the rejected ones and why, so nothing is scored twice.
+- Rebuilds most of LinkedIn Premium's job-search features from public data: hiring signals between sweeps, pay bands from posted ranges, your own funnel and reply rates, company and posting briefs, mock interviews, a profile check, and a study list for recurring gaps (`docs/Premium-Features-Plan.md`).
 
 **Builds the application**
 - Writes a two-page resume and a one-page cover letter tailored to each posting, plus a checklist with the form fields filled in and the decisions you need to make.
@@ -136,8 +137,8 @@ Three principles run through everything:
 |---|---|
 | `CLAUDE.md` | The rules: scoring, attribution, writing style, outreach, privacy |
 | `templates/` and `examples/` | Profile, resume, letter, and seed-job templates, and one complete fictional package |
-| `scripts/` | Board sweep, MobiusEngine pull, PDF rendering, claims linter, form pre-flight, LinkedIn reconciliation, the claims review page |
-| `.claude/skills/` | Five skills for browser and interview work (listed below) |
+| `scripts/` | Board sweep, MobiusEngine pull, hiring signals, pay bands, funnel, gap study, PDF rendering, claims linter, form pre-flight, LinkedIn reconciliation, the claims review page |
+| `.claude/skills/` | Nine skills for browser, interview, and research work (listed below) |
 | `docs/` | Method and workflow guides |
 
 ### What you supply
@@ -300,6 +301,10 @@ Skills are instruction sets Claude loads when a task calls for them. The browser
 | `resume-interview` | "Interview me about X" | One question at a time, turns a role or a posting's gaps into claim cards | Suggest a number or a stronger verb |
 | `ats-apply` | "Fill the application" | Fills Greenhouse, Ashby, and Lever forms from your profile and approved answers | Upload, answer disclosures, consent, or submit |
 | `workday-apply` | "Fill out Workday" | Fills Workday page by page, stopping before each Save and Continue | Sign in, upload, answer disclosures, or submit |
+| `interview-coach` | "Mock interview for X" | Recruiter screen, hiring manager, or product sense, one question at a time, each answer checked against `Profile.md` | Write your answer or supply a number |
+| `company-brief` | "Brief me on X" | One page: open roles and trend, dated news, your contacts, questions to ask, in `network/brief-<company>.md` | State a fact without a source and date |
+| `posting-brief` | "Is X worth applying to?" | For a role scored 60 to 74: the bar requirement by requirement, words to mirror, gaps, and a recommendation | Change the score |
+| `profile-check` | "Check my LinkedIn profile" | Your live profile side by side with `Profile.md`: stale, unsupported, missing | Edit LinkedIn |
 
 ### Form filling
 
@@ -349,6 +354,10 @@ Run scripts from the repository root. Scripts that use Chrome, Docker, or the ne
 | `python3 -I scripts/workday-search.py tenant:wdN:site ...` | Title search on large employers' Workday career sites |
 | `python3 -I scripts/mobius-search.py out.json` | Weekly MobiusEngine pull: senior remote PM titles, US, last 7 days (`--days`, `--max-jobs`, `--count-only`) |
 | `python3 -I scripts/linkedin-reconcile.py ids.txt` | Which LinkedIn job ids are already in the tracker |
+| `python3 -I scripts/hiring-signals.py [--company slug] [--csv out.csv]` | New, reposted, and closed postings per company between the last two sweep snapshots |
+| `python3 -I scripts/pay-bands.py [--slice name=regex] [--figure N]` | Posted base bands by level, remote rule, and slice, with quartiles |
+| `python3 -I scripts/funnel.py [--since date] [--html out.html]` | Answer rates by source, referral, score, and level; outreach reply rates |
+| `python3 -I scripts/gap-study.py [--term name=regex]` | Gaps that recur in your fit analyses, and how often postings ask for them |
 | `python3 -I scripts/form-questions.py <url> applications/<pkg>` | Greenhouse form pre-flight |
 | `python3 -I scripts/claims-review/server.py [port] [dir]` | The claims review page (default port 8765, `applications/`) |
 | `scripts/build-resume.sh in.html out.pdf` | Render a resume; fails unless two pages |
@@ -374,15 +383,18 @@ jobs/
   Similar-Job-Postings.md    the tracker: status block, full entries, below-threshold tables
   Seed-Jobs.md               seed postings, patterns, and the log of discovery runs (created as you go)
   descriptions/              saved posting text
+  snapshots/                 one dated file per sweep, for hiring signals and pay bands
+  pipeline.csv, outreach.csv optional counts for the funnel (templates in templates/)
+  briefs/                    posting briefs for near-miss roles
 
 applications/
   application-profile.json   form-filling data, built from the template during setup
   generic/                   the base resume every tailored resume starts from
   <company-role>/            one package per role
 
-network/                     lead maps per company (private: names real people)
+network/                     lead maps and company briefs (private: names real people)
 outreach/log.md              every message sent (private)
-interviews/                  resume-interview notes (private)
+interviews/                  resume-interview and mock-interview notes (private)
 
 scripts/
   sweep-boards.py            board sweep (Greenhouse, Ashby, Lever)
@@ -391,6 +403,11 @@ scripts/
   mobius-search.py           MobiusEngine weekly pull
   treg-sandbox/              Dockerfile for the Treg CLI sandbox
   linkedin-reconcile.py      LinkedIn ids against the tracker
+  jobdata.py                 shared parsing for the four insight scripts below
+  hiring-signals.py          new, reposted, and closed postings between sweeps
+  pay-bands.py               posted pay bands by level, remote rule, and slice
+  funnel.py                  your funnel and outreach reply rates, with an HTML report
+  gap-study.py               recurring gaps, ranked, for the study list
   form-questions.py          Greenhouse form pre-flight
   claims-review/             the claims review page
   render.py                  the PDF renderer behind the build scripts and the review page
@@ -402,7 +419,8 @@ scripts/
 
 .claude/
   launch.json                attaches the desktop browser pane to the review page
-  skills/                    linkedin-search, network-leads, resume-interview, ats-apply, workday-apply
+  skills/                    linkedin-search, network-leads, resume-interview, ats-apply, workday-apply,
+                             interview-coach, company-brief, posting-brief, profile-check
 
 docs/                        method and workflow guides
 ```

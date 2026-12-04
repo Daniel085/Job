@@ -1,0 +1,88 @@
+{
+ "date": "2025-12-22",
+ "filter": {
+  "preset": "pm"
+ },
+ "boards": {
+  "greenhouse:northwind": "2 matching roles",
+  "ashby:harbordata": "1 matching roles",
+  "greenhouse:meridiancloud": "1 matching roles",
+  "lever:cobaltbilling": "1 matching roles",
+  "ashby:tidewater": "0 matching roles",
+  "greenhouse:quillstack": "1 matching roles"
+ },
+ "jobs": [
+  {
+   "ats": "greenhouse",
+   "company": "northwind",
+   "title": "Senior Product Manager, Checkout",
+   "location": "Remote, US",
+   "date": "2025-11-03",
+   "first_published": "2025-11-03",
+   "url": "https://jobs.example.com/northwind/sr-pm-checkout",
+   "remote": true,
+   "comp": "$150,000 - $185,000",
+   "desc": "Lead checkout and payouts for merchants. Experience with payments, fraud, and experimentation. SQL required."
+  },
+  {
+   "ats": "greenhouse",
+   "company": "northwind",
+   "title": "Staff Product Manager, Platform APIs",
+   "location": "Remote, US",
+   "date": "2025-10-20",
+   "first_published": "2025-10-20",
+   "url": "https://jobs.example.com/northwind/staff-pm-platform-apis-2025",
+   "remote": true,
+   "comp": "$195,000 - $245,000",
+   "desc": "Own our public REST API and developer platform: API standards, webhooks and events, SDKs, and the developer portal. 8+ years of product management. Experience with usage-based pricing a plus."
+  },
+  {
+   "ats": "ashby",
+   "company": "harbordata",
+   "title": "Staff Product Manager, Integrations",
+   "location": "Remote, US",
+   "date": "2025-12-18",
+   "first_published": "2025-12-18",
+   "url": "https://jobs.example.com/harbor-data/staff-pm-integrations",
+   "remote": true,
+   "comp": "$185K \u2013 $230K \u2022 Offers Equity",
+   "desc": "Own data connectors and the integration hub. Webhooks, event-driven architecture, and data pipelines. Partner developer program experience preferred."
+  },
+  {
+   "ats": "greenhouse",
+   "company": "meridiancloud",
+   "title": "Director of Product Management, Developer Platform",
+   "location": "Remote, US",
+   "date": "2025-12-01",
+   "first_published": "2025-12-01",
+   "url": "https://jobs.example.com/meridian/director-pm-devplatform",
+   "remote": true,
+   "comp": "$230,000 - $310,000",
+   "desc": "Lead a team of six product managers across the developer platform. 4+ years managing product managers. API platform and developer experience background."
+  },
+  {
+   "ats": "lever",
+   "company": "cobaltbilling",
+   "title": "Senior Product Manager, API Monetization",
+   "location": "New York, NY / hybrid",
+   "date": "2025-12-20",
+   "first_published": "2025-12-20",
+   "url": "https://jobs.example.com/cobalt/sr-pm-api-monetization",
+   "remote": false,
+   "comp": "$160,000 - $200,000",
+   "desc": "Own pricing and packaging for our API products: usage-based pricing, metering, and monetization. Experimentation and SQL."
+  },
+  {
+   "ats": "greenhouse",
+   "company": "quillstack",
+   "title": "Principal Product Manager, SDKs",
+   "location": "Remote, US",
+   "date": "2025-12-10",
+   "first_published": "2025-12-10",
+   "url": "https://jobs.example.com/quillstack/principal-pm-sdks",
+   "remote": true,
+   "comp": "$210,000 - $255,000",
+   "desc": "Own our SDKs and developer experience across six languages. API design, developer portal, and usage-based pricing experience."
+  }
+ ]
+}

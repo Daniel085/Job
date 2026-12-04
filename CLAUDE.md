@@ -292,6 +292,7 @@ For each discovered job:
 - Add qualifying jobs to `/jobs/Similar-Job-Postings.md`, sorted by fit score
 - Save full job descriptions to `/jobs/descriptions/`
 - Log the run (date, filters, sources, results) in `/jobs/Seed-Jobs.md` under "Re-runs," and note when the next run is due (every two to three weeks)
+- Run `python3 -I scripts/hiring-signals.py` against the snapshot the sweep wrote and paste its section under the run's dated heading in the tracker
 - Update "Last Updated" date
 
 **Step 8: Report Results**
@@ -419,7 +420,7 @@ Proceed with these updates? (Yes/No)
 - `Claude-User-Guide.md` - User guide for working with Claude Code
 - `LinkedIn-Workflow.md` - Pulling the LinkedIn tracker and searches, and recording them
 - `Network-Lead-Research.md` - Finding and ranking referral paths in the user's network
-- `Premium-Features-Plan.md` - Which LinkedIn Premium Career features the repository covers, which can be built from public data, and a build order (plan only; nothing built)
+- `Premium-Features-Plan.md` - Which LinkedIn Premium Career features the repository covers, the scripts and skills that replace the rest from public data, and what only LinkedIn can provide
 
 ### Scripts (`scripts/`)
 - `sweep-boards.py` - Sweeps Greenhouse, Ashby, and Lever boards for postings with matching titles: `--preset pm` (default), `--preset gtm` (sales, revenue, growth, commercial, customer success, partnerships leadership), or `--titles REGEX`; edit the slug lists. Standard library only.
@@ -434,6 +435,11 @@ Proceed with these updates? (Yes/No)
 - `workday-search.py tenant:wdN:site ...` - Searches large employers' Workday career sites by title
 - `mobius-search.py out.json` - Weekly pull of senior remote PM postings from MobiusEngine Jobs Data (Workday, iCIMS, and about 30 other systems), through the Treg CLI in the Docker sandbox in `treg-sandbox/` (build and sign-in steps in its Dockerfile). Paid per job from your own balance; output is licensed for personal use only. See `docs/AI-Assistant-Job-Search.md`
 - `form-questions.py <greenhouse-job-url> applications/{pkg}` - Reads a Greenhouse form's questions through the public board API and drafts `form-answers.md` (PROFILE / DRAFT / USER owners) before you apply. See `docs/Form-Fill-Design.md`
+- `hiring-signals.py [--company slug] [--csv out.csv]` - Compares the last two sweep snapshots in `jobs/snapshots/`: new, reposted, and closed postings per company, days open. A board that did not answer is not counted as closed. Paste the Markdown under the sweep's dated section in the tracker
+- `pay-bands.py [--slice name=regex] [--company C] [--level X] [--remote R] [--figure N]` - Posted base bands from `jobs/pipeline.csv` and the newest snapshot (or `--tracker`), by level, remote rule, and slice, with quartiles
+- `funnel.py [--since date] [--html out.html]` - Answer and screen rates by source, referral, score band, and level from `jobs/pipeline.csv`; reply rates from `jobs/outreach.csv`. Headers in `templates/pipeline-template.csv` and `templates/outreach-template.csv`
+- `gap-study.py [--term name=regex]` - Ranks the "Gap, {category}" lines across fit analyses and counts how often the newest snapshot's postings mention each; Claude turns the top items into `jobs/gap-study.md` monthly
+- `jobdata.py` - Shared parsing (bands, levels, the tracker format, snapshots) for the four scripts above; test them with `python3 -I -m unittest discover -s scripts/tests`
 
 ### Application packages (`applications/`)
 - `generic/resume-designed.html` - The user's base resume; every tailored resume starts from it
@@ -445,10 +451,15 @@ Proceed with these updates? (Yes/No)
 - `ats-apply` - Fill the common fields of a Greenhouse, Ashby, or Lever application in the built-in browser from `applications/application-profile.json` and the package's `form-answers.md`, with an in-page helper that refuses protected and already-filled fields; stops before Submit. Desktop app only; the user uploads files, answers voluntary disclosures and consents, and submits.
 - `resume-interview` - A headhunter-style interview, one question at a time, that turns a past role (deep mode) or one posting's gaps (targeted mode) into claim cards: what changed, how it was measured, what was the user's. Notes go to `interviews/{role}-{date}.md`. Nothing reaches Profile.md without the user's confirmation, and it never suggests a number or a stronger verb.
 - `workday-apply` - Fill a Workday application page by page from `applications/application-profile.json` (built from `templates/application-profile-template.json`), stopping for review before each Save and Continue. Desktop app only; the user signs in, uploads files, answers voluntary disclosures, and submits.
+- `interview-coach` - Mock interview for one package (recruiter screen, hiring manager, product sense), one question at a time, each answer checked against Profile.md for numbers and verbs; notes to `interviews/{company-role}-coach-{date}.md`. Never writes an answer or supplies a number.
+- `company-brief <company>` - One page before outreach or an interview: open roles and trend from the snapshots, dated and sourced news, contacts from `network/`, questions to ask. Writes `network/brief-{company}.md`.
+- `posting-brief` - For roles scored 60 to 74: the posting's bar requirement by requirement against Profile.md, words to mirror, gaps, questions, and a build-or-pass recommendation. Writes `jobs/briefs/{company-role}.md`; never changes the score.
+- `profile-check` - Quarterly: the live LinkedIn profile side by side with Profile.md (stale, stronger than the record, not on the record, missing). Writes `jobs/profile-check-{date}.md`. Desktop app only; never edits LinkedIn.
 - `scripts/linkedin-reconcile.py ids.txt` - Which LinkedIn job ids are already in the tracker.
 
 ### Network and outreach (`network/`, `outreach/`)
 - `network/leads-{company}.md` - Ranked referral and intro paths for one target company (method in `docs/Network-Lead-Research.md`).
+- `network/brief-{company}.md` - Company brief from the `company-brief` skill.
 - `outreach/log.md` - Every message sent about the search: date, person, channel, summary, status, next step. Append only.
 - Both name real people. They stay on the user's private branch or fork, never on a published template branch.
 
@@ -456,6 +467,9 @@ Proceed with these updates? (Yes/No)
 - `Similar-Job-Postings.md` - Active opportunities with fit scores (sorted by score), a status block, and below-threshold tables
 - `Seed-Jobs.md` - Seed jobs, extracted patterns, and the log of sweep re-runs
 - `descriptions/` - Saved job descriptions (`generic-api-pm.md` is a reference example)
+- `snapshots/YYYY-MM-DD.json` - Written by every `sweep-boards.py` run: matching postings plus each board's status. Inputs to `hiring-signals.py`, `pay-bands.py`, and `gap-study.py`
+- `pipeline.csv`, `outreach.csv` - Optional one-row-per-role and one-row-per-message counts for `funnel.py` and `pay-bands.py`; names stay in `outreach/log.md`
+- `briefs/` - Posting briefs; `gap-study.md` - the monthly study list; `profile-check-{date}.md` - LinkedIn profile checks
 
 ### Templates and Examples
 - `templates/` - Blank Profile, cover letter, resume guide, and seed-jobs templates

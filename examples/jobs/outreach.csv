@@ -1,0 +1,7 @@
+id,sent_date,contact_type,company,channel,purpose,replied,reply_date,next_step
+1,2025-11-15,referral,Lumen Ledger,email,Ask for a referral to the public API role,yes,2025-11-16,
+2,2025-11-25,network,Copperleaf,LinkedIn,Ask about the developer experience team,yes,2025-11-29,
+3,2025-11-25,recruiter,Bayline,LinkedIn,Follow up on the platform application,no,,
+4,2025-12-04,network,Stonepath,LinkedIn,Ask who leads integrations,no,,
+5,2026-01-09,referral,Harbor Data,email,Ask for a referral to the integrations role,yes,2026-01-11,Send resume
+6,2026-01-10,recruiter,Northwind Payments,LinkedIn,Introduce myself to the platform recruiter,no,,Follow up January 17

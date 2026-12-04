@@ -1,0 +1,100 @@
+{
+ "date": "2026-01-12",
+ "filter": {
+  "preset": "pm"
+ },
+ "boards": {
+  "greenhouse:northwind": "3 matching roles",
+  "ashby:harbordata": "2 matching roles",
+  "greenhouse:meridiancloud": "0 matching roles",
+  "lever:cobaltbilling": "1 matching roles",
+  "ashby:tidewater": "1 matching roles",
+  "greenhouse:quillstack": "ERR URLError"
+ },
+ "jobs": [
+  {
+   "ats": "greenhouse",
+   "company": "northwind",
+   "title": "Senior Product Manager, Checkout",
+   "location": "Remote, US",
+   "date": "2025-11-03",
+   "first_published": "2025-11-03",
+   "url": "https://jobs.example.com/northwind/sr-pm-checkout",
+   "remote": true,
+   "comp": "$150,000 - $185,000",
+   "desc": "Lead checkout and payouts for merchants. Experience with payments, fraud, and experimentation. SQL required."
+  },
+  {
+   "ats": "greenhouse",
+   "company": "northwind",
+   "title": "Staff Product Manager, Platform APIs",
+   "location": "Remote, US",
+   "date": "2026-01-06",
+   "first_published": "2026-01-06",
+   "url": "https://jobs.example.com/northwind/staff-pm-platform-apis",
+   "remote": true,
+   "comp": "$195,000 - $245,000",
+   "desc": "Own our public REST API and developer platform: API standards, webhooks and events, SDKs, and the developer portal. 8+ years of product management. Experience with usage-based pricing a plus."
+  },
+  {
+   "ats": "greenhouse",
+   "company": "northwind",
+   "title": "Product Manager, Payouts",
+   "location": "Remote, US",
+   "date": "2026-01-08",
+   "first_published": "2026-01-08",
+   "url": "https://jobs.example.com/northwind/pm-payouts",
+   "remote": true,
+   "comp": "$130,000 - $160,000",
+   "desc": "Lead checkout and payouts for merchants. Experience with payments, fraud, and experimentation. SQL required."
+  },
+  {
+   "ats": "ashby",
+   "company": "harbordata",
+   "title": "Staff Product Manager, Integrations",
+   "location": "Remote, US",
+   "date": "2025-12-18",
+   "first_published": "2025-12-18",
+   "url": "https://jobs.example.com/harbor-data/staff-pm-integrations",
+   "remote": true,
+   "comp": "$185K \u2013 $230K \u2022 Offers Equity",
+   "desc": "Own data connectors and the integration hub. Webhooks, event-driven architecture, and data pipelines. Partner developer program experience preferred."
+  },
+  {
+   "ats": "ashby",
+   "company": "harbordata",
+   "title": "Senior Product Manager, Data Connectors",
+   "location": "Remote, US",
+   "date": "2026-01-05",
+   "first_published": "2026-01-05",
+   "url": "https://jobs.example.com/harbor-data/sr-pm-data-connectors",
+   "remote": true,
+   "comp": "$165K \u2013 $205K \u2022 Offers Equity",
+   "desc": "Own data connectors and the integration hub. Webhooks, event-driven architecture, and data pipelines. Partner developer program experience preferred."
+  },
+  {
+   "ats": "lever",
+   "company": "cobaltbilling",
+   "title": "Senior Product Manager, API Monetization",
+   "location": "New York, NY / hybrid",
+   "date": "2025-12-20",
+   "first_published": "2025-12-20",
+   "url": "https://jobs.example.com/cobalt/sr-pm-api-monetization",
+   "remote": false,
+   "comp": "$160,000 - $200,000",
+   "desc": "Own pricing and packaging for our API products: usage-based pricing, metering, and monetization. Experimentation and SQL."
+  },
+  {
+   "ats": "ashby",
+   "company": "tidewater",
+   "title": "Principal Product Manager, Consumer Payments App",
+   "location": "San Francisco, CA",
+   "date": "2025-12-29",
+   "first_published": "2025-12-29",
+   "url": "https://jobs.example.com/tidewater/principal-pm-consumer",
+   "remote": false,
+   "comp": "$210K \u2013 $260K",
+   "desc": "Consumer growth loops, onboarding funnels, and experimentation for our consumer payments app. B2C mobile experience required."
+  }
+ ]
+}

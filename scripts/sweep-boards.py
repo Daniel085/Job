@@ -11,11 +11,18 @@ Then filter out.json by date, title, and location; see jobs/Seed-Jobs.md.
 take regular expressions (case-insensitive) and override the preset's patterns. Edit the board slug
 lists below to point the sweep at your target companies.
 Prints a per-board status line to stderr and writes every matching job to out.json.
+
+Each run also writes a dated snapshot, jobs/snapshots/YYYY-MM-DD.json: the jobs (descriptions cut to
+8,000 characters) plus every board's status, so scripts/hiring-signals.py can tell a closed posting from
+a board that did not answer. A second run on the same day replaces that day's snapshot. Runs with another
+preset or a custom --titles filter go to jobs/snapshots/<preset> or jobs/snapshots/custom, so each history
+compares like with like. --snapshot-dir changes the folder; --no-snapshot skips it.
 """
 import argparse
 import concurrent.futures as cf
 import datetime as dt
 import json
+import os
 import re
 import sys
 
@@ -168,7 +175,12 @@ elevenlabs deepgram assemblyai speechmatics
 def money(text):
     if not text:
         return ""
-    m = re.findall(r"\$\s?\d{2,3}(?:,\d{3})(?:\.\d+)?(?:\s?[kK])?|\$\s?\d{3}[kK]", text)
+    tail = r"(?:\s?(?:-|\u2013|\u2014|to)\s?\$?\s?\d{2,3}(?:,\d{3})?(?:\.\d+)?(?:\s?[kK])?)?"  # "-200,000" or "-220K"
+    not_base = re.compile(r"^\W{0,3}(?:/\s?(?:hr|hour)|per hour|hourly|(?:in\s)?(?:sign|bonus|ote|on-target|commission|"
+                          r"variable|funding|raised|equity|stock|rsu|relocation|stipend))", re.I)
+    m = [x.group() for x in re.finditer(r"(?<![A-Za-z])\$\s?\d{2,3}(?:,\d{3})(?:\.\d+)?(?:\s?[kK])?" + tail
+                                        + r"|(?<![A-Za-z])\$\s?\d{2,3}[kK]?" + tail, text)
+         if not not_base.match(text[x.end():x.end() + 30])]
     return " ".join(dict.fromkeys(m))[:120]
 
 
@@ -274,15 +286,20 @@ def main():
     ap.add_argument("--preset", choices=sorted(PRESETS), default="pm", help="built-in title filter (default: pm)")
     ap.add_argument("--titles", help="regex of titles to keep (overrides the preset)")
     ap.add_argument("--exclude", help="regex of titles to drop (overrides the preset)")
+    ap.add_argument("--snapshot-dir", help="folder for the dated snapshot (default: jobs/snapshots for the pm preset, "
+                                           "jobs/snapshots/<preset> or jobs/snapshots/custom otherwise)")
+    ap.add_argument("--no-snapshot", action="store_true", help="do not write a snapshot")
     args = ap.parse_args()
     TITLE_RE = re.compile(args.titles or PRESETS[args.preset][0], re.I)
     EXCLUDE_RE = re.compile(args.exclude if args.exclude is not None else PRESETS[args.preset][1], re.I)
     out_path = args.out
     jobs = []
+    boards = {}
     tasks = [(gh, s) for s in dict.fromkeys(GREENHOUSE)] + [(ashby, s) for s in dict.fromkeys(ASHBY)] + [(lever, s) for s in dict.fromkeys(LEVER)]
     with cf.ThreadPoolExecutor(max_workers=12) as ex:
         for slug, ats, status, res in ex.map(lambda t: run(*t), tasks):
             print(f"{ats:11s} {slug:22s} {status}", file=sys.stderr)
+            boards[f"{ {'gh': 'greenhouse'}.get(ats, ats)}:{slug}"] = status
             jobs.extend(res)
     # de-dup by url
     seen = {}
@@ -291,6 +308,23 @@ def main():
     jobs = sorted(seen.values(), key=lambda j: j["date"], reverse=True)
     json.dump(jobs, open(out_path, "w"), indent=1)
     print(f"\n{len(jobs)} matching jobs written to {out_path}", file=sys.stderr)
+    if not args.no_snapshot:
+        if not args.snapshot_dir:
+            base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs", "snapshots")
+            custom = args.titles or args.exclude is not None
+            args.snapshot_dir = base if (args.preset == "pm" and not custom) else os.path.join(base, "custom" if custom else args.preset)
+        today = dt.date.today().isoformat()
+        os.makedirs(args.snapshot_dir, exist_ok=True)
+        snap_path = os.path.join(args.snapshot_dir, f"{today}.json")
+        snap = {
+            "date": today,
+            "filter": {"preset": args.preset, "titles": TITLE_RE.pattern, "exclude": EXCLUDE_RE.pattern},
+            "boards": boards,
+            "jobs": [dict(j, desc=(j.get("desc") or "")[:8000]) for j in jobs],
+        }
+        with open(snap_path, "w") as f:
+            json.dump(snap, f, indent=1)
+        print(f"snapshot written to {os.path.normpath(snap_path)}", file=sys.stderr)
 
 
 if __name__ == "__main__":
