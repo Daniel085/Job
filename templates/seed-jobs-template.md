@@ -97,7 +97,7 @@ The keyword searches run on LinkedIn with each sweep, kept here so they live in 
 |---|---|---|---|
 | [date] | [what changed since last time, if anything] | [boards answered, aggregators, searches] | [how many survived the filters; how many were already tracked; how many reached 75, named; the closest misses] |
 
-Next re-run: [date, two to three weeks out].
+Next re-run: shown by `python3 -I scripts/due.py` (every three weeks by default).
 
 ## Changing direction
 

@@ -97,7 +97,7 @@ On your confirmation Claude runs the discovery pass. `scripts/sweep-boards.py` p
 
 The sweep looks for product-management titles by default. If you are searching for something else, say so ("I'm looking for VP of Sales and Chief Revenue Officer roles") and Claude runs it with `--preset gtm` or a title pattern of your own.
 
-Expect the first sweep to be the slowest and the noisiest. Edit the slug lists in the sweep script toward your target companies; the second run will be faster and tighter. The run is logged with its date and filters, and the next one is scheduled two to three weeks out.
+Expect the first sweep to be the slowest and the noisiest. Edit the slug lists in the sweep script toward your target companies; the second run will be faster and tighter. The run is logged with its date and filters, and the session-start reminder tells you when the next one is due (every three weeks by default).
 
 Claude reports what it found and asks which roles to package.
 
@@ -123,6 +123,8 @@ The tracker moves the role to "submitted, awaiting response" with the date.
 
 ## After the first hour
 
+You do not need a calendar for the recurring work. Each Claude session starts by saying what is due (the weekly round, follow-ups, a monthly gap study), and `python3 -I scripts/schedule.py install board-sweep` makes the Monday board sweep run on its own. `docs/Running-It.md` explains the schedule and how to change it.
+
 Most of the ongoing work is four requests: "add this job," "run the sweep again," "build the package," and "it's in." Between them, tell Claude when something changes: a new pay floor, a city you would now consider, a role that ended, a recruiter's answer. Each of those updates the rules or the tracker, and the next package reflects it.
 
 ## If something goes wrong
@@ -139,6 +141,7 @@ Most of the ongoing work is four requests: "add this job," "run the sweep again,
 
 ## Where to read more
 
+- `docs/Running-It.md`: what runs on its own, what is due when, and what always waits for you.
 - `docs/Claude-User-Guide.md`: the requests that drive each piece of work, and how to answer the claims list.
 - `docs/AI-Assistant-Job-Search.md`: the scoring method with a worked example.
 - `CLAUDE.md`: every rule Claude follows here, including the attribution rules.

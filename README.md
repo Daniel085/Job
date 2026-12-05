@@ -206,8 +206,21 @@ After Path 2, in the Claude desktop app:
 
 ## A week of running it
 
+You do not have to remember a schedule. Every Claude session starts by checking `cadence.json` against the files your work leaves behind and says what is due; the board sweep can run on its own each Monday. The full guide, including how to change the schedule, is `docs/Running-It.md`.
+
 | When | Say or run | What happens |
 |---|---|---|
+| Monday, on its own | `python3 -I scripts/schedule.py install board-sweep` once | The board sweep runs unattended and saves a dated snapshot and the week's hiring signals |
+| Monday | "Run this week's round" | The sweep's finds, LinkedIn, and other sources scored and recorded |
+| Monday | "Review email and LinkedIn for follow-ups" | A list of what needs an answer, with drafts; nothing sent until you approve the text |
+| Every two weeks | "Check LinkedIn" | LinkedIn's tracker and standing searches, in the desktop app's browser |
+| Monthly | "Run the gap study", `scripts/funnel.py`, "Interview me about [role]" | What keeps costing points, which sources get answers, new evidence for the profile |
+| Quarterly | "Check my LinkedIn profile" | The live profile against `Profile.md` |
+| As needed | "Build the [Company] [Role] package", "Who do I know at [Company]?", "Fill the application", "Submitted [Company]" | Packages, lead maps, forms up to Submit, and the tracker kept current |
+
+`python3 -I scripts/due.py` shows every task with its last run and next due date.
+
+---|---|---|
 | Monday | "Run this week's round" | Board sweep, MobiusEngine pull, speedrun, LinkedIn searches; every new posting scored and recorded |
 | Monday | "Review email and LinkedIn for follow-ups" | A list of what needs an answer, with drafts; nothing sent until you approve the text |
 | As needed | "Build the [Company] [Role] package" | Resume, letter, checklist, claims list |
@@ -349,6 +362,9 @@ Run scripts from the repository root. Scripts that use Chrome, Docker, or the ne
 
 | Command | What it does |
 |---|---|
+| `python3 -I scripts/due.py [--done id]` | What recurring work is due, from `cadence.json` and the files each task leaves; `--done` records a run that left no file |
+| `python3 -I scripts/schedule.py [install\|remove board-sweep]` | Runs the board sweep weekly without Claude (macOS LaunchAgent; prints a crontab line on Linux) |
+| `scripts/weekly-sweep.sh` | The unattended sweep: postings, snapshot, hiring signals, log |
 | `python3 -I scripts/sweep-boards.py out.json` | Sweeps the Greenhouse, Ashby, and Lever boards listed in the script |
 | `python3 -I scripts/contact-companies.py Connections.csv out.json` | Job boards at the companies your LinkedIn connections work at, with senior product roles listed |
 | `python3 -I scripts/workday-search.py tenant:wdN:site ...` | Title search on large employers' Workday career sites |
@@ -384,6 +400,8 @@ jobs/
   Seed-Jobs.md               seed postings, patterns, and the log of discovery runs (created as you go)
   descriptions/              saved posting text
   snapshots/                 one dated file per sweep, for hiring signals and pay bands
+  sweep-latest.json          the last sweep's postings, waiting for the weekly round
+  cadence-log.json           runs recorded with due.py --done
   pipeline.csv, outreach.csv optional counts for the funnel (templates in templates/)
   briefs/                    posting briefs for near-miss roles
 
@@ -397,6 +415,9 @@ outreach/log.md              every message sent (private)
 interviews/                  resume-interview and mock-interview notes (private)
 
 scripts/
+  due.py                     what recurring work is due (run at every session start)
+  schedule.py                installs the unattended weekly sweep
+  weekly-sweep.sh            the unattended sweep
   sweep-boards.py            board sweep (Greenhouse, Ashby, Lever)
   contact-companies.py       boards at your connections' companies
   workday-search.py          Workday career-site title search

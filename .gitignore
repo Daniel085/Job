@@ -10,3 +10,8 @@ setup/inputs/additional-info.txt
 # LinkedIn data exports name other people; never commit them
 Connections.csv
 *LinkedInDataExport*
+
+# Written by the unattended weekly sweep (scripts/weekly-sweep.sh); regenerated every run
+jobs/sweep-latest.json
+jobs/hiring-signals-latest.md
+jobs/logs/

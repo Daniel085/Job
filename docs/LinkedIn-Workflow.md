@@ -33,4 +33,4 @@ Before scoring, open the employer's own board (Greenhouse, Ashby, Lever, Workday
 
 ## Cadence
 
-Pull the tracker and run the standing searches with each discovery sweep (every two to three weeks), and whenever the candidate says they have saved new roles.
+Every two weeks on Monday by default (`linkedin-search` in `cadence.json`; change it in `cadence.local.json`), and whenever the candidate says they have saved new roles. The session-start reminder says when it is due.

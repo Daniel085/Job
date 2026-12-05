@@ -291,7 +291,7 @@ For each discovered job:
 **Step 7: Populate Jobs File**
 - Add qualifying jobs to `/jobs/Similar-Job-Postings.md`, sorted by fit score
 - Save full job descriptions to `/jobs/descriptions/`
-- Log the run (date, filters, sources, results) in `/jobs/Seed-Jobs.md` under "Re-runs," and note when the next run is due (every two to three weeks)
+- Log the run (date, filters, sources, results) in `/jobs/Seed-Jobs.md` under "Re-runs," and record it under a dated `## Discovery Re-run, {date}` heading in the tracker, which is how `scripts/due.py` knows it ran (`discovery-rerun` in `cadence.json`, every three weeks)
 - Run `python3 -I scripts/hiring-signals.py` against the snapshot the sweep wrote and paste its section under the run's dated heading in the tracker
 - Update "Last Updated" date
 
@@ -422,7 +422,15 @@ Proceed with these updates? (Yes/No)
 - `Network-Lead-Research.md` - Finding and ranking referral paths in the user's network
 - `Premium-Features-Plan.md` - Which LinkedIn Premium Career features the repository covers, the scripts and skills that replace the rest from public data, and what only LinkedIn can provide
 
+### Recurring work (`cadence.json`, `docs/Running-It.md`)
+- `cadence.json` is the schedule: board sweep, weekly round, and follow-up review weekly; LinkedIn every two weeks; discovery re-run every three weeks; funnel, gap study, and resume interview monthly; profile check quarterly. `cadence.local.json`, if present, holds the user's changes and private tasks.
+- A `SessionStart` hook in `.claude/settings.json` runs `scripts/due.py --hook`. When it reports something due, say so once at the start of your first reply, in a line or two, then do what the user asked. Never start a due task unasked.
+- A task counts as done when its output exists (a snapshot, a dated `## ` tracker heading, a committed file). When a due task ends with nothing written, such as a follow-up review with nothing to send, run `python3 -I scripts/due.py --done <id>`.
+- The weekly round starts from `jobs/sweep-latest.json` and `jobs/hiring-signals-latest.md` when the unattended sweep has run, and records its results under a dated `## ` heading in the tracker.
+- `scripts/schedule.py install board-sweep` installs the unattended sweep (macOS LaunchAgent). It changes the user's machine: run it only when the user asks, and show what it installs.
+
 ### Scripts (`scripts/`)
+- `due.py` - What recurring work is due (`--hook` short form, `--done id`, `--json`); `schedule.py` - installs or removes the unattended weekly sweep; `weekly-sweep.sh` - that sweep: `jobs/sweep-latest.json`, a snapshot, `jobs/hiring-signals-latest.md`, `jobs/logs/weekly-sweep.log`
 - `sweep-boards.py` - Sweeps Greenhouse, Ashby, and Lever boards for postings with matching titles: `--preset pm` (default), `--preset gtm` (sales, revenue, growth, commercial, customer success, partnerships leadership), or `--titles REGEX`; edit the slug lists. Standard library only.
 - `lint-claims.sh` - Greps application materials for phrases that have already been corrected once (add your own patterns)
 - `lint-style.sh` - Greps application materials for phrasing that reads as machine-written (`docs/Writing-Style.md`)

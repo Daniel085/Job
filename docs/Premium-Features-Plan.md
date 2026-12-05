@@ -36,7 +36,9 @@ Collecting LinkedIn data automatically is against LinkedIn's terms. This reposit
 
 Each script runs from the repository root with `python3 -I`, needs no installs, and touches no network except `sweep-boards.py`. Try every one on the fictional data first; the commands are in `examples/README.md`.
 
-### With every sweep (every two to three weeks)
+When each of these is due is kept in `cadence.json` and reported at the start of every session; see `docs/Running-It.md`. This section explains what each step is for.
+
+### With every sweep (weekly; `scripts/weekly-sweep.sh` does steps 1 and 2 on its own)
 
 1. `python3 -I scripts/sweep-boards.py out.json` writes `jobs/snapshots/YYYY-MM-DD.json` as well as `out.json`. Runs with another preset or a custom title filter go to a subfolder (`jobs/snapshots/gtm/`, `jobs/snapshots/custom/`), and `hiring-signals.py` refuses to compare snapshots made with different filters. Keep the snapshots in your private copy; they are the history.
 2. `python3 -I scripts/hiring-signals.py` compares the last two snapshots. Paste its section under the sweep's dated heading in the tracker. Use `--company slug` for one company and `--csv` for a spreadsheet.

@@ -1,0 +1,95 @@
+# Running it week to week
+
+A job search is mostly recurring work: sweep, score, follow up, and once a month step back. This repository keeps that schedule for you. You do not need to remember any of it; you need to know what happens on its own, what Claude will remind you about, and what always waits for you.
+
+## What happens on its own
+
+**Every Claude session starts by checking what is due.** `.claude/settings.json` runs `scripts/due.py --hook` when a session starts. It reads the schedule in `cadence.json`, looks at the files each task leaves behind (snapshots, dated tracker sections, the outreach log), and tells Claude what is due or late. Claude mentions it once at the start of its first reply and does not start any of it until you ask.
+
+A task you have never run counts from the day you set the repository up, so the first session after setup is not a list of monthly tasks marked late.
+
+There is nothing to keep up: a task counts as done when its output exists. For the one or two tasks that can end with nothing written (a follow-up review that found nothing to send), Claude records the run with `python3 -I scripts/due.py --done follow-ups`.
+
+**The board sweep can run without you.** It only reads public job boards, so it is the one task that is safe to run unattended. Install it once:
+
+```bash
+python3 -I scripts/schedule.py install board-sweep
+```
+
+On a Mac that adds a LaunchAgent that runs `scripts/weekly-sweep.sh` every Monday at 7:00 (a Mac asleep at 7 runs it when it wakes). It writes the postings to `jobs/sweep-latest.json`, a dated snapshot to `jobs/snapshots/`, the week's hiring signals to `jobs/hiring-signals-latest.md`, and a line to `jobs/logs/weekly-sweep.log`. On Linux the same command prints a crontab line to add. `python3 -I scripts/schedule.py remove board-sweep` takes it out. Keep the repository outside Documents, Desktop, and Downloads, or macOS will block the job from reading it.
+
+Without it, the sweep is simply one more item the session reminder lists on Mondays.
+
+## The schedule
+
+| Task | How often | You say or run | Needs |
+|---|---|---|---|
+| Board sweep | Weekly, Monday | runs on its own once installed; otherwise `scripts/weekly-sweep.sh` | nothing |
+| Weekly round: score and record new postings | Weekly, Monday | "Run this week's round" | any Claude Code session |
+| Follow-up review | Weekly, Monday | "Review email and LinkedIn for follow-ups" | desktop app (browser), email connector |
+| LinkedIn tracker and standing searches | Every two weeks, Monday | "Check LinkedIn" | desktop app's browser, signed in to LinkedIn |
+| Discovery re-run from the seed patterns | Every three weeks, Monday | "Run the discovery search again" | any session |
+| MobiusEngine pull (off by default) | Weekly, Monday | `python3 -I scripts/mobius-search.py jobs/mobius-latest.json` | the Treg sandbox; see the README |
+| Funnel review | Monthly | `python3 -I scripts/funnel.py --html jobs/funnel.html` | `jobs/pipeline.csv` |
+| Gap study | Monthly | "Run the gap study" | a tracker with fit analyses |
+| Resume interview | Monthly | "Interview me about [role]" | any session |
+| LinkedIn profile check | Quarterly, and after a role ends | "Check my LinkedIn profile" | desktop app's browser |
+
+To see the whole table with last-run and due dates at any time:
+
+```bash
+python3 -I scripts/due.py
+```
+
+The weekly round covers the sweep's finds (`jobs/sweep-latest.json`), the hiring signals, and any LinkedIn or MobiusEngine results, scored against `Profile.md` and recorded in the tracker under a dated heading. That dated heading is what tells `due.py` the round ran.
+
+## What always waits for you
+
+The schedule never sends, applies, posts, or spends anything. These stay yours however much else is automated:
+
+- Every message, connection request, or InMail: Claude drafts, you approve the exact text.
+- Every application: Claude fills the form up to Submit; you upload files, answer disclosures, and submit.
+- Every claim in a resume or letter: approved in the claims review before a PDF is rendered.
+- Every change to `Profile.md`: shown to you first.
+- Anything with a cost, such as adding funds to MobiusEngine.
+
+## Changing the schedule
+
+Do not edit `cadence.json` for personal changes; it is the shared default and later template updates may change it. Put yours in `cadence.local.json` at the repository root instead. An entry with an existing id changes that task; an entry with a new id adds one:
+
+```json
+{
+  "tasks": [
+    {"id": "board-sweep", "weekday": "Friday"},
+    {"id": "linkedin-search", "every": 7},
+    {"id": "mobius-search", "enabled": true},
+    {"id": "profile-check", "enabled": false},
+    {
+      "id": "friend-sweep",
+      "title": "Role sweep for a friend",
+      "every": 7,
+      "weekday": "Friday",
+      "ask": "Run the sweep for my friend",
+      "evidence": [{"next_due": "network/friend-sweep.md"}]
+    }
+  ]
+}
+```
+
+Fields: `every` (days), `weekday` (the task falls on that day), `where` (`anywhere` or `desktop`), `ask` (what to say to Claude) or `run` (a command), `headless` (a command `schedule.py` may run unattended; keep it to work that only reads public data), `enabled`, and `evidence`. Evidence tells `due.py` when the task last ran:
+
+| Evidence | Last run is |
+|---|---|
+| `{"files": "jobs/profile-check-*.md"}` | the newest YYYY-MM-DD date in a matching file name |
+| `{"headings": "jobs/Similar-Job-Postings.md", "match": "linkedin"}` | the newest full date in that file's `## ` headings that match |
+| `{"committed": "jobs/gap-study.md"}` | the date the file was last committed or changed |
+| `{"csv": "jobs/outreach.csv", "column": "sent_date"}` | the newest date in that column |
+| `{"next_due": "file.md", "pattern": "Next due:?\\**\\s*(.+)"}` | not a last run: a due date written in the file, used as is |
+
+A date recorded with `due.py --done` counts too. If you move the board sweep's weekday, run `schedule.py install board-sweep` again so the job follows.
+
+## Turning it off
+
+- The session reminder: remove the `SessionStart` entry from `.claude/settings.json`.
+- The unattended sweep: `python3 -I scripts/schedule.py remove board-sweep`.
+- One task: `{"id": "...", "enabled": false}` in `cadence.local.json`.
