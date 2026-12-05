@@ -108,6 +108,8 @@ class Repo(unittest.TestCase):
         self.assertNotIn("profile-check", r)
         self.assertEqual(r["friend"]["due"], "2026-12-04")
         self.assertEqual(r["friend"]["state"], "due soon")
+        self.today = D("2026-12-04")
+        self.assertEqual(self.rows()["friend"]["state"], "due today")  # a written due date is not "never run"
 
     def test_done_log(self):
         with contextlib.redirect_stdout(io.StringIO()):

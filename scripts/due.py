@@ -201,7 +201,7 @@ def status(root, today):
             due = today
         days = (due - today).days
         state = "overdue" if days < 0 else "due today" if days == 0 else "due soon" if days <= SOON_DAYS else "ok"
-        if last is None and state in ("overdue", "due today"):
+        if last is None and fixed_due is None and state in ("overdue", "due today"):
             state = "never run"
         rows.append({"id": t["id"], "title": t["title"], "last": last.isoformat() if last else None,
                      "due": due.isoformat(), "days": days, "state": state,
@@ -222,7 +222,7 @@ def hook_text(root, today):
         return ("Recurring work: none yet. Profile.md does not exist, so this repository is not set up; "
                 "say \"Help me set up this job search repository\" to start.")
     rows = status(root, today)
-    now = [r for r in rows if r["state"] in ("overdue", "due today", "never run")]
+    now = sorted((r for r in rows if r["state"] in ("overdue", "due today", "never run")), key=lambda r: r["due"])
     soon = [r for r in rows if r["state"] == "due soon"]
     lines = [f"Recurring work (scripts/due.py, {today.isoformat()}):"]
     if not now and not soon:
@@ -230,7 +230,7 @@ def hook_text(root, today):
         lines.append(f"- Nothing due. Next: {nxt['title']} on {nxt['due']}." if nxt else "- No tasks scheduled.")
     for r in now[:5]:
         when = "never run" if r["state"] == "never run" else (
-            f"due {r['due']}, {-r['days']} days late" if r["days"] < 0 else "due today")
+            f"due {r['due']}, {-r['days']} day{'s' if r['days'] < -1 else ''} late" if r["days"] < 0 else "due today")
         place = " (desktop app browser)" if r["where"] == "desktop" else ""
         lines.append(f"- DUE: {r['title']}: {when}. To do it, {r['how']}{place}.")
     if len(now) > 5:
