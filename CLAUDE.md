@@ -94,7 +94,7 @@ python3 -I scripts/claims-review/server.py 8765 examples/applications # try it o
 - The left side lists each claim with its source; the right side shows the resume and letter laid out at the printed page width, with every claim highlighted in place.
 - Keys: J/K move, A approve, E edit, R reject, U back to pending, Cmd/Ctrl+Enter save an edit. Edits are written into the source files, so what is approved is what renders.
 - A line-break check lists stranded words and wrapped headers in the preview; the preview wraps exactly as the PDF will.
-- Render PDFs stays locked while any claim is pending, or rejected while its text is still in the documents. It renders with headless Chrome or Chromium (set `CHROME` to choose one) and checks for 2 resume pages and 1 letter page. PDF names come from `role` and `pdf_prefix` in `claims.json`.
+- Render PDFs stays locked while any claim is pending, or rejected while its text is still in the documents. It renders with headless Chrome or Chromium (set `CHROME` to choose one) and checks for 2 resume pages and 1 letter page. PDF names come from `role` and `pdf_prefix` in `claims.json`; `"pdf_role": ""` leaves the role out, for a base resume whose file name shows on every application.
 - The checklist's claims block is rewritten after every decision, with dates.
 - `.claude/launch.json` has a `claims-review` entry that opens the running server in the Claude desktop app's browser pane. On macOS, start the server from a terminal: the desktop app's own launcher may not be allowed to read ~/Documents.
 

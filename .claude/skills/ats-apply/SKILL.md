@@ -15,7 +15,8 @@ All three systems put the whole application on one page, so there is one review 
 2. Read the posting and the form for an AI-use rule (some employers ask applicants to acknowledge an AI-use policy; some ask that AI not be used on the form at all). If one forbids assisted filling, stop and tell the user. If one only asks for acknowledgment, the user reads it and ticks the box.
 3. **Greenhouse:** run `python3 -I scripts/form-questions.py <posting-url> applications/<package>` (sandbox off). That writes `form-answers.md` with every question, its field name, and an owner. **Ashby and Lever:** open the form, run `__ats.fields()` (below), and write the same table into `form-answers.md` by hand.
 4. Free-text answers (owner DRAFT) are drafted from Profile.md, added to the package's `claims.json`, and approved in the claims review before the form is filled. Never type unapproved free text.
-5. Open the application in its own tab with `preview_start` and keep the tab id. Decline non-essential cookies.
+5. Read every pay band in the posting. Some list tiers by location (for example, one band for a few named metros and a lower one for "all other cities"); the tier for the user's own location is the one that counts against their floor. Tell the user before filling if that tier tops out under it.
+6. Open the application in its own tab with `preview_start` and keep the tab id. Decline non-essential cookies.
 
 ## Hard rules
 
@@ -111,6 +112,8 @@ Greenhouse's Country, Location, and yes/no questions, and Ashby's location and "
 - Combobox fields: `country` and `candidate-location`.
 - Demographic questions are numeric ids near the end of the form. Protected; never touched.
 - The phone field sits next to a country combobox; set Country first.
+
+**Company-hosted Greenhouse forms** (a Greenhouse form embedded on the employer's own careers site): field names are `form_submission[fields_attributes][n][...]`, not `first_name`, so match by label ("Legal First Name"). Yes/No questions can be native selects; set them by option value and read the text back. A field can report REVERTED yet keep the value, so typing afterward doubles it: after any REVERTED, clear the field (select all, Backspace) before typing.
 
 **Ashby** (`jobs.ashbyhq.com/.../application`):
 - System fields: `_systemfield_name` (preferred first and last name in one field), `_systemfield_email`, `_systemfield_resume` (upload, the user's).

@@ -9,6 +9,7 @@ Each package that wants review has applications/<pkg>/claims.json:
 {
   "role": "Northwind",                     # PDF names: <pdf_prefix>-Resume-<role>.pdf, <pdf_prefix>-Cover-Letter-<role>.pdf
   "pdf_prefix": "Jordan-Avery",            # the candidate's name as it appears in PDF file names (optional)
+  "pdf_role": "",                          # optional: replaces role in PDF names; "" leaves it out (a base resume)
   "claims": [
     {"id": "c1", "label": "short name", "why": "where it comes from",
      "status": "pending",                  # pending | approved | edited | rejected
@@ -355,6 +356,10 @@ def render(pkg):
         raise ValueError("claim text not found in the files (edited by hand?): " + "; ".join(missing))
     role = data.get("role") or pkg
     prefix = (data.get("pdf_prefix") + "-") if data.get("pdf_prefix") else ""
+    # "pdf_role" overrides the role in file names; "" leaves it out (for a base resume sent
+    # to many employers, since the file name shows on applications).
+    suffix = data["pdf_role"] if "pdf_role" in data else role
+    suffix = ("-" + suffix) if suffix else ""
     d = pkg_dir(pkg)
     tmp = tempfile.mkdtemp(prefix="claims-render-")
     results = []
@@ -364,12 +369,12 @@ def render(pkg):
             if fname.endswith(".html"):
                 staged = os.path.join(tmp, fname)
                 shutil.copy(src, staged)
-                out_name = "%sResume-%s.pdf" % (prefix, role)
+                out_name = "%sResume%s.pdf" % (prefix, suffix)
                 want = 2
             else:
                 staged = os.path.join(tmp, "letter.html")
                 write(staged, md_letter_html(read(src)))
-                out_name = "%sCover-Letter-%s.pdf" % (prefix, role)
+                out_name = "%sCover-Letter%s.pdf" % (prefix, suffix)
                 want = 1
             out_tmp = os.path.join(tmp, out_name)
             chrome_print(staged, out_tmp)
