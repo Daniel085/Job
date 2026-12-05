@@ -18,7 +18,7 @@ LOG=jobs/logs/weekly-sweep.log
 stamp() { date "+%Y-%m-%d %H:%M"; }
 
 if "$PY" -I scripts/sweep-boards.py jobs/sweep-latest.json 2>jobs/logs/weekly-sweep-last.txt; then
-  n=$(tail -n 3 jobs/logs/weekly-sweep-last.txt | sed -n 's/^\([0-9][0-9]*\) matching jobs.*/\1/p')
+  n=$(tail -n 3 jobs/logs/weekly-sweep-last.txt | sed -n 's/^\([0-9][0-9]*\) .*written to.*/\1/p')
   echo "$(stamp) sweep ok: ${n:-?} matching postings in jobs/sweep-latest.json" >>"$LOG"
 else
   echo "$(stamp) sweep FAILED; see jobs/logs/weekly-sweep-last.txt" >>"$LOG"
