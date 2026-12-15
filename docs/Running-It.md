@@ -41,7 +41,7 @@ To see the whole table with last-run and due dates at any time:
 python3 -I scripts/due.py
 ```
 
-The weekly round covers the sweep's finds (`jobs/sweep-latest.json`), the hiring signals, and any LinkedIn or MobiusEngine results, scored against `Profile.md` and recorded in the tracker under a dated heading. That dated heading is what tells `due.py` the round ran.
+The weekly round starts from `scripts/untracked.py` (every posting the sources found that the tracker does not have yet, with no date window) and covers the sweep's finds (`jobs/sweep-latest.json`), the watched careers pages (`scripts/careers-watch.py`), the hiring signals, and any LinkedIn or MobiusEngine results, scored against `Profile.md` and recorded in the tracker under a dated heading. That dated heading is what tells `due.py` the round ran.
 
 ## What always waits for you
 

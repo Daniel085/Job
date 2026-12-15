@@ -133,15 +133,27 @@ A pass drops many product titles before scoring: hybrid or in-office only, below
 
 ## Where postings come from
 
-**Company boards through their APIs.** `scripts/sweep-boards.py` holds three slug lists, one each for Greenhouse, Ashby, and Lever. Each slug is the company's board identifier, which is visible in the URL of its careers page. The script calls the public JSON endpoint for every slug, keeps the postings whose titles look like product management, and writes them out with description text, location, date, URL, and any dollar figures found. Edit the lists for the companies you care about; a few hundred boards answer in under a minute.
+**Company boards through their APIs.** `scripts/sweep-boards.py` holds one slug list per hiring system: Greenhouse, Ashby, Lever, Workable, SmartRecruiters, Recruitee, and Rippling. Each slug is the company's board identifier, visible in the URL of its careers page. The script calls the public JSON endpoint for every slug, keeps the postings whose titles look like product management, and writes them out with description text, location, date, URL, and any dollar figures found. Edit the lists for the companies you care about; a few hundred boards answer in about a minute.
+
+**Keeping the lists alive.** Companies change hiring systems (Kong moved from Lever to Ashby) and board names (Glean's Greenhouse board is `gleanwork`), and a dead name answers "no board" every week without anyone noticing. Once a month, run `python3 -I scripts/check-boards.py`: it takes every name that answered nowhere in the latest snapshot, tries it on all seven systems, and prints a sample title and description for each match. A name can belong to another company on another system, so read the samples, then add the real moves with `--add system:name,...`. Names that answer nowhere need a look at the company's careers page: fix the name, or put the company on the watchlist.
+
+**Careers pages with no board API.** `jobs/watchlist.txt` lists a few companies that post only on their own site (`Company | careers URL`, 10 to 20 at most). `python3 -I scripts/careers-watch.py` reads each page and lists product titles in the sweep's format. Pages drawn with JavaScript come back as "check in browser": open those in the built-in browser during the round. When a page turns out to link to a hiring system, move the company to that system's list.
+
+**What the round reads: everything not yet tracked.** Do not filter the sweep by a date window. A posting published the day before the window opened is missed for good (in December 2026 a 78 sat unread for ten days that way). Start every round with:
+
+```
+python3 -I scripts/untracked.py jobs/sweep-latest.json <mobius output> jobs/watchlist-latest.json
+```
+
+It drops every posting already in `pipeline.csv` (matched by link, or by company and title) or linked from the tracker, and labels the rest `ok`, `stale` (over 60 days), or `not-remote`. Read and score the `ok` rows; log the others as screen-outs. Because every posting seen gets a row, next week's list holds only what is new.
 
 Every run also writes `jobs/snapshots/YYYY-MM-DD.json`: the matching postings and each board's status. After the second run, `scripts/hiring-signals.py` compares the last two snapshots and lists new, reposted, and closed postings per company, with how long each has been open; a board that did not answer is reported apart, so its postings are not taken for closed. Paste its section under the run's dated heading in the tracker. A repost, or a role open sixty days or more, is worth a line in the fit analysis: it changes the odds and the questions to ask. The same snapshots feed `scripts/pay-bands.py` and `scripts/gap-study.py`.
 
-**Aggregator boards.** Built In (by metro), Wellfound, and the boards that white-label a shared index (several newsletter job boards do) cover companies on Workday, iCIMS, SmartRecruiters, and Rippling, which the sweep script does not call. Use them through web search or their own search pages.
+**Aggregator boards.** Built In (by metro), Wellfound, and the boards that white-label a shared index (several newsletter job boards do) cover companies on Workday, iCIMS, and other systems the sweep script does not call. Use them through web search or their own search pages.
 
 **JobAiro (jobairo.com).** An aggregator of roughly 544,000 postings pulled from Greenhouse, Lever, Ashby, and other employer systems; each listing links to the employer's own application URL. Its terms forbid scraping or "systematically extract[ing] data" without written permission, and its robots.txt disallows `/api`. So do not script it, even though the site's own JSON endpoints answer. Use it the way a person would:
 - Run a few searches in the built-in browser each round (title plus "remote," newest first).
-- When a result comes from a company not yet in `scripts/sweep-boards.py`, read the board slug from the application URL (`job-boards.greenhouse.io/<slug>`, `jobs.ashbyhq.com/<slug>`, `jobs.lever.co/<slug>`) and add it to the right list. From then on the sweep reads that company directly from the employer's public feed, so JobAiro's value is finding companies, not supplying data.
+- When a result comes from a company not yet in `scripts/sweep-boards.py`, read the board slug from the application URL (`job-boards.greenhouse.io/<slug>`, `jobs.ashbyhq.com/<slug>`, `jobs.lever.co/<slug>`, `apply.workable.com/<slug>`, `jobs.smartrecruiters.com/<slug>`, `<slug>.recruitee.com`, `ats.rippling.com/<slug>`) and add it to the right list. From then on the sweep reads that company directly from the employer's public feed, so JobAiro's value is finding companies, not supplying data.
 - Score from the employer's posting, as with every aggregator.
 
 Bulk access would need JobAiro's written permission; its support address is on its ApplyAssist page.
@@ -154,6 +166,8 @@ Bulk access would need JobAiro's written permission; its support address is on i
 - **Terms:** personal use only, no publishing the data in bulk. Keep pulled output out of any public repository.
 
 **Web search.** Five to ten queries built from the seed patterns: the common title plus the year, the title plus the primary technology, the company type plus "product manager" plus "remote," and so on.
+
+**Feed every find back.** Whenever discovery, LinkedIn, MobiusEngine, or a friend turns up a company the sweep does not read, add it the same day: a board name, a Workday tenant for `workday-search.py`, or a watchlist line. Each run then narrows next week's gap instead of finding the same companies again.
 
 **People.** Roles sent by friends and family get their own dated section in the tracker and the more generous packaging rule.
 

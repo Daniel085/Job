@@ -13,5 +13,7 @@ Connections.csv
 
 # Written by the unattended weekly sweep (scripts/weekly-sweep.sh); regenerated every run
 jobs/sweep-latest.json
+jobs/watchlist-latest.json
+jobs/untracked-latest.txt
 jobs/hiring-signals-latest.md
 jobs/logs/

@@ -32,4 +32,15 @@ if [ "$(ls jobs/snapshots/*.json 2>/dev/null | wc -l)" -ge 2 ]; then
     echo "$(stamp) hiring signals failed; see jobs/logs/weekly-sweep-last.txt" >>"$LOG"
   fi
 fi
+if [ -f jobs/watchlist.txt ]; then
+  if "$PY" -I scripts/careers-watch.py jobs/watchlist.txt --out jobs/watchlist-latest.json 2>>jobs/logs/weekly-sweep-last.txt; then
+    echo "$(stamp) watched careers pages written to jobs/watchlist-latest.json" >>"$LOG"
+  else
+    echo "$(stamp) careers watch failed; see jobs/logs/weekly-sweep-last.txt" >>"$LOG"
+  fi
+fi
+
+if "$PY" -I scripts/untracked.py jobs/sweep-latest.json $( [ -f jobs/watchlist-latest.json ] && echo jobs/watchlist-latest.json ) >jobs/untracked-latest.txt 2>>jobs/logs/weekly-sweep-last.txt; then
+  echo "$(stamp) $(head -n 1 jobs/untracked-latest.txt) List in jobs/untracked-latest.txt" >>"$LOG"
+fi
 tail -n 3 "$LOG"

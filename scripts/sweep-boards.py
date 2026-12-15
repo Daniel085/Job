@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sweep Greenhouse / Ashby / Lever boards for postings whose titles match your target roles.
+"""Sweep Greenhouse / Ashby / Lever / Workable / SmartRecruiters / Recruitee / Rippling boards for postings whose titles match your target roles.
 
 Usage:
   python3 -I scripts/sweep-boards.py out.json                      # product-management titles (default)
@@ -55,7 +55,7 @@ PRESETS = {
     # Product management: individual contributors through heads of product.
     "pm": (
         r"product (manager|management|lead|leader|owner)|head of product|"
-        r"(director|vp|vice president|chief).*product|product.*(director|vp)|"
+        r"(director|vp|vice president|chief).*product(?!ion)|product(?!ion).*(director|vp)|"
         r"platform pm\b|\bpm\b",
         r"product marketing|product design|product analyst|product operations|"
         r"product counsel|product security|product support|product specialist|"
@@ -74,102 +74,70 @@ PRESETS = {
 TITLE_RE = re.compile(PRESETS["pm"][0], re.I)
 EXCLUDE_RE = re.compile(PRESETS["pm"][1], re.I)
 
-GREENHOUSE = """anthropic twilio mercury pagerduty postman gitlab vercel telnyx54 pindropsecurity stytch
-withpersona goteleport kong cloudflare datadog confluent hashicorp netlify launchdarkly workato zapier
-shopify atlassian plaid stripe adyen checkoutcom lithic unit modern-treasury databricks snowflake
-sinch infobip plivo bandwidth dialpad ringcentral eightbyeight agora pubnub ably getstream sendbird
-deepgram assemblyai speechmatics livekit daily cresta observeai polyai hume vapi retellai bland
-replit render railway flyio planetscale neon turso resend knock courier svix hookdeck merge finch nango
-paragon apideck retool airtable notion linear figma segment rudderstack braze customerio
-intercom zendesk ada glean writer harvey cognition anysphere perplexity scale labelbox weightsandbiases
-elastic mongodb redis cockroachlabs timescale clickhouse grafana newrelic sentry honeycomb chronosphere
-pulumi spacelift env0 harness circleci buildkite sonarsource snyk wiz lacework orca
-okta auth0 pingidentity sailpoint cyberark saviynt beyondidentity transmitsecurity frontegg authzed ory
-oso osohq permitio cerbos aembit astrixsecurity sgnl veza conductorone opalsecurity britive natoma
-prove telesign socure alloy sardine persona idme jumio onfido veriff trulioo
-mulesoft boomi tyk gravitee solo stoplight smartbear redocly bumpsh readme mintlify speakeasy stainless zuplo
-apollographql hasura stepzen fauna supabase nhost appwrite convex
-openai cohere mistral togetherai fireworks baseten modal replicate langchain composio arcade browserbase
-elevenlabs cartesia smallest rime gladia observe soundhound dubber miarec revmo
-genesys five9 nice talkdesk aircall gong nylas kore uniphore
-box dropbox docusign asana monday smartsheet airslate
-coinbase kraken circle ripple fireblocks anchorage
-samsara verkada rippling gusto deel remote lattice
-block squareup affirm klarna marqeta moov highnote dwolla increase column brex ramp mercuryfinance
-calendly cal hubspot pipedrive attentive klaviyo iterable
-duolingo coursera udemy
-gitpod coder jetbrains
-twilio-segment sendgrid
-cisco webex
-discord reddit pinterest
-instacart doordash
-samsara
+GREENHOUSE = """gleanwork anthropic twilio mercury pagerduty postman gitlab vercel telnyx54 pindropsecurity stytch withpersona cloudflare datadog confluent
+hashicorp netlify launchdarkly workato zapier shopify atlassian plaid stripe adyen checkoutcom lithic unit modern-treasury
+databricks snowflake sinch infobip plivo bandwidth dialpad ringcentral eightbyeight pubnub ably getstream sendbird deepgram
+assemblyai speechmatics livekit daily cresta observeai polyai hume vapi retellai bland replit render railway
+flyio planetscale neon turso resend knock courier svix hookdeck merge finch nango paragon retool
+airtable notion linear figma segment rudderstack braze customerio intercom zendesk ada glean writer harvey
+cognition anysphere perplexity scale labelbox weightsandbiases elastic mongodb redis cockroachlabs timescale clickhouse grafana newrelic
+sentry honeycomb chronosphere pulumi spacelift env0 harness circleci buildkite sonarsource snyk wiz lacework orca
+okta auth0 pingidentity sailpoint cyberark saviynt beyondidentity transmitsecurity frontegg authzed ory oso osohq permitio
+cerbos aembit astrixsecurity sgnl veza conductorone opalsecurity britive natoma prove telesign socure alloy sardine
+persona idme jumio onfido veriff mulesoft boomi tyk gravitee solo stoplight smartbear redocly bumpsh
+readme mintlify speakeasy stainless zuplo apollographql hasura stepzen fauna supabase nhost appwrite convex openai
+mistral togetherai baseten modal replicate langchain composio arcade browserbase elevenlabs cartesia smallest rime gladia
+observe soundhound dubber miarec revmo genesys five9 nice talkdesk aircall gong kore uniphore box
+dropbox docusign asana monday smartsheet coinbase kraken circle ripple fireblocks samsara verkada gusto deel
+remote lattice block squareup affirm klarna marqeta moov highnote dwolla increase column brex ramp
+mercuryfinance calendly cal hubspot pipedrive attentive klaviyo iterable duolingo coursera udemy gitpod coder jetbrains
+twilio-segment sendgrid cisco webex discord reddit pinterest instacart doordash samsara scaleai descope tailscale make
+nebius coreweave chainguard
 """.split()
 
-ASHBY = """g2 wheel temporal clickhouse harvey lambda twelve-labs 1password openai temporal livekit supabase plaid deepgram snowflake decagon sierra code-metal elevenlabs
-clerk workos descope opal basis traba loancrate solvea mercury notion linear ramp vercel replit
-cursor anysphere cognition perplexity harvey glean writer sierra-ai
-modal baseten fireworks-ai togetherai together-ai replicate langchain composio arcade-ai browserbase
-vapi retell cartesia bland smallest rime hume gladia assemblyai speechmatics
-stripe lithic unit moderntreasury increase column highnote moov alloy sardine persona socure
-resend knock courier svix hookdeck merge finch nango paragon apideck
-retool airtable figma segment braze customerio intercom zendesk ada
-hasura convex neon turso planetscale railway render flyio
-mintlify speakeasy stainless zuplo readme redocly bump
-oso osohq permitio cerbos aembit astrix sgnl veza conductorone britive natoma p0 token-security oasis
-authzed ory frontegg transmit stytch descope
-pulumi spacelift harness buildkite snyk wiz
-grafana sentry honeycomb chronosphere clickhouse
-elastic cockroachlabs timescale redis
-rippling deel lattice gusto
-coinbase kraken circle fireblocks
-calendly cal attentive klaviyo iterable
-duolingo
-gitpod coder
-discord
-instacart doordash
-samsara verkada
-twelve-labs twelvelabs
-pipedream zapier n8n make
-smithery
-superhuman
-warp
-posthog
-sourcegraph
-chainguard
-tailscale
-teleport
-cloudflare
-anthropic
-scale
-scaleai
-weave
-wandb
-openrouter
-groq
-cerebras
-sambanova
-lambda lambdalabs
-crusoe
-coreweave
-nebius
-vast
-runpod
+ASHBY = """apollo-graphql g2 wheel temporal clickhouse harvey lambda twelve-labs 1password openai temporal livekit supabase plaid deepgram
+snowflake decagon sierra code-metal elevenlabs clerk workos opal basis traba loancrate solvea mercury notion
+linear ramp vercel replit cursor anysphere cognition perplexity harvey glean writer sierra-ai modal baseten
+fireworks-ai togetherai together-ai replicate langchain composio arcade-ai browserbase vapi retell cartesia bland smallest rime
+hume gladia assemblyai speechmatics stripe lithic unit moderntreasury increase column highnote moov alloy sardine
+persona socure resend knock courier svix hookdeck merge finch nango paragon retool airtable figma
+segment braze customerio intercom zendesk ada hasura convex neon turso planetscale railway render flyio
+mintlify speakeasy stainless zuplo readme redocly bump oso osohq permitio cerbos aembit astrix sgnl
+veza conductorone britive natoma p0 token-security oasis authzed ory frontegg transmit stytch pulumi spacelift
+harness buildkite snyk wiz grafana sentry honeycomb chronosphere clickhouse elastic cockroachlabs timescale redis deel
+lattice gusto coinbase kraken circle fireblocks calendly cal attentive klaviyo iterable duolingo gitpod coder
+discord instacart doordash samsara verkada twelve-labs twelvelabs pipedream zapier n8n smithery superhuman warp posthog
+sourcegraph teleport cloudflare anthropic scale weave wandb openrouter groq cerebras sambanova lambda lambdalabs crusoe
+vast runpod cohere trulioo fireworks nylas goteleport kong
 """.split()
 
-LEVER = """agiloft findem telnyx bandwidth dialpad ringcentral pubnub ably getstream sendbird kong
-plaid mulesoft boomi tyk gravitee readme apollo hasura okta auth0 pingidentity sailpoint cyberark
-saviynt transmit frontegg veza conductorone prove telesign socure alloy jumio onfido veriff trulioo
-genesys five9 nice talkdesk aircall gong nylas kore uniphore cresta observeai polyai soundhound
-box dropbox docusign asana monday smartsheet coinbase kraken circle ripple
-samsara verkada rippling gusto lattice block affirm klarna marqeta moov dwolla brex
-calendly hubspot pipedrive attentive klaviyo iterable duolingo coursera udemy gitpod coder
-palantir databricks snowflake elastic mongodb redis cockroachlabs clickhouse grafana newrelic
-sentry honeycomb pulumi harness circleci buildkite sonarsource snyk wiz lacework orca
-mistral cohere scaleai labelbox wandb
-twilio sinch infobip plivo agora
-elevenlabs deepgram assemblyai speechmatics
+LEVER = """agiloft findem telnyx bandwidth dialpad ringcentral pubnub ably getstream sendbird plaid mulesoft boomi tyk
+gravitee readme apollo hasura okta auth0 pingidentity sailpoint cyberark saviynt transmit frontegg veza conductorone
+prove telesign socure alloy jumio onfido veriff genesys five9 nice talkdesk aircall gong kore
+uniphore cresta observeai polyai soundhound box dropbox docusign asana monday smartsheet coinbase kraken circle
+ripple samsara verkada gusto lattice block affirm klarna marqeta moov dwolla brex calendly hubspot
+pipedrive attentive klaviyo iterable duolingo coursera udemy gitpod coder palantir databricks snowflake elastic mongodb
+redis cockroachlabs clickhouse grafana newrelic sentry honeycomb pulumi harness circleci buildkite sonarsource snyk wiz
+lacework orca mistral labelbox wandb twilio sinch infobip plivo elevenlabs deepgram assemblyai speechmatics airslate
+anchorage
 """.split()
+
+# Four more systems with public job lists (added December 13, 2026). The slug is the company name in the
+# careers URL: apply.workable.com/<slug>, jobs.smartrecruiters.com/<slug>, <slug>.recruitee.com,
+# ats.rippling.com/<slug>/jobs. scripts/check-boards.py finds which system a company moved to.
+WORKABLE = """flosum""".split()
+
+SMARTRECRUITERS = """""".split()
+
+RECRUITEE = """apideck""".split()
+
+RIPPLING = """anaconda shippo rippling agora""".split()
+
+
+def body_of(r):
+    """Response text from either HTTP stand-in (the requests library or the urllib fallback)."""
+    t = getattr(r, "text", None)
+    return t if isinstance(t, str) else r._body
 
 
 def money(text):
@@ -269,6 +237,129 @@ def lever(slug):
     return out
 
 
+def workable(slug):
+    r = requests.get(f"https://apply.workable.com/api/v1/widget/accounts/{slug}?details=true", headers=HDRS, timeout=TIMEOUT)
+    if r.status_code == 429:
+        raise RateLimited(slug)
+    if r.status_code != 200:
+        return None
+    out = []
+    for j in r.json().get("jobs", []):
+        t = j.get("title", "")
+        if not TITLE_RE.search(t) or EXCLUDE_RE.search(t):
+            continue
+        desc = strip_html(j.get("description", ""))
+        loc = ", ".join(x for x in (j.get("city"), j.get("state"), j.get("country")) if x)
+        out.append({
+            "ats": "workable", "company": slug, "title": t,
+            "location": loc + (" / Remote" if j.get("telecommuting") else ""),
+            "date": (j.get("published_on") or j.get("created_at") or "")[:10],
+            "first_published": (j.get("published_on") or j.get("created_at") or "")[:10],
+            "url": j.get("url") or j.get("shortlink"),
+            "remote": bool(j.get("telecommuting")),
+            "comp": money(desc), "dept": j.get("department", ""), "desc": desc,
+        })
+    return out
+
+
+def smartrecruiters(slug):
+    out, offset = [], 0
+    while True:
+        r = requests.get(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100&offset={offset}",
+                         headers=HDRS, timeout=TIMEOUT)
+        if r.status_code == 429:
+            raise RateLimited(slug)
+        if r.status_code != 200:
+            return None
+        data = r.json()
+        if offset == 0 and not data.get("totalFound"):
+            return None  # unknown companies answer 200 with nothing in them
+        for j in data.get("content", []):
+            t = j.get("name", "")
+            if not TITLE_RE.search(t) or EXCLUDE_RE.search(t):
+                continue
+            d = requests.get(j.get("ref") or "", headers=HDRS, timeout=TIMEOUT) if j.get("ref") else None
+            ad = (d.json().get("jobAd") or {}).get("sections", {}) if d is not None and d.status_code == 200 else {}
+            desc = " ".join(strip_html((ad.get(k) or {}).get("text", "")) for k in
+                            ("jobDescription", "qualifications", "additionalInformation"))
+            loc = j.get("location") or {}
+            out.append({
+                "ats": "smartrecruiters", "company": slug, "title": t,
+                "location": loc.get("fullLocation", ""),
+                "date": (j.get("releasedDate") or "")[:10], "first_published": (j.get("releasedDate") or "")[:10],
+                "url": f"https://jobs.smartrecruiters.com/{slug}/{j.get('id')}",
+                "remote": bool(loc.get("remote")),
+                "comp": money(desc), "dept": (j.get("department") or {}).get("label", ""), "desc": desc,
+            })
+        offset += 100
+        if offset >= data.get("totalFound", 0):
+            return out
+
+
+def recruitee(slug):
+    r = requests.get(f"https://{slug}.recruitee.com/api/offers/", headers=HDRS, timeout=TIMEOUT)
+    if r.status_code != 200:
+        return None
+    out = []
+    for j in r.json().get("offers", []):
+        t = j.get("title", "")
+        if not TITLE_RE.search(t) or EXCLUDE_RE.search(t):
+            continue
+        desc = strip_html((j.get("description") or "") + " " + (j.get("requirements") or ""))
+        out.append({
+            "ats": "recruitee", "company": slug, "title": t,
+            "location": j.get("location", "") + (" / Remote" if j.get("remote") else ""),
+            "date": (j.get("published_at") or j.get("created_at") or "")[:10],
+            "first_published": (j.get("published_at") or j.get("created_at") or "")[:10],
+            "url": j.get("careers_url"),
+            "remote": bool(j.get("remote")),
+            "comp": money(desc), "dept": j.get("department", ""), "desc": desc,
+        })
+    return out
+
+
+def rippling(slug):
+    r = requests.get(f"https://ats.rippling.com/api/v2/board/{slug}/jobs", headers=HDRS, timeout=TIMEOUT)
+    if r.status_code != 200:
+        return None
+    out = []
+    for j in r.json().get("items", []):
+        t = j.get("name", "")
+        if not TITLE_RE.search(t) or EXCLUDE_RE.search(t):
+            continue
+        locs = j.get("locations") or []
+        created, desc = "", ""
+        page = requests.get(j.get("url") or "", headers=HDRS, timeout=TIMEOUT) if j.get("url") else None
+        if page is not None and page.status_code == 200:  # the list has no date or text; the page's data does
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', body_of(page), re.S)
+            if m:
+                stack = [json.loads(m.group(1))]
+                while stack:  # find the job object: it has createdOn and a description with a "role" part
+                    o = stack.pop()
+                    if isinstance(o, dict):
+                        dsc = o.get("description")
+                        if isinstance(dsc, dict) and "role" in dsc and isinstance(o.get("createdOn"), str):
+                            created = o["createdOn"][:10]
+                            desc = strip_html(dsc.get("role") or "")
+                            break
+                        stack.extend(o.values())
+                    elif isinstance(o, list):
+                        stack.extend(o)
+        out.append({
+            "ats": "rippling", "company": slug, "title": t,
+            "location": " | ".join(f"{x.get('name', '')} ({x.get('workplaceType', '')})" for x in locs),
+            "date": created, "first_published": created,
+            "url": j.get("url"),
+            "remote": any((x.get("workplaceType") or "") == "REMOTE" for x in locs),
+            "comp": money(desc), "dept": (j.get("department") or {}).get("name", ""), "desc": desc,
+        })
+    return out
+
+
+class RateLimited(Exception):
+    """A board that answered 429 is busy, not gone; reported as an error so check-boards.py skips it."""
+
+
 def run(fn, slug):
     try:
         res = fn(slug)
@@ -295,7 +386,9 @@ def main():
     out_path = args.out
     jobs = []
     boards = {}
-    tasks = [(gh, s) for s in dict.fromkeys(GREENHOUSE)] + [(ashby, s) for s in dict.fromkeys(ASHBY)] + [(lever, s) for s in dict.fromkeys(LEVER)]
+    tasks = ([(gh, s) for s in dict.fromkeys(GREENHOUSE)] + [(ashby, s) for s in dict.fromkeys(ASHBY)] + [(lever, s) for s in dict.fromkeys(LEVER)]
+             + [(workable, s) for s in dict.fromkeys(WORKABLE)] + [(smartrecruiters, s) for s in dict.fromkeys(SMARTRECRUITERS)]
+             + [(recruitee, s) for s in dict.fromkeys(RECRUITEE)] + [(rippling, s) for s in dict.fromkeys(RIPPLING)])
     with cf.ThreadPoolExecutor(max_workers=12) as ex:
         for slug, ats, status, res in ex.map(lambda t: run(*t), tasks):
             print(f"{ats:11s} {slug:22s} {status}", file=sys.stderr)
