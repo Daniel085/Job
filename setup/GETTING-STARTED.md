@@ -60,6 +60,7 @@ It then writes `Profile.md` and shows you a summary. Read the whole file. The se
 - Key Achievements. Every number here will be reused in resumes and letters. If a number is wrong or soft, fix it now.
 - Areas for Development. Honest gaps make the scoring useful. A profile with no gaps produces scores that mean nothing.
 - Most Recent Role. If you are between roles, this is where approved wording for the departure goes. It is used on forms and in interviews, never in a letter.
+- Earlier Roles. Two to four lines per older job, with the numbers. Resume bullets for those jobs come only from here.
 - Strengths and Unique Differentiators. This is what the letters lead with.
 
 Ask for changes in plain language:

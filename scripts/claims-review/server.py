@@ -10,6 +10,8 @@ Each package that wants review has applications/<pkg>/claims.json:
   "role": "Northwind",                     # PDF names: <pdf_prefix>-Resume-<role>.pdf, <pdf_prefix>-Cover-Letter-<role>.pdf
   "pdf_prefix": "Jordan-Avery",            # the candidate's name as it appears in PDF file names (optional)
   "pdf_role": "",                          # optional: replaces role in PDF names; "" leaves it out (a base resume)
+  "posting": "jobs/descriptions/X.md",     # optional: the saved posting, for the term check (else the checklist's
+                                           # **Description:** `path` line is used)
   "claims": [
     {"id": "c1", "label": "short name", "why": "where it comes from",
      "status": "pending",                  # pending | approved | edited | rejected
@@ -22,8 +24,12 @@ A claim with no locations is a note (for example, wording kept out of the materi
 Edits rewrite the text in the source file (HTML-escaped for .html files), so what is approved is what renders.
 The checklist's block between <!-- claims:start --> and <!-- claims:end --> is regenerated after every change.
 Render is refused while any claim is pending, or rejected while its text is still in the documents.
+The page also lists what scripts/resume-checks.py finds in the resume. Render is refused until each finding is
+fixed in the resume (it then disappears) or marked "keep as is"; those decisions are saved in claims.json under
+"check_decisions", keyed by the finding's exact text, so a changed finding has to be decided again.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -132,6 +138,85 @@ def files_of(pkg):
     return resume[:1] + letter[:1]
 
 
+# ---------- resume checks ----------
+
+def _load_checks():
+    """scripts/resume-checks.py as a module (its file name has a hyphen, so it is loaded by path)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("resume_checks", os.path.join(ROOT, "scripts", "resume-checks.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def posting_of(pkg, data):
+    """The saved job description for a package: "posting" in claims.json, else the checklist's Description line.
+    The path is relative to the repository root and must stay inside it."""
+    rel = data.get("posting")
+    if not rel:
+        p = os.path.join(pkg_dir(pkg), "application-checklist.md")
+        if os.path.isfile(p):
+            m = re.search(r"^\*\*Description:\*\*\s*`([^`]+)`", read(p), re.M)
+            rel = m.group(1) if m else None
+    if not rel:
+        return None
+    for base in (ROOT, pkg_dir(pkg)):
+        full = os.path.realpath(os.path.join(base, rel))
+        if full.startswith(os.path.realpath(ROOT) + os.sep) and os.path.isfile(full):
+            return full
+    return None
+
+
+def finding_key(f):
+    """A short key for one finding's exact content: when the resume changes the finding, the key changes."""
+    raw = json.dumps([f.get("check"), f.get("message"), f.get("items") or []], sort_keys=True)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def resume_checks(pkg, data):
+    """Findings from scripts/resume-checks.py for the package's resume, each with its key and whether the user kept it.
+    Render waits until every finding is fixed or kept."""
+    resume = [f for f in files_of(pkg) if f.endswith(".html")]
+    if not resume:
+        return {"findings": [], "posting": None}
+    try:
+        posting = posting_of(pkg, data)
+        skip = re.split(r"[^A-Za-z0-9]+", str(data.get("role") or ""))
+        found = _load_checks().run(read(safe_file(pkg, resume[0])), read(posting) if posting else None, skip)
+        kept = data.get("check_decisions") or {}
+        for f in found:
+            f["key"] = finding_key(f)
+            d = kept.get(f["key"])
+            f["kept"] = d.get("at") if d else None
+        return {"findings": found, "posting": os.path.relpath(posting, ROOT) if posting else None}
+    except Exception as e:  # a checker fault must not take the review page down
+        return {"findings": [], "posting": None, "error": str(e)}
+
+
+def decide_check(pkg, key, body):
+    """Keep a finding as is, or reopen it. Only a finding the resume currently has can be kept."""
+    data = load(pkg)
+    found = {f["key"]: f for f in resume_checks(pkg, data).get("findings", [])}
+    dec = data.setdefault("check_decisions", {})
+    action = body.get("action")
+    if action == "keep":
+        if key not in found:
+            raise ValueError("that finding is no longer in the resume checks; reload the page")
+        f = found[key]
+        dec[key] = {"check": f["check"], "message": f["message"], "at": now(), "decision": "keep"}
+        if body.get("note"):
+            dec[key]["note"] = body["note"]
+    elif action == "reopen":
+        dec.pop(key, None)
+    else:
+        raise ValueError("unknown action")
+    # decisions for findings the resume no longer has are dropped, so the file holds only what applies now
+    for k in [k for k in dec if k not in found]:
+        dec.pop(k)
+    save(pkg, data)
+    return data
+
+
 # ---------- checklist sync ----------
 
 STATUS_WORD = {"pending": "PENDING", "approved": "Approved", "edited": "Edited", "rejected": "Rejected"}
@@ -155,6 +240,10 @@ def sync_checklist(pkg, data):
         lines.append("%d. **%s%s:** %s. %s" % (i, st, when, c.get("label", ""), texts))
         if c.get("why"):
             lines.append("   Source: " + c["why"])
+    kept = list((data.get("check_decisions") or {}).values())
+    if kept:
+        lines += ["", "Resume checks kept as is:"]
+        lines += ["- %s (%s): %s%s" % (k["check"], k["at"][:10], k["message"], (" Note: " + k["note"]) if k.get("note") else "") for k in kept]
     lines += ["", end]
     a, b = s.index(start), s.index(end) + len(end)
     write(p, s[:a] + "\n".join(lines) + s[b:])
@@ -354,6 +443,10 @@ def render(pkg):
     missing = [l["text"][:60] for c in data["claims"] for l in c.get("locations", []) if not location_found(pkg, l)]
     if missing:
         raise ValueError("claim text not found in the files (edited by hand?): " + "; ".join(missing))
+    ck = resume_checks(pkg, data)
+    undecided = [f["check"] for f in ck.get("findings", []) if not f.get("kept")]
+    if undecided:
+        raise ValueError("fix in the resume or keep as is, first: resume checks " + ", ".join(undecided))
     role = data.get("role") or pkg
     prefix = (data.get("pdf_prefix") + "-") if data.get("pdf_prefix") else ""
     # "pdf_role" overrides the role in file names; "" leaves it out (for a base resume sent
@@ -427,6 +520,7 @@ class H(BaseHTTPRequestHandler):
                         l["found"] = location_found(pkg, l)
                 data["files"] = files_of(pkg)
                 data["counts"] = summary(data)
+                data["checks"] = resume_checks(pkg, data)
                 return self.j(data)
             if len(parts) == 3 and parts[0] == "preview":
                 return self.send(200, preview(parts[1], parts[2]), "text/html")
@@ -449,6 +543,9 @@ class H(BaseHTTPRequestHandler):
                 return self.j({"ok": True})
             if len(parts) == 4 and parts[:2] == ["api", "pkg"] and parts[3] == "approve-all":
                 approve_all(parts[2])
+                return self.j({"ok": True})
+            if len(parts) == 5 and parts[:2] == ["api", "pkg"] and parts[3] == "check":
+                decide_check(parts[2], parts[4], body)
                 return self.j({"ok": True})
             if len(parts) == 4 and parts[:2] == ["api", "pkg"] and parts[3] == "render":
                 return self.j({"ok": True, "results": render(parts[2])})

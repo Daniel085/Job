@@ -37,6 +37,23 @@
 
 ---
 
+## Earlier Roles
+
+<!-- One block per earlier job, newest first. Resume bullets for these jobs are written only from what is here: a number or a detail that is missing from this section does not go on a resume. Two to four lines per role is enough. -->
+
+**[Job Title]** at **[Company Name]** ([Start Date] - [End Date], [Location])
+
+- [What you owned or did, in the weakest verb the evidence supports]
+- [Achievement with its number and what it was measured against]
+- [Achievement with its number]
+
+**[Job Title]** at **[Company Name]** ([Start Date] - [End Date], [Location])
+
+- [What you owned or did]
+- [Achievement with its number]
+
+---
+
 ## Core Areas of Expertise
 
 <!-- Organize skills into 3-5 categories relevant to your target roles -->

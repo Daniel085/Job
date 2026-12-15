@@ -10,6 +10,7 @@ A complete Profile.md for the fictional candidate:
 - Quantified achievements with the number and the source
 - An honest "Areas for Development" section
 - A "Most Recent Role" block with approved reason-for-leaving wording (used on forms and in interviews, never in a letter)
+- An "Earlier Roles" block that backs every bullet and figure the example resume uses for the older jobs
 - An "Approved Wording and Corrections" log: phrases that were corrected once and must not come back
 
 ### applications/northwind-platform-pm/

@@ -296,6 +296,8 @@ Closed roles' folders are deleted, not archived; they stay in git history and re
 
 Render produces both PDFs with Chrome and checks the page counts. It is refused while any claim is pending.
 
+Above the preview, a Resume checks panel lists what `scripts/resume-checks.py` finds in the resume (no location, first person, long paragraphs, parser risks, posting terms the resume never uses). Render also waits until each finding is decided: fix it in the resume and it disappears, or press Keep as is. A kept finding that changes after an edit has to be decided again.
+
 ### Rendering and linting
 
 - `scripts/build-resume.sh in.html out.pdf` fails unless the resume is exactly two pages.
@@ -380,6 +382,7 @@ Run scripts from the repository root. Scripts that use Chrome, Docker, or the ne
 | `scripts/build-letter.sh in.md out.pdf` | Render a letter; fails unless one page |
 | `scripts/lint-claims.sh [files]` | Check for corrected phrases; exits 1 on a hit |
 | `scripts/lint-style.sh [files]` | Check for phrasing that reads as machine-written; exits 1 on a hit |
+| `python3 -I scripts/resume-checks.py <resume.html> [--posting file]` | List what resume scanners flag: missing location, first person, long paragraphs, repeated verbs, bullets without numbers, parser-unfriendly lines, unused posting terms; exits 0 unless `--strict` |
 | `python3 -I scripts/style-examples.py [N]` | Your own wording edits, newest first: the reference for tone |
 
 ---
@@ -436,6 +439,7 @@ scripts/
   build-letter.sh            one-page letter render
   lint-claims.sh             corrected-phrase linter
   lint-style.sh              machine-written-phrasing linter
+  resume-checks.py           what resume scanners flag (location, pronouns, parser risks, posting terms)
   style-examples.py          your wording edits, the reference for tone
 
 .claude/
@@ -495,4 +499,18 @@ docs/                        method and workflow guides
 
 ## Contributing
 
-Improvements to the scripts, skills, templates, or rules are welcome as pull requests. Personal materials never belong here; the fictional example exists so the structure can be shown without anyone's real record.
+Improvements to the scripts, skills, templates, or rules are welcome as pull requests. Personal materials never belong here; the fictional example exists so the structure can be shown without anyone's real record. By opening a pull request you agree that the maintainer may license your contribution under the terms below and under separate commercial terms.
+
+---
+
+## License
+
+Required Notice: Copyright 2026 Daniel O'Rorke (https://github.com/Daniel085/Job)
+
+This repository is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). In plain words:
+
+- **Running your own job search with it is permitted**, including when the job you find pays you. The maintainer grants this in addition to the license's own personal-use terms.
+- **Changing it and sharing your changes is permitted** for the same purposes, as long as the license and the notice line above travel with every copy.
+- **Commercial use is not covered.** Using it with paying clients (career coaching, outplacement, resume writing), reselling it, or offering it as a hosted service needs a separate license. Open an issue to ask for one.
+
+The license text governs; this summary does not replace it.

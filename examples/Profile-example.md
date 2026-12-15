@@ -19,7 +19,7 @@
 
 ## Professional Summary
 
-Product manager with eleven years in B2B software, eight on developer-facing API products. Most recently owned the public API and developer portal for Ledgerline, a payments-reconciliation platform used by 2,400 finance teams, taking it from a partner-only integration to a self-serve platform with 900 active API customers. Earlier led the webhooks and events product at Brightmail (email API) through a migration that cut delivery-failure tickets 35%. Works hands-on: prototypes with AI coding tools, reads API proposals closely, and keeps Architecture in the loop on standards.
+Product manager with eleven years in B2B software, eight on developer-facing API products. Most recently owned the public API and developer portal for Ledgerline, a payments-reconciliation platform used by 2,400 finance teams, taking it from a partner-only integration to a self-serve platform with 900 active API customers. Earlier led the webhooks and events product at Brightmail (email API) through a migration that cut delivery-failure tickets 35%. Works hands-on: prototypes with AI coding tools before writing a PRD, prefers small experiments to big launches, reads API proposals closely, and keeps Architecture in the loop on standards.
 
 ---
 
@@ -29,12 +29,37 @@ Product manager with eleven years in B2B software, eight on developer-facing API
 
 Owned the public REST API, webhooks, SDKs in four languages, and developer.ledgerline.example. The reconciliation engine and its data model were designed before Jordan joined; Jordan's work was the surface developers use to reach it.
 
-- Built the developer portal (docs generated from the OpenAPI definition by AI agents and reviewed by the team; Jordan designed the review process, not the API's resource model)
-- Co-wrote the API design standards with Architecture (error format, pagination, idempotency keys, deprecation policy); reviewed every API proposal across four teams
+- Built the developer portal (reference docs and code samples generated from the OpenAPI definition by AI agents and reviewed by the team; Jordan designed the review process, not the API's resource model). The system produces a gap report that names where the definition is ambiguous instead of guessing
+- Co-wrote the API design standards with Architecture (RFC 9457 error format, cursor pagination, idempotency keys, deprecation policy); reviewed every API proposal across four engineering teams
 - Led the move from partner-only access to self-serve signup: 900 active API customers within fourteen months, 31% of new revenue in 2025 from self-serve
 - Prototyped the Ledgerline MCP server so AI agents could query reconciliation state; the prototype became the basis for the 2026 roadmap item
 
 **Reason for leaving (forms and interviews only, never in a letter):** Ledgerline merged its platform and core product teams in December 2025 and the developer-platform PM role was consolidated. The portal and the v2 API shipped before that.
+
+---
+
+## Earlier Roles
+
+What each earlier role's resume bullets draw on. A figure that is not here does not go on a resume.
+
+**Brightmail, Senior Product Manager, Events and Webhooks** (January 2020 - February 2023, Portland, hybrid)
+
+- Owned webhooks, event streams, and the event-replay feature for a transactional email API serving 18,000 sending domains
+- Retired a legacy polling endpoint used by 1,100 customers over nine months with no forced cutoff; delivery-failure support tickets fell 35% after the migration
+- Shipped signed webhook payloads and event replay
+- Ran quarterly customer councils with twelve integrators; the findings became the 2022 events roadmap
+
+**Civic Transit Labs, Product Manager** (June 2017 - December 2019, Seattle)
+
+- Launched an open transit-data API for three regional agencies; 140 registered developers and four production apps in the first year
+- Wrote the technical appendices of the data-sharing agreements with agency counsel; set the API's rate-limit and attribution policies
+- Built the first developer newsletter and office-hours program; attendance averaged 25 developers a month
+
+**Harborview Software, Associate Product Manager, then Product Manager** (August 2014 - May 2017, Seattle)
+
+- Owned internal reporting tools used by 300 employees, then the customer-facing reporting API
+- Reduced report-generation time from hours to minutes by moving to scheduled exports
+- Wrote the company's first API changelog and deprecation-notice process
 
 ---
 
@@ -57,7 +82,7 @@ Owned the public REST API, webhooks, SDKs in four languages, and developer.ledge
 
 ### Leadership and Collaboration
 - Individual contributor throughout; has never formally managed people
-- Onboarded and mentored two PMs at Ledgerline; wrote the team's PRD and API-review templates
+- Onboarded and mentored two PMs at Ledgerline; wrote the team's PRD and API-review templates, which the platform group still uses
 - Leads cross-functional launches (engineering, support, marketing, legal)
 
 ---
@@ -90,15 +115,15 @@ Owned the public REST API, webhooks, SDKs in four languages, and developer.ledge
 
 ### Tools and Platforms
 - Linear, Jira, Amplitude, Metabase, Segment
-- Claude Code and Cursor for prototyping; Python and TypeScript for small tools (reads production code, does not ship it)
+- Claude Code and Cursor for prototyping, used daily; Python and TypeScript for small tools (reads production code, does not ship it)
 
 ---
 
 ## GitHub Portfolio
 
 - `ledgerline-mcp-prototype` (fork of the public repo): the MCP server prototype described above
-- `webhook-replay-demo`: a small Node service showing event replay with signed payloads
-- `reconciliation-notebooks`: Jupyter notebooks used for customer discovery analysis
+- `webhook-replay-demo` (2022): a small Node service showing event replay with signed payloads, used in Brightmail customer councils to explain the design before it shipped
+- `reconciliation-notebooks` (2024): Jupyter analysis of 60 partner-integration interviews that set the self-serve launch's eligibility rules
 
 ---
 
@@ -119,7 +144,10 @@ Owned the public REST API, webhooks, SDKs in four languages, and developer.ledge
 - B.A. Economics, University of Oregon, 2014
 
 ### Certifications
-- Certified Scrum Product Owner (CSPO)
+- Certified Scrum Product Owner (CSPO), Scrum Alliance
+
+### Writing
+- Articles on API deprecation without a cliff and on agent-generated documentation with human review (2024-2025)
 
 ---
 

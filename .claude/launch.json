@@ -5,6 +5,17 @@
       "name": "claims-review",
       "url": "http://127.0.0.1:8765",
       "port": 8765
+    },
+    {
+      "name": "claims-review-example",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "scripts/claims-review/server.py",
+        "8766",
+        "examples/applications"
+      ],
+      "port": 8766
     }
   ]
 }

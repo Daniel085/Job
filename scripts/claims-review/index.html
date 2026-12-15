@@ -54,6 +54,17 @@
   #wraps.ok { color: var(--ok); }
   #wraps.warn { color: var(--pending); }
   #wraps ul { margin: 4px 0 0 18px; padding: 0; color: var(--ink); }
+  #checks { display: none; padding: 6px 12px; font-size: 12.5px; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--pending); max-height: 40vh; overflow-y: auto; }
+  #checks.ok { color: var(--ok); }
+  #checks summary { cursor: pointer; }
+  #checks dl { margin: 6px 0 2px; color: var(--ink); }
+  #checks dt { font-weight: 600; margin-top: 6px; }
+  #checks dd { margin: 0; }
+  #checks dd ul { margin: 2px 0 0 18px; padding: 0; color: var(--muted); }
+  #checks .src { color: var(--muted); margin-top: 6px; }
+  #checks dd.kept { color: var(--muted); }
+  #checks dt.kept { color: var(--muted); font-weight: 400; }
+  #checks button { margin-top: 4px; font-size: 12px; padding: 2px 8px; }
   #nodoc { display: none; padding: 8px 12px; background: var(--pending-bg); color: var(--pending); font-size: 13px; border-bottom: 1px solid var(--line); }
   .actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
   textarea { width: 100%; min-height: 70px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px; resize: vertical; }
@@ -83,6 +94,7 @@
   <section id="right">
     <div class="tabs" id="tabs"></div>
     <div id="wraps"></div>
+    <div id="checks"></div>
     <div id="nodoc">The selected claim does not appear in the resume or the letter. It is a wording question for future packages.</div>
     <iframe id="frame" title="Document preview"></iframe>
   </section>
@@ -142,12 +154,43 @@ function counts() {
   const decided = c.approved + c.edited;
   $('#counts').textContent = `${decided} decided, ${c.pending} pending${c.rejected ? ', ' + c.rejected + ' rejected' : ''}`;
   const blocking = state.data.claims.filter(x => x.status === 'pending' || (x.status === 'rejected' && (x.locations || []).length)).length;
-  $('#render').disabled = blocking > 0;
-  $('#render').title = $('#render').disabled ? 'Resolve every pending claim, and edit any rejected claim out of the documents, first' : 'Render the resume and letter PDFs';
+  const ck = state.data.checks || {};
+  const openChecks = (ck.findings || []).filter(f => !f.kept).length;
+  $('#render').disabled = blocking > 0 || openChecks > 0;
+  $('#render').title = blocking > 0 ? 'Resolve every pending claim, and edit any rejected claim out of the documents, first'
+    : openChecks > 0 ? `Decide the resume checks first: fix each in the resume, or keep it as is (${openChecks} open)`
+    : 'Render the resume and letter PDFs';
   $('#approveAll').disabled = c.pending === 0;
+}
+// Resume checks: what scripts/resume-checks.py finds in the resume. Each must be fixed in the resume (it then
+// disappears) or kept as is before Render PDFs unlocks; a kept finding that changes has to be decided again.
+function checks() {
+  const box = $('#checks'), ck = state.data.checks;
+  if (!ck || !state.data.files.some(f => f.endsWith('.html'))) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  if (ck.error) { box.className = ''; box.textContent = 'Resume checks could not run: ' + ck.error; return; }
+  const f = ck.findings || [];
+  box.className = f.length ? '' : 'ok';
+  const src = ck.posting ? `Posting terms counted from ${esc(ck.posting)}.` : 'No saved posting found for this package, so posting terms were not counted.';
+  if (!f.length) { box.textContent = 'Resume checks: nothing to look at'; return; }
+  const undecided = f.filter(x => !x.kept);
+  box.className = undecided.length ? '' : 'ok';
+  const was = box.querySelector('details');
+  // open by default while anything is undecided; afterwards keep whatever the user chose
+  const open = undecided.length ? (was ? was.open || !box.dataset.seen : true) : (was && was.open);
+  box.dataset.seen = '1';
+  const head = undecided.length
+    ? `Resume checks: ${undecided.length} of ${f.length} to decide before rendering (${undecided.map(x => esc(x.check)).join(', ')})`
+    : `Resume checks: all ${f.length} kept as is`;
+  box.innerHTML = `<details${open ? ' open' : ''}><summary>${head}</summary><dl>` +
+    f.map(x => `<dt class="${x.kept ? 'kept' : ''}">${esc(x.check)}${x.kept ? ' (kept as is ' + esc(x.kept.slice(0, 10)) + ')' : ''}</dt>` +
+      `<dd class="${x.kept ? 'kept' : ''}">${esc(x.message)}${(x.items || []).length ? '<ul>' + x.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : ''}` +
+      `<div><button data-check="${esc(x.key)}" data-act="${x.kept ? 'reopen' : 'keep'}">${x.kept ? 'Reopen' : 'Keep as is'}</button></div></dd>`).join('') +
+    `</dl><div class="src">${src} Fix a finding in the resume and it disappears; otherwise choose Keep as is. Render PDFs waits until every finding is decided.</div></details>`;
 }
 function renderAll(reloadFrame) {
   counts();
+  checks();
   const cur = state.data.claims.find(c => c.id === state.active);
   $('#nodoc').style.display = cur && !(cur.locations || []).length ? 'block' : 'none';
   const list = $('#list');
@@ -289,6 +332,13 @@ $('#render').addEventListener('click', async () => {
     toast(r.results.map(x => `${x.file}: ${x.pages} page${x.pages === 1 ? '' : 's'}${x.ok ? '' : ' (expected ' + x.expected + ')'}`).join('\n'), !r.results.every(x => x.ok));
   } catch (e) { toast(e.message, true); }
   b.textContent = 'Render PDFs'; await openPkg(state.pkg, true);
+});
+$('#checks').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-check]');
+  if (!b) return;
+  e.preventDefault();
+  try { await api(`/api/pkg/${encodeURIComponent(state.pkg)}/check/${encodeURIComponent(b.dataset.check)}`, { action: b.dataset.act }); await openPkg(state.pkg, true); }
+  catch (err) { toast(err.message, true); }
 });
 loadPackages().catch(e => toast(e.message, true));
 </script>

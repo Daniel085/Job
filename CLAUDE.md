@@ -61,8 +61,9 @@ All resume HTML files follow a 2-page print-optimized format with CSS page break
    - Keep the summary under about 80 words.
    - Order bullets for the posting, and list the posting's terms the record cannot back as interview questions.
 5. Keep the `<style>` block; it carries the page-break rules
-6. Render with `scripts/build-resume.sh <html> <pdf>`, which fails if the result is not exactly 2 pages
-7. Save as `applications/{company-role}/resume-{company-role}.html`, next to the cover letter, PDFs, and `application-checklist.md` for that role
+6. Run `python3 -I scripts/resume-checks.py <html> --posting <description> --skip <Company>` and act on each finding or leave it on purpose. A posting term is mirrored only where Profile.md backs it; a repeated verb is varied only if the replacement claims the same thing; a bullet without a number is a question for the resume interview, never a reason to add one
+7. Render with `scripts/build-resume.sh <html> <pdf>`, which fails if the result is not exactly 2 pages
+8. Save as `applications/{company-role}/resume-{company-role}.html`, next to the cover letter, PDFs, and `application-checklist.md` for that role
 
 **Key differentiators to emphasize** come from Profile.md's "Strengths & Unique Differentiators" section. Read them there rather than carrying a copy here; the copy goes stale.
 
@@ -94,7 +95,8 @@ python3 -I scripts/claims-review/server.py 8765 examples/applications # try it o
 - The left side lists each claim with its source; the right side shows the resume and letter laid out at the printed page width, with every claim highlighted in place.
 - Keys: J/K move, A approve, E edit, R reject, U back to pending, Cmd/Ctrl+Enter save an edit. Edits are written into the source files, so what is approved is what renders.
 - A line-break check lists stranded words and wrapped headers in the preview; the preview wraps exactly as the PDF will.
-- Render PDFs stays locked while any claim is pending, or rejected while its text is still in the documents. It renders with headless Chrome or Chromium (set `CHROME` to choose one) and checks for 2 resume pages and 1 letter page. PDF names come from `role` and `pdf_prefix` in `claims.json`; `"pdf_role": ""` leaves the role out, for a base resume whose file name shows on every application.
+- A resume-checks line above the preview lists what `scripts/resume-checks.py` finds in the resume. It reads the saved posting from `"posting"` in `claims.json`, or from the checklist's ``**Description:** `path` `` line. Render PDFs stays locked until every finding is decided: fix it in the resume and it disappears, or press Keep as is. Decisions are saved in `claims.json` under `check_decisions`, keyed by the finding's exact text, so a finding that changes after an edit must be decided again; kept findings are listed in the checklist's claims block.
+- Render PDFs stays locked while any claim is pending, or rejected while its text is still in the documents, or any resume check is undecided. It renders with headless Chrome or Chromium (set `CHROME` to choose one) and checks for 2 resume pages and 1 letter page. PDF names come from `role` and `pdf_prefix` in `claims.json`; `"pdf_role": ""` leaves the role out, for a base resume whose file name shows on every application.
 - The checklist's claims block is rewritten after every decision, with dates.
 - `.claude/launch.json` has a `claims-review` entry that opens the running server in the Claude desktop app's browser pane. On macOS, start the server from a terminal: the desktop app's own launcher may not be allowed to read ~/Documents.
 
@@ -169,7 +171,7 @@ I've drafted your Profile.md from your resume and LinkedIn. Let me clarify a few
 - Use `/templates/Profile-template.md` as structure guide
 - Map parsed data + user responses to appropriate sections
 - Reference `/examples/Profile-example.md` for formatting patterns (it describes a fictional candidate)
-- Ensure all required sections are populated, including "Most Recent Role," "Areas for Development," and an empty "Approved Wording and Corrections" log
+- Ensure all required sections are populated, including "Most Recent Role," "Earlier Roles" (the bullets and figures for each older job), "Areas for Development," and an empty "Approved Wording and Corrections" log
 - Include inline comments where user should add more detail
 - Save to `/Profile.md`
 
@@ -326,7 +328,7 @@ Ready to create tailored resumes for top matches? (Yes/No)
 # 2. Create applications/{company-role}/resume-{company-role}.html from applications/generic/resume-designed.html
 # 3. Create applications/{company-role}/cover-letter-{company-role}.md
 # 4. Create applications/{company-role}/application-checklist.md and claims.json (every claim, with exact text and file)
-# 5. scripts/lint-claims.sh
+# 5. scripts/lint-claims.sh, scripts/lint-style.sh, and python3 -I scripts/resume-checks.py <resume.html> --posting <description>
 # 6. The user reviews the claims in the claims review tool and presses Render PDFs there
 #    (or, without the tool, after confirming the claims:
 #     scripts/build-resume.sh applications/{company-role}/resume-{company-role}.html applications/{company-role}/{Name}-Resume-{Role}.pdf
@@ -434,6 +436,7 @@ Proceed with these updates? (Yes/No)
 - `sweep-boards.py` - Sweeps Greenhouse, Ashby, and Lever boards for postings with matching titles: `--preset pm` (default), `--preset gtm` (sales, revenue, growth, commercial, customer success, partnerships leadership), or `--titles REGEX`; edit the slug lists. Standard library only.
 - `lint-claims.sh` - Greps application materials for phrases that have already been corrected once (add your own patterns)
 - `lint-style.sh` - Greps application materials for phrasing that reads as machine-written (`docs/Writing-Style.md`)
+- `resume-checks.py <resume.html> [--posting file] [--skip Company]` - What resume scanners flag and the linters do not: no location in the header, first person, paragraphs over 40 words, a repeated opening verb, bullets without a number, headings and lines that parsers split or drop, and repeated posting terms the resume never uses. Every finding is for the user to weigh; it exits 0 unless `--strict`
 - `style-examples.py` - Prints the user's own wording edits from every package's `claims.json`, newest first; read before drafting
 - `build-resume.sh` - Renders a resume HTML to PDF with headless Chrome and fails if it is not two pages
 - `build-letter.sh` - Renders a cover letter Markdown file to a one-page PDF (headless Chrome; no pandoc)
@@ -556,7 +559,7 @@ When the user provides a job posting URL or description:
 
 ## Notes
 
-- This is a job search repository, not a software project; the only checks are `scripts/lint-claims.sh` and the two-page rule in `scripts/build-resume.sh`
+- This is a job search repository, not a software project; the checks are `scripts/lint-claims.sh`, `scripts/lint-style.sh`, `scripts/resume-checks.py`, and the two-page rule in `scripts/build-resume.sh`
 - Focus is on document generation, fit analysis, and application tracking
 - All application materials must be tailored, never generic
 - Treat the repository as public unless you know otherwise: no contact details or compensation in anything on the template branch
