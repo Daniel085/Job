@@ -13,6 +13,8 @@ Built November 2026. The ceiling on the resumes is missing evidence, not phrasin
 2. Pick the mode.
    - **Deep:** one role, end to end. Do this when a role's bullets lack results or a correction is pending (pending claims in a package often point here).
    - **Targeted:** one posting. List its requirements, mark each as backed, thin, or absent in Profile.md, and interview only on thin and absent ones. Five to eight questions.
+   - **Queued from the claims review:** a resume-check finding sent with "Interview me" is saved in the package's `claims.json` under `check_decisions` with `"decision": "interview"` and a prompt, and listed in its checklist. Start from those (targeted mode on that package): for a "numbers" finding, read the resume's bullets that contain no digit and take the ones the posting cares about first; for "posting-terms," ask whether the record backs each term. The finding stays decided; what the candidate confirms reaches later packages through Profile.md.
+   - **New user:** right after Profile.md is first drafted (setup Step 6 in CLAUDE.md), deep mode on the most recent one or two roles, starting with the achievements that have no result.
 3. Open the notes file `interviews/{role-or-company}-{YYYY-MM-DD}.md` (private, like `network/`). If one exists for the role, resume from its "Open threads" list instead of starting over.
 4. Write down, before asking anything, what Profile.md already says about the role and what it explicitly rules out ("Not on the record" lines). Never re-ask a settled point unless the posting needs more detail on it.
 

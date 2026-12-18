@@ -65,6 +65,8 @@
   #checks dd.kept { color: var(--muted); }
   #checks dt.kept { color: var(--muted); font-weight: 400; }
   #checks button { margin-top: 4px; font-size: 12px; padding: 2px 8px; }
+  #checks button + button { margin-left: 6px; }
+  #checks .prompt { margin-top: 4px; padding: 4px 6px; background: var(--bg, #fff); border: 1px solid var(--line); color: var(--ink); font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; white-space: pre-wrap; }
   #nodoc { display: none; padding: 8px 12px; background: var(--pending-bg); color: var(--pending); font-size: 13px; border-bottom: 1px solid var(--line); }
   .actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
   textarea { width: 100%; min-height: 70px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px; resize: vertical; }
@@ -158,12 +160,13 @@ function counts() {
   const openChecks = (ck.findings || []).filter(f => !f.kept).length;
   $('#render').disabled = blocking > 0 || openChecks > 0;
   $('#render').title = blocking > 0 ? 'Resolve every pending claim, and edit any rejected claim out of the documents, first'
-    : openChecks > 0 ? `Decide the resume checks first: fix each in the resume, or keep it as is (${openChecks} open)`
+    : openChecks > 0 ? `Decide the resume checks first: fix each in the resume, keep it as is, or send it to the interview (${openChecks} open)`
     : 'Render the resume and letter PDFs';
   $('#approveAll').disabled = c.pending === 0;
 }
 // Resume checks: what scripts/resume-checks.py finds in the resume. Each must be fixed in the resume (it then
-// disappears) or kept as is before Render PDFs unlocks; a kept finding that changes has to be decided again.
+// disappears), kept as is, or (bullets without numbers, posting terms) sent to the resume interview before Render
+// PDFs unlocks; a decided finding that changes has to be decided again.
 function checks() {
   const box = $('#checks'), ck = state.data.checks;
   if (!ck || !state.data.files.some(f => f.endsWith('.html'))) { box.style.display = 'none'; return; }
@@ -181,12 +184,20 @@ function checks() {
   box.dataset.seen = '1';
   const head = undecided.length
     ? `Resume checks: ${undecided.length} of ${f.length} to decide before rendering (${undecided.map(x => esc(x.check)).join(', ')})`
-    : `Resume checks: all ${f.length} kept as is`;
+    : `Resume checks: all ${f.length} decided`;
+  const label = x => !x.kept ? '' : x.decision === 'interview'
+    ? ' (sent to the interview ' + esc(x.kept.slice(0, 10)) + ')' : ' (kept as is ' + esc(x.kept.slice(0, 10)) + ')';
+  const buttons = x => x.kept
+    ? `<button data-check="${esc(x.key)}" data-act="reopen">Reopen</button>` +
+      (x.decision === 'interview' ? `<button data-copy="${esc(x.interview_prompt || '')}">Copy interview prompt</button>` : '')
+    : `<button data-check="${esc(x.key)}" data-act="keep">Keep as is</button>` +
+      (x.interview ? `<button data-check="${esc(x.key)}" data-act="interview" title="Only you can answer this one. Queue it for the resume interview; the package can go out now, and what you confirm reaches later packages through your profile.">Interview me</button>` : '');
   box.innerHTML = `<details${open ? ' open' : ''}><summary>${head}</summary><dl>` +
-    f.map(x => `<dt class="${x.kept ? 'kept' : ''}">${esc(x.check)}${x.kept ? ' (kept as is ' + esc(x.kept.slice(0, 10)) + ')' : ''}</dt>` +
+    f.map(x => `<dt class="${x.kept ? 'kept' : ''}">${esc(x.check)}${label(x)}</dt>` +
       `<dd class="${x.kept ? 'kept' : ''}">${esc(x.message)}${(x.items || []).length ? '<ul>' + x.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : ''}` +
-      `<div><button data-check="${esc(x.key)}" data-act="${x.kept ? 'reopen' : 'keep'}">${x.kept ? 'Reopen' : 'Keep as is'}</button></div></dd>`).join('') +
-    `</dl><div class="src">${src} Fix a finding in the resume and it disappears; otherwise choose Keep as is. Render PDFs waits until every finding is decided.</div></details>`;
+      (x.decision === 'interview' ? `<div class="prompt">${esc(x.interview_prompt || '')}</div>` : '') +
+      `<div>${buttons(x)}</div></dd>`).join('') +
+    `</dl><div class="src">${src} Fix a finding in the resume and it disappears; otherwise choose Keep as is, or Interview me where only you have the answer (bullets without numbers, posting terms): paste the prompt into Claude Code to start the resume interview. Render PDFs waits until every finding is decided.</div></details>`;
 }
 function renderAll(reloadFrame) {
   counts();
@@ -334,6 +345,20 @@ $('#render').addEventListener('click', async () => {
   b.textContent = 'Render PDFs'; await openPkg(state.pkg, true);
 });
 $('#checks').addEventListener('click', async e => {
+  const c = e.target.closest('button[data-copy]');
+  if (c) {
+    e.preventDefault();
+    const copied = await navigator.clipboard.writeText(c.dataset.copy).then(() => true, () => {
+      // some embedded browsers refuse the Clipboard API; the older copy command still works there
+      const t = document.createElement('textarea');
+      t.value = c.dataset.copy; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      const ok = document.execCommand('copy'); t.remove(); return ok;
+    });
+    toast(copied ? 'Copied. Paste it into Claude Code to start the resume interview.'
+      : 'Could not copy; select the prompt text and copy it by hand.', !copied);
+    return;
+  }
   const b = e.target.closest('button[data-check]');
   if (!b) return;
   e.preventDefault();

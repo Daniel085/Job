@@ -1,4 +1,4 @@
-"""Render waits for the resume checks: each finding is fixed in the resume or kept as is (claims review server)."""
+"""Render waits for the resume checks: each finding is fixed in the resume, kept as is, or sent to the resume interview (claims review server)."""
 import importlib.util
 import json
 import os
@@ -64,6 +64,36 @@ class CheckGate(unittest.TestCase):
         with open(p, "w") as fh:
             fh.write(s.replace("I ran", "my team and I ran"))
         self.assertTrue(any(not x["kept"] for x in self.findings()))
+
+    def test_interview_decides_a_numbers_finding(self):
+        f = next(x for x in self.findings() if x["check"] == "numbers")
+        self.assertTrue(f["interview"])
+        self.assertIn("applications/acme-pm", f["interview_prompt"])
+        self.srv.decide_check(self.pkg, f["key"], {"action": "interview"})
+        got = next(x for x in self.findings() if x["key"] == f["key"])
+        self.assertTrue(got["kept"])
+        self.assertEqual(got["decision"], "interview")
+        saved = self.srv.load(self.pkg)["check_decisions"][f["key"]]
+        self.assertEqual(saved["decision"], "interview")
+        self.assertIn("resume-interview", saved["prompt"])
+
+    def test_interview_refused_for_a_finding_it_cannot_answer(self):
+        f = next(x for x in self.findings() if x["check"] == "first-person")
+        self.assertFalse(f["interview"])
+        with self.assertRaises(ValueError):
+            self.srv.decide_check(self.pkg, f["key"], {"action": "interview"})
+
+    def test_checklist_lists_findings_sent_to_the_interview(self):
+        p = os.path.join(self.tmp, self.pkg, "application-checklist.md")
+        with open(p, "w") as fh:
+            fh.write("# Checklist\n\n<!-- claims:start -->\n<!-- claims:end -->\n")
+        f = next(x for x in self.findings() if x["check"] == "numbers")
+        data = self.srv.decide_check(self.pkg, f["key"], {"action": "interview"})
+        self.srv.sync_checklist(self.pkg, data)
+        with open(p) as fh:
+            s = fh.read()
+        self.assertIn("sent to the resume interview", s)
+        self.assertNotIn("kept as is", s)
 
     def test_unknown_finding_cannot_be_kept(self):
         with self.assertRaises(ValueError):

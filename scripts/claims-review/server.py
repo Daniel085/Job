@@ -25,8 +25,11 @@ Edits rewrite the text in the source file (HTML-escaped for .html files), so wha
 The checklist's block between <!-- claims:start --> and <!-- claims:end --> is regenerated after every change.
 Render is refused while any claim is pending, or rejected while its text is still in the documents.
 The page also lists what scripts/resume-checks.py finds in the resume. Render is refused until each finding is
-fixed in the resume (it then disappears) or marked "keep as is"; those decisions are saved in claims.json under
-"check_decisions", keyed by the finding's exact text, so a changed finding has to be decided again.
+fixed in the resume (it then disappears), marked "keep as is", or, for findings only the candidate can answer
+(bullets without numbers, posting terms the record lacks), sent to the resume interview. Those decisions are saved
+in claims.json under "check_decisions", keyed by the finding's exact text, so a changed finding has to be decided
+again. A finding sent to the interview counts as decided: the package can go out now, and what the interview finds
+reaches later packages through Profile.md.
 """
 import datetime
 import hashlib
@@ -188,22 +191,45 @@ def resume_checks(pkg, data):
             f["key"] = finding_key(f)
             d = kept.get(f["key"])
             f["kept"] = d.get("at") if d else None
+            f["decision"] = (d.get("decision") or "keep") if d else None
+            f["interview"] = f["check"] in INTERVIEW_CHECKS
+            if f["interview"]:
+                f["interview_prompt"] = interview_prompt(pkg, f)
         return {"findings": found, "posting": os.path.relpath(posting, ROOT) if posting else None}
     except Exception as e:  # a checker fault must not take the review page down
         return {"findings": [], "posting": None, "error": str(e)}
 
 
+# Findings the candidate alone can answer: a bullet's missing result, or a posting term the record may back.
+INTERVIEW_CHECKS = {"numbers", "posting-terms"}
+
+
+def interview_prompt(pkg, f):
+    """What to tell Claude Code to start the resume interview on one finding."""
+    if f["check"] == "numbers":
+        what = "the resume bullets that carry no number, starting with the ones the posting cares about"
+    else:
+        what = "these posting terms the resume never uses: " + "; ".join(f.get("items") or [])
+    return ("Run the resume-interview skill in targeted mode for applications/%s: %s. "
+            "One question at a time; never suggest a number." % (pkg, what))
+
+
 def decide_check(pkg, key, body):
-    """Keep a finding as is, or reopen it. Only a finding the resume currently has can be kept."""
+    """Keep a finding as is, send it to the resume interview, or reopen it. Only a finding the resume currently has
+    can be decided."""
     data = load(pkg)
     found = {f["key"]: f for f in resume_checks(pkg, data).get("findings", [])}
     dec = data.setdefault("check_decisions", {})
     action = body.get("action")
-    if action == "keep":
+    if action in ("keep", "interview"):
         if key not in found:
             raise ValueError("that finding is no longer in the resume checks; reload the page")
         f = found[key]
-        dec[key] = {"check": f["check"], "message": f["message"], "at": now(), "decision": "keep"}
+        if action == "interview" and not f.get("interview"):
+            raise ValueError("the resume interview cannot answer a %s finding; fix it or keep it as is" % f["check"])
+        dec[key] = {"check": f["check"], "message": f["message"], "at": now(), "decision": action}
+        if action == "interview":
+            dec[key]["prompt"] = f["interview_prompt"]
         if body.get("note"):
             dec[key]["note"] = body["note"]
     elif action == "reopen":
@@ -240,10 +266,15 @@ def sync_checklist(pkg, data):
         lines.append("%d. **%s%s:** %s. %s" % (i, st, when, c.get("label", ""), texts))
         if c.get("why"):
             lines.append("   Source: " + c["why"])
-    kept = list((data.get("check_decisions") or {}).values())
+    decided = list((data.get("check_decisions") or {}).values())
+    kept = [k for k in decided if k.get("decision", "keep") == "keep"]
+    asked = [k for k in decided if k.get("decision") == "interview"]
     if kept:
         lines += ["", "Resume checks kept as is:"]
         lines += ["- %s (%s): %s%s" % (k["check"], k["at"][:10], k["message"], (" Note: " + k["note"]) if k.get("note") else "") for k in kept]
+    if asked:
+        lines += ["", "Resume checks sent to the resume interview (answers reach later packages through Profile.md):"]
+        lines += ["- %s (%s): %s Prompt: %s" % (k["check"], k["at"][:10], k["message"], k.get("prompt", "")) for k in asked]
     lines += ["", end]
     a, b = s.index(start), s.index(end) + len(end)
     write(p, s[:a] + "\n".join(lines) + s[b:])
