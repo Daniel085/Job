@@ -6,7 +6,7 @@ This document is the reference for the evaluation half of the repository: where 
 
 - `Profile.md`. Read all of it before scoring anything. The score depends on the candidate's record, their stated gaps, their pay numbers, and their location rules, and all four live there.
 - The posting. Fetched from the employer's own page where possible. Many careers pages are rendered by JavaScript and return an empty shell to a plain fetch; the applicant-tracking systems behind them usually expose a JSON endpoint (Greenhouse, Ashby, Lever, Workday, SmartRecruiters), and a headless browser works for the rest.
-- `jobs/Seed-Jobs.md`, for the patterns a discovery run is filtering on.
+- `jobs/target-roles.json`, for the titles every search looks for, and `jobs/Seed-Jobs.md`, for the patterns behind them.
 
 ## Output
 
@@ -20,13 +20,13 @@ Add:
 
 | For | Points |
 |---|---|
-| Direct experience with the technologies or surfaces the posting names | 10 to 20 |
+| Direct experience with the tools, methods, or responsibilities the posting names | 10 to 20 |
 | Exceeding the years of experience required | 5 to 10 |
 | Domain match (the posting's industry or customer is one on the record) | 10 to 15 |
 | Previous experience at a similar company (size, stage, business model) | 5 to 10 |
 | Leadership experience the posting asks for, of the kind the record has | 10 to 15 |
 | Matching seniority | 5 to 10 |
-| Certifications, patents, or publications the posting values | up to 5 |
+| Licenses, certifications, patents, or publications the posting values | up to 5 |
 
 Subtract:
 
@@ -44,7 +44,7 @@ Then apply the exclusions, which are not point deductions:
 - A band whose top is under the candidate's acceptable base is excluded, whatever the score.
 - A posting older than sixty days is excluded unless it has been refreshed or the employer confirms it is open.
 - A posting with no working application link is excluded.
-- A posting that requires a legal status the candidate lacks (a right to work in a region, a clearance) is excluded.
+- A posting that requires a legal status the candidate lacks (a right to work in a region, a clearance) is excluded. So is one that requires a license the candidate does not hold and cannot get in time (a nursing license, a CPA, a bar admission); a license that is only preferred is a deduction.
 
 The bar is 75. A role at or above it gets a full entry and a package. A role under it gets a row in the below-threshold table.
 
@@ -60,7 +60,7 @@ Two deliberate exceptions are written into `CLAUDE.md`. A role shared by a frien
 
 ### Things that are not points
 
-The posting's prose is not the requirement; the requirements list is. A posting that says "you will prototype" is asking for a prototyping PM and the record either shows that or it does not. A posting that says "deep architectural knowledge" under preferred qualifications is a small deduction when missing, not a large one.
+The posting's prose is not the requirement; the requirements list is. A requirement such as "active CPA" or "8+ years on public APIs" is either on the record or it is not. Something listed under preferred qualifications ("standard costing experience preferred") is a small deduction when missing, not a large one.
 
 The score describes fit, not desirability. A high band at a company the candidate dislikes is still a high score; the decision to apply is theirs and goes in the status block, not in the number.
 
@@ -82,6 +82,8 @@ The fictional candidate in `examples/Profile-example.md` against the fictional N
 | "Pricing input" under responsibilities; one usage-based launch on the record | 0 (not a requirement) | 81 |
 
 Final: 81. Note what did not happen: the candidate's mentoring of two PMs did not count as leadership, because the posting did not ask for people management and the record does not contain it. If the posting had required "4+ years managing PMs," that would be a 15 to 20 point deduction and a line in the gaps.
+
+A second worked example, for an accountant, is in `examples/applications/alder-creek-accounting-manager/application-checklist.md`. It shows the opposite case: the posting requires supervising staff, the record has one direct report, and the points land at the bottom of the range with the gap named.
 
 ## The fit analysis
 
@@ -117,11 +119,11 @@ One line per role, with the reason stated as the posting's requirement against t
 
 ## Screened-out roles
 
-A pass drops many product titles before scoring: hybrid or in-office only, below the level sought, a pay band under the floor, not a product management role, or posted more than 60 days ago. Log every one of them, so a later question ("didn't we see a role at that company?") has an answer in the files.
+A pass drops many titles before scoring: hybrid or in-office only (when the candidate wants remote), below the level sought, a pay band under the floor, not the kind of role sought, or posted more than 60 days ago. Log every one of them, so a later question ("didn't we see a role at that company?") has an answer in the files.
 
-- In `jobs/Similar-Job-Postings.md`, under the run's heading, one line: **Screened out before scoring (N):** Company, title (reason); Company, title (reason); ... Reasons are short: `hybrid`, `in-office`, `below level`, `pay under floor`, `not PM`, `stale`, `non-US`.
+- In `jobs/Similar-Job-Postings.md`, under the run's heading, one line: **Screened out before scoring (N):** Company, title (reason); Company, title (reason); ... Reasons are short: `hybrid`, `in-office`, `below level`, `pay under floor`, `different role`, `stale`, `non-US`.
 - If you keep `jobs/pipeline.csv`, add one row each with stage `screened_out`, no score, the pass date, the source, pay and location if known, the link, and the reason in the notes. Skip a role already in the file (match on link or company and title). Count these rows as "postings seen," not as roles evaluated.
-- Interns, and titles that only contain "product" (product marketing, design, analyst, operations), are not logged: the sweep script drops them by title already.
+- Titles matching `exclude` in `jobs/target-roles.json` are not logged: the sweep drops them before anyone sees them. Keep that list narrow for the same reason.
 
 ## Keeping the tracker
 
@@ -133,11 +135,13 @@ A pass drops many product titles before scoring: hybrid or in-office only, below
 
 ## Where postings come from
 
-**Company boards through their APIs.** `scripts/sweep-boards.py` holds one slug list per hiring system: Greenhouse, Ashby, Lever, Workable, SmartRecruiters, Recruitee, and Rippling. Each slug is the company's board identifier, visible in the URL of its careers page. The script calls the public JSON endpoint for every slug, keeps the postings whose titles look like product management, and writes them out with description text, location, date, URL, and any dollar figures found. Edit the lists for the companies you care about; a few hundred boards answer in about a minute.
+**Your target roles.** `jobs/target-roles.json` says which titles to look for, and every script below reads it: `titles` to keep, `exclude` to drop, an optional `seniority` pattern for whole career sites, and the plain `queries` typed into search boxes. Start from `templates/target-roles-template.json`, or from a built-in set with `"preset": "pm"` or `"preset": "gtm"`. `scripts/targets.py` documents the fields. With no file, the searches stop and say so. For a one-off, pass `--titles` or `--preset` to the script.
 
-**Keeping the lists alive.** Companies change hiring systems (Kong moved from Lever to Ashby) and board names (Glean's Greenhouse board is `gleanwork`), and a dead name answers "no board" every week without anyone noticing. Once a month, run `python3 -I scripts/check-boards.py`: it takes every name that answered nowhere in the latest snapshot, tries it on all seven systems, and prints a sample title and description for each match. A name can belong to another company on another system, so read the samples, then add the real moves with `--add system:name,...`. Names that answer nowhere need a look at the company's careers page: fix the name, or put the company on the watchlist.
+**Company boards through their APIs.** `scripts/sweep-boards.py` holds one slug list per hiring system: Greenhouse, Ashby, Lever, Workable, SmartRecruiters, Recruitee, and Rippling. Each slug is the company's board identifier, visible in the URL of its careers page. The script calls the public JSON endpoint for every slug, keeps the postings whose titles match your target roles, and writes them out with description text, location, date, URL, and any dollar figures found. The lists that come with the script are mostly software companies; edit them for the employers you care about. About 190 of the 320 or so companies listed answered in December 2026.
 
-**Careers pages with no board API.** `jobs/watchlist.txt` lists a few companies that post only on their own site (`Company | careers URL`, 10 to 20 at most). `python3 -I scripts/careers-watch.py` reads each page and lists product titles in the sweep's format. Pages drawn with JavaScript come back as "check in browser": open those in the built-in browser during the round. When a page turns out to link to a hiring system, move the company to that system's list.
+**Keeping the lists alive.** Companies change hiring systems (Kong moved from Lever to Ashby) and board names (Glean's Greenhouse board is `gleanwork`), and a dead name answers "no board" every week without anyone noticing. Once a month or so, run `python3 -I scripts/check-boards.py`: it takes every name that answered nowhere in the latest snapshot, tries it on all seven systems, and prints a sample title and description for each match. A name can belong to another company on another system, so read the samples, then add the real moves with `--add system:name,...`. Names that answer nowhere need a look at the company's careers page: fix the name, or put the company on the watchlist.
+
+**Careers pages with no board API.** `jobs/watchlist.txt` lists a few companies that post only on their own site (`Company | careers URL`, 10 to 20 at most). `python3 -I scripts/careers-watch.py` reads each page and lists matching titles in the sweep's format. Pages drawn with JavaScript come back as "check in browser": open those in the built-in browser during the round. When a page turns out to link to a hiring system, move the company to that system's list.
 
 **What the round reads: everything not yet tracked.** Do not filter the sweep by a date window. A posting published the day before the window opened is missed for good (in December 2026 a 78 sat unread for ten days that way). Start every round with:
 
@@ -160,12 +164,12 @@ Bulk access would need JobAiro's written permission; its support address is on i
 
 **MobiusEngine Jobs Data (jobs.mobiusengine.ai).** A paid API over about 5.5 million open postings read daily from employers' own career sites: Workday, iCIMS, SmartRecruiters, Recruitee, Workable, Google Careers, Greenhouse, Lever, Ashby, and about 30 other systems. This is the breadth the board sweep lacks.
 - **Access:** only through Treg, a third-party CLI. Its installer adds a skill and possibly an MCP server to every coding agent on the machine. So Treg runs in a Docker sandbox (`scripts/treg-sandbox/`): plain CLI, telemetry off, no host files mounted. The candidate signs in and connects the key there; the key never goes in this repository.
-- **Weekly run:** `python3 -I scripts/mobius-search.py <out.json>` (sandbox off). It pulls senior PM titles, US, remote, posted in the last 7 days, and marks companies already in the tracker.
+- **Weekly run:** `python3 -I scripts/mobius-search.py <out.json>` (sandbox off). It searches for the `queries` in `jobs/target-roles.json`, US, remote, posted in the last 7 days, and marks companies already in the tracker.
 - **Cost:** a weekly run of about 100 postings costs well under a cent at $0.016 per 1,000 jobs. New accounts start with a small free credit; adding funds is your decision.
 - **Limits:** pay and "remote" fields are the provider's parse and are sometimes wrong (a posted range can come back as a single number). Titles match exact phrases. Descriptions are 300-character previews. Score from the employer's posting, as with every aggregator.
 - **Terms:** personal use only, no publishing the data in bulk. Keep pulled output out of any public repository.
 
-**Web search.** Five to ten queries built from the seed patterns: the common title plus the year, the title plus the primary technology, the company type plus "product manager" plus "remote," and so on.
+**Web search.** Five to ten queries built from the seed patterns: the common title plus the year, the title plus the primary technology, the company type plus the title plus "remote" (or the city), and so on.
 
 **Feed every find back.** Whenever discovery, LinkedIn, MobiusEngine, or a friend turns up a company the sweep does not read, add it the same day: a board name, a Workday tenant for `workday-search.py`, or a watchlist line. Each run then narrows next week's gap instead of finding the same companies again.
 

@@ -21,7 +21,7 @@ Follow `docs/LinkedIn-Workflow.md`. This skill is the operational checklist for 
 
 ## Run the standing searches
 
-Use `linkedin.com/jobs/search/?keywords=...` with location and remote filters set explicitly each time. Standing queries come from the pattern in `jobs/Seed-Jobs.md`; typical ones: the common titles plus the primary domain terms, and the target companies by the company filter (a company name in keywords does not filter by company). Read the first three pages of each.
+Use `linkedin.com/jobs/search/?keywords=...` with location and remote filters set explicitly each time. Standing queries come from the pattern in `jobs/Seed-Jobs.md` (or, if it lists none, the `queries` in `jobs/target-roles.json`); typical ones: the common titles plus the primary domain terms, and the target companies by the company filter (a company name in keywords does not filter by company). Read the first three pages of each.
 
 ## Evaluate each new posting
 

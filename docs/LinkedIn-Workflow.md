@@ -12,7 +12,8 @@ LinkedIn is a second discovery source next to the board sweep, and the place whe
 
 **New searches** at `linkedin.com/jobs/search/?keywords=...`.
 
-- Results default to a San Francisco Bay Area location and to AI-matched results, which mix in loosely related roles. Set the location and remote filters explicitly every time.
+- Use the standing searches in `jobs/Seed-Jobs.md`; they should match the titles in `jobs/target-roles.json`.
+- Results can default to a location that is not yours and to AI-matched results, which mix in loosely related roles. Set the location and remote filters explicitly every time.
 - A company name in the keywords does not filter by company. Use the company filter.
 - Posting ages shown as "reposted" restart the clock for the sixty-day rule only if the employer's own page shows the repost.
 

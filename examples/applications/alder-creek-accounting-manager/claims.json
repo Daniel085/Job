@@ -1,0 +1,63 @@
+{
+  "role": "Alder-Creek",
+  "pdf_prefix": "Riley-Marsh",
+  "posting": "examples/jobs/descriptions/Alder-Creek-Foods-Accounting-Manager.md",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Reconciles inventory every week with the warehouse managers",
+      "why": "Profile.md has the weekly reconciliations but does not say who they are done with; confirm the managers take part.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-alder-creek-accounting-manager.html",
+          "text": "every week with the warehouse managers"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c2",
+      "label": "The close was shortened with the same staff",
+      "why": "Profile.md says \"without adding people\"; confirm nobody was added or lent to the close during the fourteen months.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-alder-creek-accounting-manager.html",
+          "text": "with the same staff, using a written close calendar"
+        },
+        {
+          "file": "cover-letter-alder-creek-accounting-manager.md",
+          "text": "from eleven business days to six, with the same staff"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c3",
+      "label": "Inventory was where most of the close time went",
+      "why": "The profile lists three changes and does not rank them. Confirm inventory was the largest.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "cover-letter-alder-creek-accounting-manager.md",
+          "text": "Most of the time came from inventory"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c4",
+      "label": "\"A clerk I helped hire\"",
+      "why": "Profile.md: hired with the Controller. \"Helped\" is the weaker verb; confirm it is right.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "cover-letter-alder-creek-accounting-manager.md",
+          "text": "an accounts payable clerk I helped hire"
+        }
+      ],
+      "history": []
+    }
+  ]
+}

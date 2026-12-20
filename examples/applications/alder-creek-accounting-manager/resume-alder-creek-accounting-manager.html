@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riley Marsh - Resume</title>
+  <!-- Fictional example candidate. Every company and figure here is invented. -->
+  <style>
+    /* The type is about a third larger than in the product-management example: this record is shorter, and
+       larger type fills two pages better than padding the bullets would. */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @page {
+      size: letter;
+      margin: 0.5in 0.6in;
+    }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+      section.experience {
+        page-break-inside: auto;
+      }
+      .job {
+        page-break-inside: avoid;
+      }
+      .two-col {
+        page-break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+      h2 {
+        page-break-after: avoid;
+      }
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #2d3748;
+      background: #fff;
+      padding: 0.5in 0.6in;
+      max-width: 8.5in;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3182ce;
+      margin-bottom: 10px;
+    }
+    h1 {
+      /* Small caps look capitalized but keep the name's own case in the text layer; uppercase
+         text makes parsers guess ("O'rorke"). Write the name in normal case below. */
+      font-variant-caps: all-small-caps;
+      font-size: 32px;
+      font-weight: 600;
+      color: #1a365d;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .contact-info {
+      color: #4a5568;
+      font-size: 14px;
+    }
+    .contact-info a {
+      color: #3182ce;
+      text-decoration: none;
+    }
+    .contact-info span {
+      margin: 0 6px;
+      color: #a0aec0;
+    }
+    .contact-info.portfolio {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    section {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #3182ce;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .summary {
+      color: #4a5568;
+      line-height: 1.4;
+    }
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .job {
+      margin-bottom: 14px;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+    .job-title {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14.5px;
+    }
+    .job-date {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .job-company {
+      color: #4a5568;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .job-location {
+      color: #a0aec0;
+      font-size: 12.5px;
+    }
+    .job-desc {
+      color: #4a5568;
+      font-style: italic;
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    ul {
+      margin-left: 4px;
+      color: #4a5568;
+      list-style: none;
+    }
+    /* The bullet is generated content, not a list marker, so it lands in the PDF's text layer.
+       ATS parsers split on it; with list markers they can run a job's bullets into one paragraph. */
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+    }
+    li::before {
+      content: "\2022\00a0";
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .edu-school {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14px;
+    }
+    .edu-degree {
+      color: #4a5568;
+      font-size: 13px;
+    }
+    .edu-details {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .cert-item {
+      color: #4a5568;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    li, p, .cert-item {
+      text-wrap: pretty;
+    }
+    .contact-info a {
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Riley Marsh</h1>
+    <div class="contact-info">
+      555-010-0142 <span>|</span>
+      <a href="mailto:riley.marsh@example.com">riley.marsh@example.com</a> <span>|</span>
+      <a href="https://linkedin.com/in/riley-marsh-example">linkedin.com/in/riley-marsh-example</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">CPA with nine years of accounting experience, the last four and a half running the month-end close for a $64M wholesale distributor with three warehouses. Cut that close from eleven business days to six and brought proposed audit adjustments from nine to two. Supervises one accounts payable clerk. Spent nearly three years as an auditor with manufacturing and distribution clients, so knows inventory from the count sheet to the balance sheet.</p>
+  </section>
+
+  <section class="experience">
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Senior Accountant</span>
+        <span class="job-date">May 2021 – Present</span>
+      </div>
+      <div class="job-company">Tannery Row Supply <span class="job-location">• Columbus, OH (Hybrid)</span></div>
+      <p class="job-desc">Runs the monthly close for a wholesale distributor with three warehouses and $64M in annual sales. Reports to the Controller, who owns the financial statements.</p>
+      <ul>
+        <li>Cut the month-end close from eleven business days to six over fourteen months, with the same staff, using a written close calendar, recurring entry templates, and weekly inventory reconciliations</li>
+        <li>Prepares the monthly financial statements and variance analysis the Controller reviews and presents: balance sheet, income statement by warehouse, and variance notes</li>
+        <li>Reconciles inventory across three warehouses every week with the warehouse managers, on weighted-average cost in NetSuite</li>
+        <li>Coordinated audit preparation from the company side for three years; proposed adjustments fell from nine in 2021 to two in 2024</li>
+        <li>Reviewed 18 months of payables in 2022 and found $212K of duplicate and mis-keyed vendor invoices; $187K was recovered as refunds or credits</li>
+        <li>Supervises one accounts payable clerk, hired with the Controller: weekly one-on-ones and annual reviews since January 2023</li>
+        <li>Helped the NetSuite consultant design the three-way match for purchase orders over $5,000, and wrote the procedure the three warehouses follow</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Staff Accountant</span>
+        <span class="job-date">Jul 2019 – Apr 2021</span>
+      </div>
+      <div class="job-company">Lantern House Community Services <span class="job-location">• Columbus, OH</span></div>
+      <ul>
+        <li>Tracked spending against 14 restricted grants with combined budgets of $5.2M and prepared the quarterly reports funders required</li>
+        <li>Moved expense reports from paper to an online form for 85 employees; reimbursement time fell from about three weeks to five business days</li>
+        <li>Assembled schedules for two single audits; neither had a finding in the areas prepared</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Audit Associate, then Senior Associate</span>
+        <span class="job-date">Sep 2016 – Jun 2019</span>
+      </div>
+      <div class="job-company">Holloway &amp; Pratt CPAs <span class="job-location">• Cleveland, OH</span></div>
+      <ul>
+        <li>Audited privately held manufacturers, distributors, and nonprofits with revenue from $3M to $90M, across 22 engagements</li>
+        <li>Led fieldwork on six engagements in the final year, with one or two associates on each, and reviewed their workpapers before the manager did</li>
+        <li>Observed physical inventory counts at eleven sites and tested the costing behind them</li>
+        <li>Wrote the inventory-observation checklist the Cleveland office adopted</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Systems and Tools</h2>
+    <div class="cert-item">• <strong>Accounting:</strong> NetSuite (daily user), Sage Intacct, QuickBooks Online</div>
+    <div class="cert-item">• <strong>Spreadsheets and reporting:</strong> Excel (Power Query, pivot tables, XLOOKUP); Power BI (reads and edits existing reports)</div>
+  </section>
+
+  <section>
+    <h2>Certifications and Recognition</h2>
+    <div class="cert-item">• Certified Public Accountant (CPA), Ohio, 2018, active</div>
+    <div class="cert-item">• Tannery Row Supply Operations Partner Award, 2023, voted by the warehouse managers</div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <!-- One line each for school, degree, and details, so ATS parsers read the degree. -->
+    <div class="education-item">
+      <div class="edu-school">Kent State University</div>
+      <div class="edu-degree">Bachelor of Science (B.S.), Accounting</div>
+      <div class="edu-details">2016</div>
+    </div>
+  </section>
+</body>
+</html>

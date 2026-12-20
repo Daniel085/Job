@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Find job boards at the companies your LinkedIn connections work at, and list their senior product roles.
+"""Find job boards at the companies your LinkedIn connections work at, and list the roles there that match yours.
 
 Usage:
-  python3 -I scripts/contact-companies.py <Connections.csv> <out.json> [--titles REGEX] [--locations REGEX]
+  python3 -I scripts/contact-companies.py <Connections.csv> <out.json> [--preset NAME | --titles REGEX] [--exclude REGEX] [--locations REGEX]
 
 <Connections.csv> comes from LinkedIn's data export (see docs/Network-Lead-Research.md, "Companies your
 contacts work at"). Keep it outside this repository: it holds other people's names and emails. The script
@@ -10,8 +10,8 @@ reads only the Company column and never writes a name.
 
 For each company it guesses board slugs from the name and tries Greenhouse, Ashby, and Lever. Boards
 already in scripts/sweep-boards.py are reported as "already swept" and not fetched again. On each board it
-finds, it keeps titles that match --titles (default: senior product management) and locations that match
---locations (default: remote or United States). Read every match on the employer's own posting before
+finds, it keeps titles that match the titles and seniority in jobs/target-roles.json (or --preset / --titles;
+see scripts/targets.py) and locations that match --locations (default: remote or United States). Read every match on the employer's own posting before
 scoring it: a slug guessed from a generic word ("university", "seed") can hit the wrong company's board.
 
 Writes <out.json> (every company: connection count, board found, matching roles) and prints a summary.
@@ -27,13 +27,13 @@ import sys
 import urllib.request
 from collections import Counter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import targets  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 HDRS = {"User-Agent": "Mozilla/5.0"}
 SUFFIX = re.compile(r"(inc|llc|ltd|corp|corporation|company|co|group|holdings|technologies|technology|systems|"
                     r"solutions|labs|software|ai|hq|gmbh|plc|the)\.?", re.I)
-DEFAULT_TITLES = (r"(principal|staff|lead|head|director|group|senior|sr\.?|vp|chief).{0,40}product (manager|management|lead)|"
-                  r"head of product|product.{0,20}(director|lead)")
-EXCLUDE = re.compile(r"marketing|design|analyst|operations|counsel|support|specialist|engineer|sales|account|intern|associate product", re.I)
 DEFAULT_LOCATIONS = r"remote|united states|\bus\b|usa|anywhere|north america"
 
 
@@ -102,10 +102,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("connections")
     ap.add_argument("out")
-    ap.add_argument("--titles", default=DEFAULT_TITLES)
+    targets.add_args(ap)
     ap.add_argument("--locations", default=DEFAULT_LOCATIONS)
     a = ap.parse_args()
-    titles, locs = re.compile(a.titles, re.I), re.compile(a.locations, re.I)
+    target, locs = targets.from_args(a), re.compile(a.locations, re.I)
     known = known_boards()
     companies = read_companies(a.connections)
 
@@ -119,7 +119,7 @@ def main():
             system, jobs = boards_for(s)
             if system:
                 entry.update(board=system, slug=s, open_jobs=len(jobs))
-                entry["matches"] = [j for j in jobs if titles.search(j["title"]) and not EXCLUDE.search(j["title"])
+                entry["matches"] = [j for j in jobs if target.matches_senior(j["title"])
                                     and locs.search(j["location"] or "") and "hybrid" not in (j["location"] or "").lower()]
                 return entry
         return entry

@@ -225,6 +225,9 @@ def hook_text(root, today):
     now = sorted((r for r in rows if r["state"] in ("overdue", "due today", "never run")), key=lambda r: r["due"])
     soon = [r for r in rows if r["state"] == "due soon"]
     lines = [f"Recurring work (scripts/due.py, {today.isoformat()}):"]
+    if not os.path.exists(os.path.join(root, "jobs", "target-roles.json")):
+        lines.append("- SET UP: jobs/target-roles.json is missing, so the board sweep and the other searches have no "
+                     "titles to look for and will stop. To do it, say \"Set my target roles\".")
     if not now and not soon:
         nxt = min(rows, key=lambda r: r["due"]) if rows else None
         lines.append(f"- Nothing due. Next: {nxt['title']} on {nxt['due']}." if nxt else "- No tasks scheduled.")

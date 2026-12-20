@@ -42,7 +42,10 @@ class Parsing(unittest.TestCase):
         self.assertEqual(jd.level("Principal Product Manager, SDKs"), "Principal")
         self.assertEqual(jd.level("Group Product Manager"), "Staff or Group")
         self.assertEqual(jd.level("Sr. Product Manager, Checkout"), "Senior")
-        self.assertEqual(jd.level("Product Manager, Payouts"), "Product Manager (unleveled)")
+        self.assertEqual(jd.level("Product Manager, Payouts"), "No level in title")
+        self.assertEqual(jd.level("CFO"), "Director and above")
+        self.assertEqual(jd.level("Senior Accountant"), "Senior")
+        self.assertEqual(jd.level("Accounting Manager"), "No level in title")
 
     def test_dates(self):
         self.assertEqual(str(jd.parse_date("January 6, 2026")), "2026-01-06")
@@ -262,7 +265,7 @@ class ReviewRegressions(unittest.TestCase):
     def test_level_reads_leading_part(self):
         self.assertEqual(jd.level("Senior Product Manager, Group Payments"), "Senior")
         self.assertEqual(jd.level("Senior Product Manager, Principal Investments"), "Senior")
-        self.assertEqual(jd.level("Product Manager, Chief of Staff Office"), "Product Manager (unleveled)")
+        self.assertEqual(jd.level("Product Manager, Chief of Staff Office"), "No level in title")
         self.assertEqual(jd.level("Product Management, Director"), "Director and above")
 
     def test_remote_rule(self):

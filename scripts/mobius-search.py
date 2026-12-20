@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Weekly pull of senior product-management postings from MobiusEngine Jobs Data, via the Treg sandbox.
+"""Weekly pull of postings matching your target roles from MobiusEngine Jobs Data, via the Treg sandbox.
 
 Usage:
   python3 -I scripts/mobius-search.py out.json                 # last 7 days, US, remote
   python3 -I scripts/mobius-search.py out.json --days 10 --max-jobs 200
   python3 -I scripts/mobius-search.py out.json --count-only    # size the pull first ($0.0036 per count)
+
+Searches for the "queries" in jobs/target-roles.json (or each --query), matched as exact phrases in titles.
+Titles that file excludes stay in out.json but are left out of the printed list, with a count.
 
 Calls go through the Docker sandbox in scripts/treg-sandbox (build and sign in there first): the running
 container named treg-sandbox if there is one, otherwise a one-off container on the treg-sandbox-home volume.
@@ -19,14 +22,13 @@ Run with the Bash sandbox off (Docker and the network).
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
 
-TITLES = [
-    "principal product manager", "staff product manager", "senior staff product manager",
-    "group product manager", "director of product", "director, product management",
-    "head of product", "lead product manager", "product lead",
-]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import targets  # noqa: E402
+
 IMAGE, VOLUME, NAME = "treg-sandbox:0.30.0", "treg-sandbox-home", "treg-sandbox"
 
 
@@ -56,10 +58,17 @@ def main():
     ap.add_argument("--modes", default="Remote Solely,Remote OK", help="comma-separated work_mode values")
     ap.add_argument("--max-jobs", type=int, default=300, help="cap per search (cost control)")
     ap.add_argument("--count-only", action="store_true")
+    ap.add_argument("--query", action="append",
+                    help='title phrase; repeat for several (default: "queries" in jobs/target-roles.json)')
+    targets.add_args(ap)
     a = ap.parse_args()
+    target = targets.from_args(a) if not a.query or a.preset or a.titles or a.exclude else None
+    queries = a.query or target.queries
+    if not queries:
+        sys.exit('Nothing to search for: pass --query "job title", or add "queries" to jobs/target-roles.json.')
 
     base = treg_base()
-    filters = [("title", t) for t in TITLES] + [("countries", c) for c in a.countries.split(",")] + [("posted_within_days", a.days)]
+    filters = [("title", t) for t in queries] + [("countries", c) for c in a.countries.split(",")] + [("posted_within_days", a.days)]
     jobs = {}
     for mode in a.modes.split(","):
         f = filters + [("work_mode", mode)]
@@ -94,16 +103,18 @@ def main():
         return f"{round(lo/1000) if lo else '?'}-{round(hi/1000) if hi else '?'}K" if (lo or hi) else ""
 
     # One line per company and title: the same role is often posted once per location.
-    skip = ("product marketing", "product design", "product engineer", "product analyst")
     # Posters that list one placeholder role across many cities; add more as found.
     skip_orgs = ("ewor gmbh", "lifelancer")
     # Intermediaries that post "on behalf of a partner company" with the employer and pay hidden and screen
     # applicants themselves (such as Jobgether). Marked "via" and listed last, not dropped: if one
     # looks strong, find the employer's own posting and apply there. Add more as found.
     intermediaries = ("jobgether",)
-    groups = {}
+    groups, excluded = {}, 0
     for j in J:
-        if any(s in j["title"].lower() for s in skip) or (j.get("organization") or "").strip().lower() in skip_orgs:
+        if target and target.exclude_re.search(j["title"]):
+            excluded += 1
+            continue
+        if (j.get("organization") or "").strip().lower() in skip_orgs:
             continue
         groups.setdefault(((j.get("organization") or "").strip().lower(), j["title"].strip().lower()), []).append(j)
     via = lambda k: k[0] in intermediaries
@@ -117,6 +128,8 @@ def main():
         print(f"{seen}{(j.get('date_posted') or '')[5:]:5} {j.get('source',''):12} {org[:26]:26} | {j['title'][:70]:70} | {pay(j):10} | {loc}")
     sys.stdout.flush()
     print(f"{len(J)} postings ({len(groups)} distinct roles) written to {a.out}", file=sys.stderr)
+    if excluded:
+        print(f"{excluded} postings not listed: their titles match your exclusions.", file=sys.stderr)
     n_via = sum(1 for k in groups if via(k))
     if n_via:
         print(f'{n_via} of those roles are from intermediaries (marked "via"): employer and pay hidden; '

@@ -1,0 +1,8 @@
+{
+  "_about": "The roles you are looking for. Copy to jobs/target-roles.json and replace every value, or ask Claude to 'set my target roles'. Every search reads it: the weekly board sweep, watched careers pages, Workday, MobiusEngine, and your contacts' companies. Matching ignores case. scripts/targets.py explains each field, and has ready-made sets for product management ('pm') and go-to-market leadership ('gtm') that you can name in 'preset' instead of writing titles.",
+  "preset": null,
+  "titles": ["registered nurse", "\\brn\\b", "nurse manager", "charge nurse"],
+  "exclude": ["travel", "per diem", "student"],
+  "seniority": "",
+  "queries": ["registered nurse", "charge nurse", "nurse manager"]
+}

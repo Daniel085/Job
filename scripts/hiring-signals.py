@@ -168,7 +168,8 @@ def main():
     if f_old and f_new and (f_old.get("titles"), f_old.get("exclude")) != (f_new.get("titles"), f_new.get("exclude")):
         sys.exit(f"The two snapshots used different title filters ({snaps[-2]['date']}: {f_old.get('preset')}, "
                  f"{snaps[-1]['date']}: {f_new.get('preset')}), so postings missing from one are not closed. "
-                 "Compare snapshots from the same filter with --old and --new.")
+                 "If you changed your target roles, the next sweep makes a pair that compares; until then use "
+                 "--old and --new on two snapshots from the same filter.")
     old, new, rows, unanswered = compare(snaps)
     print(report(old, new, rows, unanswered, a.company))
     if a.csv:

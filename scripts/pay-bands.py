@@ -16,8 +16,8 @@ Sources, de-duplicated by link (then by company and title):
 
 Bands are base pay as posted. The parser takes the first two dollar amounts in a band's text, so a
 posting with several location tiers counts at its first tier; hourly figures are skipped. Levels come
-from the title (Director and above, Principal, Staff or Group, Senior, Product Manager (unleveled);
-an unleveled title is senior at some companies, so read that row with care). Fewer than four
+from the title (Director and above, Principal, Staff or Group, Senior, No level in title; a title that
+names no level is senior at some companies and in some fields, so read that row with care). Fewer than four
 bands in a group shows the median only.
 
 --figure N reports where a number sits against the band tops in the filtered set: useful before a

@@ -1,11 +1,11 @@
 # Examples Directory
 
-Everything in this directory describes **Jordan Avery, a fictional candidate**. The companies, products, metrics, links, and people are invented so the examples can show structure and tone without publishing anyone's real record. Do not copy the content; copy the shape.
+Everything in this directory describes two fictional candidates: **Jordan Avery**, a product manager, and **Riley Marsh**, an accountant. Jordan's set is complete, tracker and sweep data included; Riley's shows how the same pieces look in another field. The companies, products, metrics, links, and people are invented so the examples can show structure and tone without publishing anyone's real record. Do not copy the content; copy the shape.
 
 ## What's Here
 
 ### Profile-example.md
-A complete Profile.md for the fictional candidate:
+A complete Profile.md for Jordan:
 - All sections from `/templates/Profile-template.md`, filled in
 - Quantified achievements with the number and the source
 - An honest "Areas for Development" section
@@ -13,14 +13,27 @@ A complete Profile.md for the fictional candidate:
 - An "Earlier Roles" block that backs every bullet and figure the example resume uses for the older jobs
 - An "Approved Wording and Corrections" log: phrases that were corrected once and must not come back
 
+### Profile-example-accounting.md
+The same document for Riley: a licensed profession, one direct report described exactly, tools listed with how well each is known, and gaps that matter in accounting (standard costing, public-company reporting).
+
 ### applications/northwind-platform-pm/
 One complete application package, the unit this repository works in:
 - `resume-northwind-platform-pm.html`: a two-page print-optimized resume. The CSS is the base template; copy this file to `applications/generic/resume-designed.html` and replace the content with yours. No Technical Skills grid and no tag row; the experience bullets carry the evidence.
-- `cover-letter-northwind-platform-pm.md`: four short paragraphs (what the posting asks for and the matching record, a second experience, how the candidate works, what they have not done), a one-line close on availability, and a "Claims to confirm" block the candidate reviews and then deletes.
+- `cover-letter-northwind-platform-pm.md`: four short paragraphs (what the posting asks for and the matching record, a second experience, how the candidate works, what they have not done) and a one-line close on availability.
 - `application-checklist.md`: the posting facts, the form fields pre-filled, the decisions to make before submitting, and the claims to confirm.
+- `claims.json`: every inferred or newly worded claim, with the exact text and file of each place it appears. The claims review page reads it.
+
+### applications/alder-creek-accounting-manager/
+The same four files for Riley, applying to the posting in `jobs/descriptions/Alder-Creek-Foods-Accounting-Manager.md`. What differs: larger type for a shorter record, a short "Systems and Tools" section because accounting postings name the software, and a checklist that shows how the score was reached.
+
+### jobs/target-roles.json and jobs/target-roles-accounting.json
+The file that tells every search which titles to look for, once for each candidate. Jordan's starts from the built-in `pm` set; Riley's writes the titles out. In your copy there is one file, `jobs/target-roles.json`.
+
+### jobs/watchlist.txt
+The format for careers pages that no board API covers.
 
 ### jobs/Similar-Job-Postings.md
-An example tracker: a status block at the top, one entry per role at or above the 75 bar with a strengths-and-gaps fit analysis, and a table of below-threshold roles with the reason, so a posting is never re-evaluated by accident.
+Jordan's tracker: a status block at the top, one entry per role at or above the 75 bar with a strengths-and-gaps fit analysis, and a table of below-threshold roles with the reason, so a posting is never re-evaluated by accident.
 
 ### jobs/snapshots/, jobs/pipeline.csv, jobs/outreach.csv
 Inputs for the insight scripts, consistent with the example tracker: two sweep snapshots three weeks apart (one posting reposted, one closed, one board that did not answer), ten roles in the pipeline at every stage, and six outreach messages (counts only; names stay in `outreach/log.md`). Try them:
@@ -34,14 +47,14 @@ python3 -I scripts/gap-study.py --tracker examples/jobs/Similar-Job-Postings.md 
 
 ## How to Use These Examples
 
-1. **Setting up your Profile.md?** Read `Profile-example.md` next to `/templates/Profile-template.md`.
-2. **Creating your base resume?** Copy the example resume to `/applications/generic/resume-designed.html`, replace every line of content, keep the `<style>` block, and run `scripts/build-resume.sh` to confirm two pages.
-3. **Writing a cover letter?** Match the example's length and its ending. Keep the "Claims to confirm" habit.
+1. **Setting up your Profile.md?** Read the example closer to your field next to `/templates/Profile-template.md`.
+2. **Creating your base resume?** Copy the example resume that suits your record to `/applications/generic/resume-designed.html`, replace every line of content, keep the `<style>` block, and run `scripts/build-resume.sh` to confirm two pages.
+3. **Writing a cover letter?** Match the examples' length and their endings. List the claims in `claims.json`, not in the letter.
 4. **Building your tracker?** Keep the status block current and keep the below-threshold table; it saves the most time over a long search.
 
 ## What Makes These Good Examples
 
-- Every claim about the candidate's role traces to Profile.md, and the verb is the weakest one the evidence supports ("owned the developer-facing surface," not "designed the platform").
+- Every claim about the candidate's role traces to Profile.md, and the verb is the weakest one the evidence supports ("owned the developer-facing surface," not "designed the platform"; "helped the NetSuite consultant design," not "implemented NetSuite").
 - Gaps are stated in the letter in plain words, before an interviewer finds them.
 - The letter does not restate the posting back at the company, and it closes on availability rather than enthusiasm.
 - The checklist makes the form a ten-minute task.

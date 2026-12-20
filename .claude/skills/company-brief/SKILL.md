@@ -9,9 +9,9 @@ A replacement for Premium's company insights. LinkedIn's version shows headcount
 
 ## Gather
 
-1. **Roles and hiring trend.** Find the company's board slug in `scripts/sweep-boards.py` (or `workday-search.py` for Workday employers). Run `python3 -I scripts/hiring-signals.py --company {slug}` for the latest two snapshots. Also list every snapshot in `jobs/snapshots/` that holds the company and count its open product roles in each, to show the trend across more than two sweeps. If the company is not swept, open its careers page once and say the trend is not available.
+1. **Roles and hiring trend.** Find the company's board slug in `scripts/sweep-boards.py` (or `workday-search.py` for Workday employers). Run `python3 -I scripts/hiring-signals.py --company {slug}` for the latest two snapshots. Also list every snapshot in `jobs/snapshots/` that holds the company and count its open roles in each (the snapshots hold only titles that match `jobs/target-roles.json`), to show the trend across more than two sweeps. If the company is not swept, open its careers page once and say the trend is not available.
 2. **The roles already scored.** Search `jobs/Similar-Job-Postings.md` (and `jobs/pipeline.csv`, if kept) for the company: each role, its score, its status, and the gaps named.
-3. **Public news,** from web search, limited to the last twelve months unless older history matters: funding rounds and investors, acquisitions, layoffs and their size, leadership changes in product and engineering, launches and pricing changes, and public statements of strategy. Prefer the company's own press releases, blog, and filings, then established news outlets. Record the link and the publication date of each.
+3. **Public news,** from web search, limited to the last twelve months unless older history matters: funding rounds and investors, acquisitions, layoffs and their size, leadership changes, above all in the function the candidate would join, launches and pricing changes, and public statements of strategy. Prefer the company's own press releases, blog, and filings, then established news outlets. Record the link and the publication date of each.
 4. **People.** Read `network/leads-{company}.md` if it exists. If it does not, and the user wants paths, run the `network-leads` skill; do not browse LinkedIn from this skill. Read `outreach/log.md` for anyone at the company already contacted.
 5. **Pay.** If the company posts bands, run `python3 -I scripts/pay-bands.py --company {slug}` for its bands and `python3 -I scripts/pay-bands.py --level {level}` for the market at the same level, and quote both.
 
@@ -26,7 +26,7 @@ A replacement for Premium's company insights. LinkedIn's version shows headcount
 What the company sells, to whom, its stage, and the one development that matters most for the candidate's search.
 
 ## Open roles and trend
-Table from the snapshots: date, open product roles, new, reposted, closed. Then the roles themselves with score and status from the tracker.
+Table from the snapshots: date, open matching roles, new, reposted, closed. Then the roles themselves with score and status from the tracker.
 
 ## Recent news (dated, sourced)
 - {date}: {fact} ({source link})

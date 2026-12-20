@@ -1,6 +1,6 @@
 ---
 name: interview-coach
-description: Run a mock interview for one application package, one question at a time, and give feedback on each answer: length, structure, the result line, and whether every claim is on the record in Profile.md. Use when the user says "mock interview," "prep me for the screen at X," "practice the hiring manager round," "interview coach," or has an interview scheduled for a role with a package in applications/. Modes: recruiter screen, hiring manager, product sense. Never invents a number, a story, or a stronger verb for the candidate; notes go to interviews/.
+description: Run a mock interview for one application package, one question at a time, and give feedback on each answer: length, structure, the result line, and whether every claim is on the record in Profile.md. Use when the user says "mock interview," "prep me for the screen at X," "practice the hiring manager round," "interview coach," or has an interview scheduled for a role with a package in applications/. Modes: recruiter screen, hiring manager, and the skills round the field uses (product sense, technical, case, portfolio, or scenario). Never invents a number, a story, or a stronger verb for the candidate; notes go to interviews/.
 ---
 
 # Interview coach
@@ -14,7 +14,14 @@ A replacement for Premium's interview-prep coaching, built on what this reposito
 3. Pick the mode with the user, or take it from the interview invitation:
    - **Recruiter screen** (20 to 30 minutes): walk me through your background; why this company; why now (the departure, if the most recent role has ended); what you are looking for; location and work authorization; timeline and other processes; compensation expectations.
    - **Hiring manager** (45 to 60 minutes): the two or three requirements the posting weights most, each as a behavioral question ("Tell me about a time you..."), then a question on each gap the fit analysis named, then "what would you do in your first 90 days."
-   - **Product sense** (45 minutes): one design or strategy prompt drawn from the company's own product area ("How would you improve the onboarding for our public API?"), then follow-ups on users, metrics, trade-offs, and sequencing.
+   - **Skills round** (45 minutes): the round that tests the work itself, in whatever form the field uses. Take the form from the interview invitation or the posting; if neither says, ask the user what they were told to expect. Draw one prompt from the company's own business, then follow up as that kind of interviewer would. Common forms:
+     - Product management, product sense: "How would you improve the onboarding for our public API?", then users, metrics, trade-offs, and sequencing.
+     - Accounting and finance, technical: "Inventory on the books is $80K over the count at month-end. Walk me through what you check," then entries, controls, and who you tell.
+     - Sales and partnerships, role play: a discovery call or a pipeline review for the company's own product, then objections and next steps.
+     - Engineering and data: a design or analysis discussion. Leave live coding to a tool built for it.
+     - Design, writing, and marketing, portfolio: walk through one piece of work, then decisions, constraints, and results.
+     - Clinical, teaching, and service roles, scenario: "A patient's family disputes the discharge plan. What do you do?", then priorities, escalation, and documentation.
+     Feedback on the substance of a technical answer is Claude's own judgment, not the record's: say so, and where a rule or standard decides it, name the one to check.
 4. Write the question plan (six to ten questions) into the notes file before asking anything. Questions on the gaps come from the tracker's fit analysis and the checklist's interview questions (posting terms the record could not back).
 5. Open the notes file `interviews/{company-role}-coach-{YYYY-MM-DD}.md`. If one exists for the role, read its "What to fix" list and start with those questions.
 

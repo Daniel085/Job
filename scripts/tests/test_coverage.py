@@ -87,7 +87,7 @@ class CareersWatch(unittest.TestCase):
         cw = load("careers-watch")
         page = ('<a href="/jobs/1">Senior Product Manager, API</a><a href="/jobs/2">Product Marketing Manager</a>'
                 '<a href="https://x/3"><span>Staff Product Manager</span></a><a href="/about">About us</a>')
-        got = cw.titles_on(page, "https://co.example/careers")
+        got = cw.titles_on(page, "https://co.example/careers", cw.targets.build({"preset": "pm"}))
         self.assertEqual(got, [("Senior Product Manager, API", "https://co.example/jobs/1"),
                                ("Staff Product Manager", "https://x/3")])
 

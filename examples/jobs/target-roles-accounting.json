@@ -1,0 +1,8 @@
+{
+  "_about": "Target roles for Riley Marsh, the fictional accountant: no built-in set fits, so the titles are written out.",
+  "preset": null,
+  "titles": ["accounting manager", "manager,? accounting", "assistant controller", "senior accountant"],
+  "exclude": ["tax", "audit", "software", "intern\\b"],
+  "seniority": "",
+  "queries": ["accounting manager", "assistant controller", "senior accountant"]
+}

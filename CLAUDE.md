@@ -4,13 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Purpose
 
-A job-search repository: one candidate's professional profile, a tracker of evaluated roles with fit scores, and one application package (tailored resume, cover letter, checklist) per role. The workflow is built for Claude Code to run. This branch is the clean template; a user's own search lives on their own branch or fork.
+A job-search repository for any field: one candidate's professional profile, the titles they are looking for, a tracker of evaluated roles with fit scores, and one application package (tailored resume, cover letter, checklist) per role. The workflow is built for Claude Code to run. This branch is the clean template; a user's own search lives on their own branch or fork.
 
 ## Core Architecture
 
 ### Document Dependency Chain
 
 ```
+jobs/target-roles.json                              the titles every search looks for
 Profile.md                                          the single source of truth
   feeds  jobs/Similar-Job-Postings.md                 fit scores calculated from Profile.md
   feeds  applications/{company-role}/resume-{company-role}.html
@@ -23,12 +24,14 @@ Profile.md                                          the single source of truth
 
 **Critical:** `Profile.md` is the single source of truth. All fit scores, resume customizations, and cover letters derive from this document. Always read `Profile.md` first when evaluating new jobs or creating application materials.
 
+**Never assume the field.** The candidate may be an accountant, a nurse, a sales leader, or a product manager. Titles come from `jobs/target-roles.json`, everything else about them from `Profile.md`. The product-management and accounting packages in `examples/` show structure, not defaults.
+
 ### Fit Scoring Algorithm
 
 Located in `docs/AI-Assistant-Job-Search.md` under "The scoring method." **Critical:** Start at 0 and add/subtract points.
 
 **High fit indicators (add points):**
-- Direct technology experience: +10-20 points
+- Direct experience with the tools, methods, or responsibilities named: +10-20 points
 - Exceeds YoE requirement: +5-10 points
 - Domain expertise match: +10-15 points
 - Previous experience at similar companies: +5-10 points
@@ -53,7 +56,7 @@ When adding jobs to `jobs/Similar-Job-Postings.md`, always read the complete `Pr
 
 All resume HTML files follow a 2-page print-optimized format with CSS page breaks. When creating new tailored resumes:
 
-1. Read `applications/generic/resume-designed.html` as the base template (the user builds it once from `examples/applications/northwind-platform-pm/resume-northwind-platform-pm.html`)
+1. Read `applications/generic/resume-designed.html` as the base template (the user builds it once from one of the two example resumes: `examples/applications/northwind-platform-pm/` for a long record, `examples/applications/alder-creek-accounting-manager/` for a shorter one with a tools section)
 2. Read target job requirements from `jobs/descriptions/` or the job posting URL
 3. Read `Profile.md` for relevant experience matching job requirements
 4. Read `docs/Writing-Style.md` and run `python3 -I scripts/style-examples.py` to see the user's latest wording edits. Then customize the summary and bullets to the posting, to this formula:
@@ -81,7 +84,7 @@ Target length: 60% of a first draft. Build the PDF with `scripts/build-letter.sh
 
 Voice, the gap paragraph, and the close follow `docs/Writing-Style.md`; read it and the output of `python3 -I scripts/style-examples.py` before drafting.
 
-Every new package lists its claims (anything inferred, combined, or newly worded) in `applications/{company-role}/claims.json`, with the exact text and file for every place a claim appears, and the checklist's "Claims to confirm" heading carries `<!-- claims:start -->` / `<!-- claims:end -->` markers. The user approves, edits, or rejects each claim in the claims review tool (below); the PDFs are rendered only once nothing is pending. See `examples/applications/northwind-platform-pm/claims.json`.
+Every new package lists its claims (anything inferred, combined, or newly worded) in `applications/{company-role}/claims.json`, with the exact text and file for every place a claim appears, and the checklist's "Claims to confirm" heading carries `<!-- claims:start -->` / `<!-- claims:end -->` markers. The user approves, edits, or rejects each claim in the claims review tool (below); the PDFs are rendered only once nothing is pending. See `claims.json` in either example package.
 
 ### Claims Review Tool
 
@@ -89,13 +92,13 @@ Every new package lists its claims (anything inferred, combined, or newly worded
 
 ```bash
 python3 -I scripts/claims-review/server.py                           # your packages, http://127.0.0.1:8765
-python3 -I scripts/claims-review/server.py 8765 examples/applications # try it on the example
+python3 -I scripts/claims-review/server.py 8765 examples/applications # try it on the two examples
 ```
 
 - The left side lists each claim with its source; the right side shows the resume and letter laid out at the printed page width, with every claim highlighted in place.
 - Keys: J/K move, A approve, E edit, R reject, U back to pending, Cmd/Ctrl+Enter save an edit. Edits are written into the source files, so what is approved is what renders.
 - A line-break check lists stranded words and wrapped headers in the preview; the preview wraps exactly as the PDF will.
-- A resume-checks line above the preview lists what `scripts/resume-checks.py` finds in the resume. It reads the saved posting from `"posting"` in `claims.json`, or from the checklist's ``**Description:** `path` `` line. Render PDFs stays locked until every finding is decided: fix it in the resume and it disappears, or press Keep as is. Decisions are saved in `claims.json` under `check_decisions`, keyed by the finding's exact text, so a finding that changes after an edit must be decided again; kept findings are listed in the checklist's claims block.
+- A resume-checks line above the preview lists what `scripts/resume-checks.py` finds in the resume. It reads the saved posting from `"posting"` in `claims.json`, or from the checklist's ``**Description:** `path` `` line. Render PDFs stays locked until every finding is decided: fix it in the resume and it disappears, press Keep as is, or press Interview me (bullets without a number and posting terms only), which counts as decided and queues the finding for the `resume-interview` skill with a prompt to paste. Decisions are saved in `claims.json` under `check_decisions`, keyed by the finding's exact text, so a finding that changes after an edit must be decided again; kept and queued findings are listed in the checklist's claims block.
 - Render PDFs stays locked while any claim is pending, or rejected while its text is still in the documents, or any resume check is undecided. It renders with headless Chrome or Chromium (set `CHROME` to choose one) and checks for 2 resume pages and 1 letter page. PDF names come from `role` and `pdf_prefix` in `claims.json`; `"pdf_role": ""` leaves the role out, for a base resume whose file name shows on every application.
 - The checklist's claims block is rewritten after every decision, with dates.
 - `.claude/launch.json` has a `claims-review` entry that opens the running server in the Claude desktop app's browser pane. On macOS, start the server from a terminal: the desktop app's own launcher may not be allowed to read ~/Documents.
@@ -150,27 +153,29 @@ Use this template:
 I've drafted your Profile.md from your resume and LinkedIn. Let me clarify a few things:
 
 1. **Compensation Expectations**: What base salary is acceptable, and what would you prefer?
-   (e.g., "$180K acceptable, $220K preferred")
+   (two numbers: "[X] acceptable, [Y] preferred")
 
 2. **Location Preferences**: Are you open to remote, hybrid, or specific cities? Any relocation you would consider, and on what terms?
 
 3. **Job Search Priorities**: What are your top 3 must-haves in your next role?
-   (e.g., "API platform focus", "Remote flexibility", "B2B SaaS")
+   (e.g., a kind of work, a kind of company, remote or a commute limit, managing people or not)
 
-4. **GitHub Portfolio**: Should I analyze your GitHub repos for technical credentials? (Yes/No/URL if different from resume)
+4. **Public work**: Is there a portfolio, GitHub, or published work I should read for evidence? (Yes/No/URL) [ask only if the resume suggests one]
 
 5. **Domain Expertise**: Which industries are your strongest? Rank top 3.
 
-6. **Target Career Level**: What seniority are you targeting?
-   (Senior PM, Staff PM, Principal PM, Director)
+6. **Target Titles and Level**: Which job titles are you looking for, at what level? Are there titles that look similar but are not for you?
+   (e.g., "accounting manager or assistant controller; nothing in tax")
 
 7. **Management**: Have you formally managed people? If you mentored or led without the title, say so; the materials will state it accurately.
+
+8. **Licenses and field norms**: Does your field require a license or certification, and is yours active? Do resumes in your field list tools and systems in their own section?
 ```
 
 **Step 4: Generate Profile.md**
 - Use `/templates/Profile-template.md` as structure guide
 - Map parsed data + user responses to appropriate sections
-- Reference `/examples/Profile-example.md` for formatting patterns (it describes a fictional candidate)
+- Reference `/examples/Profile-example.md` (product manager) and `/examples/Profile-example-accounting.md` (accountant) for formatting patterns; both candidates are fictional. Drop or rename template sections that do not fit the field
 - Ensure all required sections are populated, including "Most Recent Role," "Earlier Roles" (the bullets and figures for each older job), "Areas for Development," and an empty "Approved Wording and Corrections" log
 - Include inline comments where user should add more detail
 - Save to `/Profile.md`
@@ -185,31 +190,55 @@ I've created your Profile.md with:
 
 Please review /Profile.md and let me know:
 1. Are there any achievements or metrics I missed?
-2. Should I add or emphasize any specific technologies?
+2. Should I add or emphasize any specific tools, systems, methods, or licenses?
 3. Do the "Areas for Development" seem accurate?
 4. Any corrections to job titles, dates, or companies?
 5. For each achievement, is the verb right? "Built" means you alone; "helped guide" or "with Architecture" means shared; "documented" or "owned the surface of" means you exposed someone else's design.
 ```
 
-**Step 6: Iterate Based on Feedback**
+**Step 6: Resume Interview**
+A resume lists what the candidate did; it rarely says what changed because of it. Before the first application, offer the `resume-interview` skill in deep mode on the most recent one or two roles:
+```markdown
+Most of your achievements say what you did but not what it changed: [N] of [M] have no number or result.
+Before we tailor anything, I'd like to interview you about [most recent role] the way a good recruiter would:
+one question at a time, about 15 minutes, starting with [an achievement with no result]. A rough figure or
+"not measured" is a fine answer, and nothing goes into your profile until you confirm it.
+
+Start the interview now, or skip it for now?
+```
+- Start with the achievements that have no result, then any verb that may be too strong (built alone, or with others?)
+- Confirmed claim cards go into Profile.md with the user's OK, the same way as Step 7's edits
+- If the user skips it, note it in Profile.md's inline comments; the claims review offers it again on each package ("Interview me" on a resume-check finding)
+
+**Step 7: Iterate Based on Feedback**
 - Make requested edits to Profile.md
 - Show changes before applying
 - Repeat until user approves
 
-**Step 7: Next Steps**
+**Step 8: Next Steps**
 Once Profile.md is approved:
 ```markdown
 Your Profile.md is ready. This is now your single source of truth.
 
 Next steps:
 1. Provide 2-3 seed job URLs (jobs you're interested in or represent what you want)
-2. I'll analyze patterns and search for similar opportunities
+2. I'll analyze patterns, confirm the titles to look for, and search for similar opportunities
 3. Then we can create tailored resumes and cover letters
 
 Ready to add seed jobs? Share 2-3 job posting URLs.
 ```
 
 ## Common Development Tasks
+
+### Setting the Target Roles
+
+When the seed patterns are confirmed, when the user says "set my target roles" or names a new kind of role, or when a script stops with "No target roles set":
+
+1. Draft `jobs/target-roles.json` from `templates/target-roles-template.json`: `titles` to keep, `exclude` to drop, optional `seniority`, and the plain `queries` to type into search boxes. `scripts/targets.py` documents the fields. If the user's field is product management or go-to-market leadership, `"preset": "pm"` or `"preset": "gtm"` fills in whatever is left out
+2. Keep `titles` broad enough to catch the employer's variants ("Manager, Accounting" as well as "Accounting Manager") and `exclude` narrow: an excluded title is never logged
+3. Show the user the titles, exclusions, and queries in plain words, and save the file on their yes
+4. Check whether the company lists in `scripts/sweep-boards.py` suit the field. They are mostly software companies; for other fields, ask which employers the user cares about and add their boards, Workday sites (`workday-search.py`), or careers pages (`jobs/watchlist.txt`)
+5. Tell the user that after a change, `hiring-signals.py` has nothing to compare until the second sweep with the new titles
 
 ### Adding a Single Job Posting
 
@@ -238,8 +267,8 @@ When user provides 2-3 seed job URLs (or says "find similar jobs"):
 
 **Step 2: Extract Patterns**
 Analyze across all seed jobs to identify:
-- **Common role titles** (e.g., "Principal PM", "Staff PM API", "Senior PM Platform")
-- **Required technologies** (e.g., REST APIs 100%, GraphQL 67%, SDKs 67%)
+- **Common role titles**, including variants of the same job
+- **Required tools, methods, and credentials** (e.g., NetSuite 100%, active CPA 67%)
 - **Company characteristics** (size, stage, industry)
 - **Compensation patterns** (base salary range, total comp range)
 - **Experience levels** (years required, seniority)
@@ -254,9 +283,9 @@ Analyzing your [X] seed jobs, I've identified these patterns:
 - Seniority: [level range]
 - Focus: [common themes]
 
-**Technologies (% of jobs mentioning):**
-- [Tech 1] (100%)
-- [Tech 2] (67%)
+**Tools, methods, and credentials (% of jobs mentioning):**
+- [Item 1] (100%)
+- [Item 2] (67%)
 
 **Company Profiles:**
 - Size: [employee range]
@@ -270,12 +299,18 @@ Analyzing your [X] seed jobs, I've identified these patterns:
 - Remote: [X] of [total]
 - Hybrid: [X] of [total]
 
-Should I search for similar jobs matching these patterns? (Yes/No)
+**Titles I would search for:** [titles]
+**Titles I would leave out:** [exclusions]
+
+Should I save these as your target roles and search? (Yes/No)
 ```
+On a yes, write `jobs/target-roles.json` (see "Setting the Target Roles").
 
 **Step 4: Run the Sources** (if user confirms)
-- `python3 -I scripts/sweep-boards.py out.json` sweeps the Greenhouse, Ashby, and Lever boards listed in the script (edit the slug lists for your target companies) and writes every posting whose title matches the target roles, with description, location, date, and any dollar figures found. Choose the filter from the seed jobs: `--preset pm` (default) for product roles, `--preset gtm` for sales, revenue, growth, and partnerships leadership, or `--titles REGEX` for anything else
-- Add 5-10 WebSearch queries for companies on other applicant-tracking systems (Workday, iCIMS, SmartRecruiters, Rippling); aggregator boards (Built In, Lenny's Jobs, Wellfound) cover many of these
+- `python3 -I scripts/sweep-boards.py out.json` sweeps the boards listed in the script (Greenhouse, Ashby, Lever, Workable, SmartRecruiters, Recruitee, Rippling; edit the lists for the user's target companies) and writes every posting whose title matches `jobs/target-roles.json`, with description, location, date, and any dollar figures found. `--titles REGEX` or `--preset` is for a one-off search in another direction
+- `python3 -I scripts/careers-watch.py` for the careers pages in `jobs/watchlist.txt`, and `python3 -I scripts/workday-search.py tenant:wdN:site ...` for large employers on Workday
+- `python3 -I scripts/untracked.py out.json [jobs/watchlist-latest.json]` lists what the tracker does not have yet; read that list, not a date window
+- Add 5-10 WebSearch queries for companies on other applicant-tracking systems (iCIMS and others the scripts do not read); aggregator boards (Built In, Lenny's Jobs, Wellfound) cover many of these
 - Filters: posted within 60 days; band top at or above the user's preferred base (see Compensation rule below); matching seniority; active link
 
 **Step 5: Fetch and De-duplicate**
@@ -352,7 +387,7 @@ git commit -m "Descriptive message"
 git push -u origin <current-branch-name>
 ```
 
-Generic improvements (scripts, templates, workflow text in this file) are cherry-picked back to the template branch; personal files (Profile.md, jobs/, applications/) never are.
+Generic improvements (scripts, templates, workflow text in this file) are cherry-picked back to the template branch; personal files (Profile.md, jobs/ including target-roles.json, applications/) never are.
 
 ### Dynamic Profile Updates
 
@@ -369,10 +404,10 @@ Generic improvements (scripts, templates, workflow text in this file) are cherry
 
 **Step 1: Detect Gap**
 While working on application material, if you encounter:
-- Job requires skill/technology not in Profile.md
+- Job requires a skill, tool, or credential not in Profile.md
 - Need an achievement metric for a cover letter not in Key Achievements
 - Domain experience mentioned but not detailed
-- Technology proficiency unclear
+- Proficiency with a tool or method unclear
 
 **Step 2: Ask Targeted Clarifying Question**
 ```markdown
@@ -393,33 +428,37 @@ Show the exact change before applying:
 ```markdown
 I'll update Profile.md:
 
-Section: Technical Skills > APIs & Integration
-Adding: "Payment APIs (Stripe, Plaid)"
+Section: Technical Skills > Accounting systems
+Adding: "Sage Intacct (two years at Lantern House)"
 
 Proceed with these updates? (Yes/No)
 ```
 
 **Step 4: Apply Updates**
 - Edit Profile.md with approved changes
-- Commit message: "Update Profile.md: added payment API experience"
+- Commit message: "Update Profile.md: added Sage Intacct experience"
 
 **Important Guidelines:**
 - **Always ask permission** before updating Profile.md
 - **Show exact changes** being made
 - **Don't make assumptions** - if the user says "No" or "I don't have that experience", don't add it
-- **"Sort of" or "a little" is not a strength.** Offer "exposure to [technology]" on the resume instead, and do not add it to Profile.md as a skill
+- **"Sort of" or "a little" is not a strength.** Offer "exposure to [tool or method]" on the resume instead, and do not add it to Profile.md as a skill
 - **Keep updates factual** - only add what the user confirms they actually have
 
 ## File Organization
 
 ### Root Directory
 - `Profile.md` - Professional background, skills, achievements (SINGLE SOURCE OF TRUTH; absent on the template branch)
+- `cadence.json` - The schedule of recurring work; `cadence.local.json` holds the user's changes
 - `CLAUDE.md` - This file - instructions for Claude Code
 - `README.md` - Repository overview and navigation guide
 
 ### Documentation (`docs/`)
 - `AI-Assistant-Job-Search.md` - Fit scoring algorithm and workflow instructions
 - `Claude-User-Guide.md` - User guide for working with Claude Code
+- `Running-It.md` - The recurring schedule, what runs unattended, and how to change it
+- `Writing-Style.md` - How resumes, letters, and form answers should read
+- `Form-Fill-Design.md` - How form filling works, and the autofill tools assessed and not adopted
 - `LinkedIn-Workflow.md` - Pulling the LinkedIn tracker and searches, and recording them
 - `Network-Lead-Research.md` - Finding and ranking referral paths in the user's network
 - `Premium-Features-Plan.md` - Which LinkedIn Premium Career features the repository covers, the scripts and skills that replace the rest from public data, and what only LinkedIn can provide
@@ -428,12 +467,16 @@ Proceed with these updates? (Yes/No)
 - `cadence.json` is the schedule: board sweep, weekly round, and follow-up review weekly; LinkedIn every two weeks; discovery re-run every three weeks; funnel, gap study, and resume interview monthly; profile check quarterly. `cadence.local.json`, if present, holds the user's changes and private tasks.
 - A `SessionStart` hook in `.claude/settings.json` runs `scripts/due.py --hook`. When it reports something due, say so once at the start of your first reply, in a line or two, then do what the user asked. Never start a due task unasked.
 - A task counts as done when its output exists (a snapshot, a dated `## ` tracker heading, a committed file). When a due task ends with nothing written, such as a follow-up review with nothing to send, run `python3 -I scripts/due.py --done <id>`.
-- The weekly round starts from `jobs/sweep-latest.json` and `jobs/hiring-signals-latest.md` when the unattended sweep has run, and records its results under a dated `## ` heading in the tracker.
+- The weekly round starts from `jobs/untracked-latest.txt` and `jobs/hiring-signals-latest.md` when the unattended sweep has run (otherwise run `scripts/weekly-sweep.sh` first), and records its results under a dated `## ` heading in the tracker.
 - `scripts/schedule.py install board-sweep` installs the unattended sweep (macOS LaunchAgent). It changes the user's machine: run it only when the user asks, and show what it installs.
 
 ### Scripts (`scripts/`)
-- `due.py` - What recurring work is due (`--hook` short form, `--done id`, `--json`); `schedule.py` - installs or removes the unattended weekly sweep; `weekly-sweep.sh` - that sweep: `jobs/sweep-latest.json`, a snapshot, `jobs/hiring-signals-latest.md`, `jobs/logs/weekly-sweep.log`
-- `sweep-boards.py` - Sweeps Greenhouse, Ashby, and Lever boards for postings with matching titles: `--preset pm` (default), `--preset gtm` (sales, revenue, growth, commercial, customer success, partnerships leadership), or `--titles REGEX`; edit the slug lists. Standard library only.
+- `due.py` - What recurring work is due (`--hook` short form, `--done id`, `--json`); `schedule.py` - installs or removes the unattended weekly sweep; `weekly-sweep.sh` - that sweep: `jobs/sweep-latest.json`, a snapshot, `jobs/hiring-signals-latest.md`, `jobs/watchlist-latest.json` (if there is a watchlist), `jobs/untracked-latest.txt`, `jobs/logs/weekly-sweep.log`
+- `targets.py` - Reads `jobs/target-roles.json` for every search below, and holds the built-in title sets (`pm`; `gtm` for sales, revenue, growth, commercial, customer success, and partnerships leadership). No default role: a search with no file and no flags stops and says so
+- `sweep-boards.py` - Sweeps Greenhouse, Ashby, Lever, Workable, SmartRecruiters, Recruitee, and Rippling boards for the target roles; `--titles REGEX` or `--preset` for a one-off, whose snapshots go to a subfolder. Edit the slug lists. Standard library only.
+- `untracked.py <files>` - Every posting the sources found that `pipeline.csv` and the tracker do not have, labeled `ok`, `stale`, or `not-remote`; the weekly round's reading list
+- `careers-watch.py` - Matching titles on the careers pages in `jobs/watchlist.txt` (companies no board API covers)
+- `check-boards.py [--add system:name,...]` - Finds which hiring system a dead board name moved to; read the samples before adding
 - `lint-claims.sh` - Greps application materials for phrases that have already been corrected once (add your own patterns)
 - `lint-style.sh` - Greps application materials for phrasing that reads as machine-written (`docs/Writing-Style.md`)
 - `resume-checks.py <resume.html> [--posting file] [--skip Company]` - What resume scanners flag and the linters do not: no location in the header, first person, paragraphs over 40 words, a repeated opening verb, bullets without a number, headings and lines that parsers split or drop, and repeated posting terms the resume never uses. Every finding is for the user to weigh; it exits 0 unless `--strict`
@@ -442,15 +485,16 @@ Proceed with these updates? (Yes/No)
 - `build-letter.sh` - Renders a cover letter Markdown file to a one-page PDF (headless Chrome; no pandoc)
 - `render.py` - The renderer behind both build scripts and the review page: stages files in a temp dir, prints with Chrome (through LaunchServices on macOS), checks page counts
 - `claims-review/` - Local web app for approving or editing claims in context, checking line breaks, and rendering both PDFs (see Claims Review Tool)
-- `contact-companies.py Connections.csv out.json` - Checks Greenhouse, Ashby, and Lever boards at every company in a LinkedIn connections export and lists senior product roles (`docs/Network-Lead-Research.md`, "Companies your contacts work at")
-- `workday-search.py tenant:wdN:site ...` - Searches large employers' Workday career sites by title
-- `mobius-search.py out.json` - Weekly pull of senior remote PM postings from MobiusEngine Jobs Data (Workday, iCIMS, and about 30 other systems), through the Treg CLI in the Docker sandbox in `treg-sandbox/` (build and sign-in steps in its Dockerfile). Paid per job from your own balance; output is licensed for personal use only. See `docs/AI-Assistant-Job-Search.md`
+- `contact-companies.py Connections.csv out.json` - Checks Greenhouse, Ashby, and Lever boards at every company in a LinkedIn connections export and lists the roles there that match the target roles (`docs/Network-Lead-Research.md`, "Companies your contacts work at")
+- `workday-search.py tenant:wdN:site ...` - Searches large employers' Workday career sites for the target roles' `queries` (or `--query`)
+- `mobius-search.py out.json` - Weekly pull of US remote postings for the target roles' `queries` from MobiusEngine Jobs Data (Workday, iCIMS, and about 30 other systems), through the Treg CLI in the Docker sandbox in `treg-sandbox/` (build and sign-in steps in its Dockerfile). Paid per job from your own balance; output is licensed for personal use only. See `docs/AI-Assistant-Job-Search.md`
 - `form-questions.py <greenhouse-job-url> applications/{pkg}` - Reads a Greenhouse form's questions through the public board API and drafts `form-answers.md` (PROFILE / DRAFT / USER owners) before you apply. See `docs/Form-Fill-Design.md`
 - `hiring-signals.py [--company slug] [--csv out.csv]` - Compares the last two sweep snapshots in `jobs/snapshots/`: new, reposted, and closed postings per company, days open. A board that did not answer is not counted as closed. Paste the Markdown under the sweep's dated section in the tracker
 - `pay-bands.py [--slice name=regex] [--company C] [--level X] [--remote R] [--figure N]` - Posted base bands from `jobs/pipeline.csv` and the newest snapshot (or `--tracker`), by level, remote rule, and slice, with quartiles
 - `funnel.py [--since date] [--html out.html]` - Answer and screen rates by source, referral, score band, and level from `jobs/pipeline.csv`; reply rates from `jobs/outreach.csv`. Headers in `templates/pipeline-template.csv` and `templates/outreach-template.csv`
 - `gap-study.py [--term name=regex]` - Ranks the "Gap, {category}" lines across fit analyses and counts how often the newest snapshot's postings mention each; Claude turns the top items into `jobs/gap-study.md` monthly
-- `jobdata.py` - Shared parsing (bands, levels, the tracker format, snapshots) for the four scripts above; test them with `python3 -I -m unittest discover -s scripts/tests`
+- `linkedin-reconcile.py ids.txt` - Which LinkedIn job ids are already in the tracker
+- `jobdata.py` - Shared parsing (bands, levels, the tracker format, snapshots) for `hiring-signals.py`, `pay-bands.py`, `funnel.py`, and `gap-study.py`. Test every script with `python3 -I -m unittest discover -s scripts/tests`
 
 ### Application packages (`applications/`)
 - `generic/resume-designed.html` - The user's base resume; every tailored resume starts from it
@@ -462,11 +506,10 @@ Proceed with these updates? (Yes/No)
 - `ats-apply` - Fill the common fields of a Greenhouse, Ashby, or Lever application in the built-in browser from `applications/application-profile.json` and the package's `form-answers.md`, with an in-page helper that refuses protected and already-filled fields; stops before Submit. Desktop app only; the user uploads files, answers voluntary disclosures and consents, and submits.
 - `resume-interview` - A headhunter-style interview, one question at a time, that turns a past role (deep mode) or one posting's gaps (targeted mode) into claim cards: what changed, how it was measured, what was the user's. Notes go to `interviews/{role}-{date}.md`. Nothing reaches Profile.md without the user's confirmation, and it never suggests a number or a stronger verb.
 - `workday-apply` - Fill a Workday application page by page from `applications/application-profile.json` (built from `templates/application-profile-template.json`), stopping for review before each Save and Continue. Desktop app only; the user signs in, uploads files, answers voluntary disclosures, and submits.
-- `interview-coach` - Mock interview for one package (recruiter screen, hiring manager, product sense), one question at a time, each answer checked against Profile.md for numbers and verbs; notes to `interviews/{company-role}-coach-{date}.md`. Never writes an answer or supplies a number.
+- `interview-coach` - Mock interview for one package (recruiter screen, hiring manager, or the skills round the field uses), one question at a time, each answer checked against Profile.md for numbers and verbs; notes to `interviews/{company-role}-coach-{date}.md`. Never writes an answer or supplies a number.
 - `company-brief <company>` - One page before outreach or an interview: open roles and trend from the snapshots, dated and sourced news, contacts from `network/`, questions to ask. Writes `network/brief-{company}.md`.
 - `posting-brief` - For roles scored 60 to 74: the posting's bar requirement by requirement against Profile.md, words to mirror, gaps, questions, and a build-or-pass recommendation. Writes `jobs/briefs/{company-role}.md`; never changes the score.
 - `profile-check` - Quarterly: the live LinkedIn profile side by side with Profile.md (stale, stronger than the record, not on the record, missing). Writes `jobs/profile-check-{date}.md`. Desktop app only; never edits LinkedIn.
-- `scripts/linkedin-reconcile.py ids.txt` - Which LinkedIn job ids are already in the tracker.
 
 ### Network and outreach (`network/`, `outreach/`)
 - `network/leads-{company}.md` - Ranked referral and intro paths for one target company (method in `docs/Network-Lead-Research.md`).
@@ -475,16 +518,18 @@ Proceed with these updates? (Yes/No)
 - Both name real people. They stay on the user's private branch or fork, never on a published template branch.
 
 ### Job Tracking (`jobs/`)
+- `target-roles.json` - The titles every search looks for (template in `templates/`; absent on the template branch)
+- `watchlist.txt` - Careers pages with no board API, `Company | URL` per line
 - `Similar-Job-Postings.md` - Active opportunities with fit scores (sorted by score), a status block, and below-threshold tables
 - `Seed-Jobs.md` - Seed jobs, extracted patterns, and the log of sweep re-runs
-- `descriptions/` - Saved job descriptions (`generic-api-pm.md` is a reference example)
+- `descriptions/` - Saved job descriptions (`generic-api-pm.md` is a reference example, a product-management posting)
 - `snapshots/YYYY-MM-DD.json` - Written by every `sweep-boards.py` run: matching postings plus each board's status. Inputs to `hiring-signals.py`, `pay-bands.py`, and `gap-study.py`
 - `pipeline.csv`, `outreach.csv` - Optional one-row-per-role and one-row-per-message counts for `funnel.py` and `pay-bands.py`; names stay in `outreach/log.md`
 - `briefs/` - Posting briefs; `gap-study.md` - the monthly study list; `profile-check-{date}.md` - LinkedIn profile checks
 
 ### Templates and Examples
-- `templates/` - Blank Profile, cover letter, resume guide, and seed-jobs templates
-- `examples/` - A complete fictional example: profile, one application package, one tracker
+- `templates/` - Blank Profile, target roles, cover letter, resume guide, seed-jobs, application-profile, and CSV templates
+- `examples/` - Two fictional candidates: a product manager (profile, package, target roles, tracker, snapshots) and an accountant (profile, package, posting, target roles)
 
 ## Key Constraints
 
@@ -493,7 +538,7 @@ Proceed with these updates? (Yes/No)
 - CSS page breaks required between pages
 - HTML format preferred over PDF for easy editing
 - Optimize for ATS parsing (proper semantic HTML structure)
-- No Technical Skills grid by default: for product managers it invites a solo coding test, and the experience bullets already show the tools in use. Add one only if the user's field expects it
+- Tools and systems: follow the field. Accounting, engineering, and clinical postings name software and expect to see it, so a short section helps. For product managers a Technical Skills grid invites a solo coding test, so leave it out and uncomment its pattern in `scripts/lint-claims.sh` during setup
 - No "Areas of Expertise" tag row on the base resume. On a tailored resume the row is allowed only when every tag mirrors the posting's own vocabulary and maps to a bullet below it
 
 ### Attribution Rules

@@ -21,7 +21,7 @@ LinkedIn Premium Career lists about twenty features. This page sorts them into t
 | Company insights | `company-brief` skill: open roles and their trend, funding, layoffs, leadership changes, product news, your contacts there, questions to ask | Snapshots, web search with dated sources, `network/` files |
 | Salary insights | `pay-bands.py`: bands by level, remote rule, and slice, with quartiles, and where a number of yours sits | Posted bands in `jobs/pipeline.csv`, the newest snapshot, or the tracker |
 | Career insights | `funnel.py`: answer and screen rates by source, referral, score band, and level; days to an answer; outreach reply rates; an HTML report | `jobs/pipeline.csv`, `jobs/outreach.csv` |
-| AI coaching, interview prep | `interview-coach` skill: a recruiter screen, hiring-manager round, or product-sense round for one package, each answer checked against `Profile.md` | `Profile.md`, the posting, the package |
+| AI coaching, interview prep | `interview-coach` skill: a recruiter screen, hiring-manager round, or the skills round your field uses, for one package, each answer checked against `Profile.md` | `Profile.md`, the posting, the package |
 | Applicant insights (partial) | `posting-brief` skill: how you compare with the posting's stated bar, requirement by requirement, for roles scored 60 to 74. Other applicants' data is not available outside LinkedIn | The posting, `Profile.md` |
 | Profile writing assistance | `profile-check` skill: your live profile side by side with `Profile.md`, every proposed line traced to the record | The live profile, read one page at a time |
 | LinkedIn Learning (partial) | `gap-study.py` and a monthly `jobs/gap-study.md`: the gaps that keep costing points, how often postings ask for them, and free sources | Gap lines across fit analyses, the newest snapshot |
@@ -34,13 +34,13 @@ Collecting LinkedIn data automatically is against LinkedIn's terms. This reposit
 
 ## How to use them
 
-Each script runs from the repository root with `python3 -I`, needs no installs, and touches no network except `sweep-boards.py`. Try every one on the fictional data first; the commands are in `examples/README.md`.
+Each script runs from the repository root with `python3 -I` and needs no installs. The four insight scripts read files only; the searches (`sweep-boards.py`, `workday-search.py`, `contact-companies.py`, `mobius-search.py`, `careers-watch.py`, `check-boards.py`) use the network. Try every one on the fictional data first; the commands are in `examples/README.md`.
 
 When each of these is due is kept in `cadence.json` and reported at the start of every session; see `docs/Running-It.md`. This section explains what each step is for.
 
-### With every sweep (weekly; `scripts/weekly-sweep.sh` does steps 1 and 2 on its own)
+### With every sweep (weekly; `scripts/weekly-sweep.sh` runs the scripts in steps 1 and 2 on its own)
 
-1. `python3 -I scripts/sweep-boards.py out.json` writes `jobs/snapshots/YYYY-MM-DD.json` as well as `out.json`. Runs with another preset or a custom title filter go to a subfolder (`jobs/snapshots/gtm/`, `jobs/snapshots/custom/`), and `hiring-signals.py` refuses to compare snapshots made with different filters. Keep the snapshots in your private copy; they are the history.
+1. `python3 -I scripts/sweep-boards.py out.json` writes `jobs/snapshots/YYYY-MM-DD.json` as well as `out.json`. It looks for the titles in `jobs/target-roles.json`. One-off runs with another preset or title filter go to a subfolder (`jobs/snapshots/gtm/`, `jobs/snapshots/custom/`), and `hiring-signals.py` refuses to compare snapshots made with different filters, so the first sweep after you change your target roles has nothing to compare with. Keep the snapshots in your private copy; they are the history.
 2. `python3 -I scripts/hiring-signals.py` compares the last two snapshots. Paste its section under the sweep's dated heading in the tracker. Use `--company slug` for one company and `--csv` for a spreadsheet.
 3. Note reposts and roles open sixty days or more in the fit analyses of the roles concerned.
 
@@ -67,7 +67,7 @@ Hiring signals see only what the sweep sees: the boards in the slug lists and th
 
 ## Tests
 
-`python3 -I -m unittest discover -s scripts/tests` runs the four scripts against the fictional data in `examples/jobs/` and checks the results.
+`python3 -I -m unittest discover -s scripts/tests` tests these scripts against the fictional data in `examples/jobs/`, along with the target roles, the coverage scripts, the schedule, the resume checks, and the claims review's gate. It touches no network.
 
 ## Deciding whether to keep Premium
 

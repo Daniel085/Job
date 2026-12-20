@@ -10,13 +10,13 @@ A task you have never run counts from the day you set the repository up, so the 
 
 There is nothing to keep up: a task counts as done when its output exists. For the one or two tasks that can end with nothing written (a follow-up review that found nothing to send), Claude records the run with `python3 -I scripts/due.py --done follow-ups`.
 
-**The board sweep can run without you.** It only reads public job boards, so it is the one task that is safe to run unattended. Install it once:
+**The board sweep can run without you.** It looks for the titles in `jobs/target-roles.json` and only reads public job boards, so it is the one task that is safe to run unattended. Install it once:
 
 ```bash
 python3 -I scripts/schedule.py install board-sweep
 ```
 
-On a Mac that adds a LaunchAgent that runs `scripts/weekly-sweep.sh` every Monday at 7:00 (a Mac asleep at 7 runs it when it wakes). It writes the postings to `jobs/sweep-latest.json`, a dated snapshot to `jobs/snapshots/`, the week's hiring signals to `jobs/hiring-signals-latest.md`, and a line to `jobs/logs/weekly-sweep.log`. On Linux the same command prints a crontab line to add. `python3 -I scripts/schedule.py remove board-sweep` takes it out. Keep the repository outside Documents, Desktop, and Downloads, or macOS will block the job from reading it.
+On a Mac that adds a LaunchAgent that runs `scripts/weekly-sweep.sh` every Monday at 7:00 (a Mac asleep at 7 runs it when it wakes). It writes the postings to `jobs/sweep-latest.json`, a dated snapshot to `jobs/snapshots/`, the week's hiring signals to `jobs/hiring-signals-latest.md`, anything new on your watched careers pages to `jobs/watchlist-latest.json`, the postings your tracker does not have yet to `jobs/untracked-latest.txt`, and a line for each step to `jobs/logs/weekly-sweep.log`. With no `jobs/target-roles.json` it stops and logs a failure instead of searching for the wrong job, and the session reminder says the file is missing. On Linux the same command prints a crontab line to add. `python3 -I scripts/schedule.py remove board-sweep` takes it out. Keep the repository outside Documents, Desktop, and Downloads, or macOS will block the job from reading it.
 
 Without it, the sweep is simply one more item the session reminder lists on Mondays.
 

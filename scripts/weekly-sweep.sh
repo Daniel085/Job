@@ -8,7 +8,8 @@
 #    jobs/hiring-signals-latest.md.
 # 3. Appends a line to jobs/logs/weekly-sweep.log.
 #
-# It reads public job boards only. It scores nothing, records nothing in the tracker, and sends
+# The titles it looks for are the ones in jobs/target-roles.json; without that file the sweep stops and logs
+# a failure. It reads public job boards only. It scores nothing, records nothing in the tracker, and sends
 # nothing; the weekly round ("Run this week's round") picks up jobs/sweep-latest.json from there.
 set -u
 cd "$(dirname "$0")/.." || exit 1

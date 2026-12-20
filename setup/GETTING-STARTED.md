@@ -8,7 +8,7 @@ Have these ready:
 
 - Your current resume as a PDF or HTML file.
 - The text of your LinkedIn profile, copied into a plain text file: the About section, every experience description, skills, education, certifications, and any projects or publications.
-- Two or three job postings that represent what you want. Postings you would apply to today are better than aspirational ones.
+- Two or three job postings that represent what you want, in any field. Postings you would apply to today are better than aspirational ones.
 - Claude Code installed.
 - Google Chrome, for rendering PDFs. Python 3 is already on macOS and most Linux systems; nothing else needs installing.
 
@@ -39,23 +39,23 @@ The folder is git-ignored. Nothing you put there is committed.
 
 `additional-info.txt` is for anything not on the resume or LinkedIn: achievements with numbers you never wrote down, technologies you know but did not list, a departure you want to describe in your own words, or constraints such as "will not relocate." If your resume is a scanned PDF that will not parse, paste its text here.
 
-## Step 2: Generate your profile (fifteen to twenty minutes)
+## Step 2: Generate your profile (thirty to forty minutes, with the interview)
 
 Open Claude Code in the repository and say:
 
 > Help me set up this job search repository. I've placed my resume and LinkedIn profile in setup/inputs/.
 
-Claude reads the files and asks you about seven things:
+Claude reads the files and asks you about these things:
 
 1. Pay: an acceptable base and a preferred base. These two numbers drive the filters. A posting whose band reaches the preferred number is not marked down; one between the two takes a small deduction; one under the acceptable number is dropped.
 2. Location: remote, hybrid, specific cities, and whether any relocation is possible and on what terms.
 3. Your three must-haves.
 4. Whether to read your GitHub.
 5. Your strongest domains, ranked.
-6. The level you are targeting.
+6. The job titles and level you are targeting, and any titles that look similar but are not for you.
 7. Whether you have formally managed people. Mentoring and leading without the title are worth recording, and the materials will describe them accurately rather than as management.
 
-It then writes `Profile.md` and shows you a summary. Read the whole file. The sections that matter most:
+It then writes `Profile.md` and shows you a summary. The titles go into a second file, `jobs/target-roles.json`, once your seed postings have confirmed them (Step 4). Read the whole file. The sections that matter most:
 
 - Key Achievements. Every number here will be reused in resumes and letters. If a number is wrong or soft, fix it now.
 - Areas for Development. Honest gaps make the scoring useful. A profile with no gaps produces scores that mean nothing.
@@ -71,15 +71,17 @@ Ask for changes in plain language:
 
 Claude shows each change before applying it. Repeat until the profile is right. It is the only source Claude will use when writing about you, so time spent here is repaid on every package.
 
+Then Claude offers a short interview (about fifteen minutes) on your most recent one or two roles. A resume says what you did; it rarely says what changed because of it, and that is what employers read for. Claude asks one question at a time, the way a good recruiter would: what the situation was, what you did yourself, what changed, and how you knew. A rough figure or "not measured" is a fine answer. Claude never suggests a number, and nothing goes into the profile until you confirm it. You can skip it; the claims review offers it again on each package, as an "Interview me" button next to any resume finding only you can answer, such as a bullet with no number.
+
 ## Step 3: Build your base resume (ten minutes)
 
 Say:
 
 > Create my base resume from Profile.md using the example resume's layout.
 
-Claude copies the layout from `examples/applications/northwind-platform-pm/resume-northwind-platform-pm.html`, replaces every line of content with yours, keeps the stylesheet that controls the two-page print layout, and saves the result as `applications/generic/resume-designed.html`. If you have the PDF tools installed, it renders the file and confirms two pages; if the content runs long or short, it will propose cuts or additions.
+Claude copies the layout from one of the two example resumes, replaces every line of content with yours, keeps the stylesheet that controls the two-page print layout, and saves the result as `applications/generic/resume-designed.html`. The product-management example (`examples/applications/northwind-platform-pm/`) suits a long record; the accounting one (`examples/applications/alder-creek-accounting-manager/`) uses larger type and has a short tools section. If Chrome is installed, Claude renders the file and confirms two pages; if the content runs long or short, it will propose cuts or additions.
 
-The base resume has no technical-skills grid and no row of expertise tags. The reasoning is in `templates/resume-template-guide.md`. You can add either back if your field expects them.
+Whether to list tools and systems depends on your field. Accounting, engineering, and clinical postings usually expect it; product-management resumes do better without it. The reasoning is in `templates/resume-template-guide.md`.
 
 ## Step 4: Give it seed jobs (five to ten minutes)
 
@@ -90,15 +92,17 @@ Claude fetches each posting, scores it against your profile, saves the set to `j
 Confirm the pattern, or adjust it:
 
 > Yes, search on that.
-> Weight it toward platform roles; the second posting is less representative than the others.
+> Add assistant controller, and leave out anything in tax or audit.
+
+On your yes, Claude saves the titles to `jobs/target-roles.json`. Every search reads that file, including the weekly one that runs without you, so there is one place to change when your search changes.
 
 ## Step 5: The first sweep (ten to fifteen minutes)
 
-On your confirmation Claude runs the discovery pass. `scripts/sweep-boards.py` pulls every product-management posting from the company boards listed in the script; web search and aggregator boards cover companies on other systems. Postings older than sixty days, under your pay floor, or at the wrong level are filtered before scoring. What survives is scored, and the results go into `jobs/Similar-Job-Postings.md`: a status block at the top, a full entry with a fit analysis for each role at or above 75, and a table of the roles that fell short with the reason for each.
+On your confirmation Claude runs the discovery pass. `scripts/sweep-boards.py` pulls every posting that matches your target titles from the company boards listed in the script; web search and aggregator boards cover companies on other systems. Postings older than sixty days, under your pay floor, or at the wrong level are filtered before scoring. What survives is scored, and the results go into `jobs/Similar-Job-Postings.md`: a status block at the top, a full entry with a fit analysis for each role at or above 75, and a table of the roles that fell short with the reason for each.
 
-The sweep looks for product-management titles by default. If you are searching for something else, say so ("I'm looking for VP of Sales and Chief Revenue Officer roles") and Claude runs it with `--preset gtm` or a title pattern of your own.
+The company lists that come with the script are mostly software companies. If your field is elsewhere, tell Claude which employers you care about ("add the hospital systems in Ohio") and it adds their boards, searches their Workday sites, or puts their careers pages on a watchlist.
 
-Expect the first sweep to be the slowest and the noisiest. Edit the slug lists in the sweep script toward your target companies; the second run will be faster and tighter. The run is logged with its date and filters, and the session-start reminder tells you when the next one is due (every three weeks by default).
+Expect the first sweep to be the noisiest. Edit the company lists toward your target employers, and the second run will be tighter. The run is logged with its date and filters, and the session-start reminder tells you when the next one is due (every three weeks by default).
 
 Claude reports what it found and asks which roles to package.
 
@@ -106,7 +110,7 @@ Claude reports what it found and asks which roles to package.
 
 > Build the [Company] [Role] package.
 
-Claude writes four files into `applications/<company-role>/`: a resume tailored from your base, a four-paragraph cover letter, an application checklist with the form fields filled in from your profile, and `claims.json`, the list of everything inferred, combined, or newly worded, with the exact text and where it appears.
+Claude writes four files into `applications/<company-role>/`: a resume tailored from your base, a one-page cover letter, an application checklist with the form fields filled in from your profile, and `claims.json`, the list of everything inferred, combined, or newly worded, with the exact text and where it appears.
 
 Review the claims on the review page. Ask Claude to start it ("open the claims review"), or run it yourself:
 
@@ -114,7 +118,7 @@ Review the claims on the review page. Ask Claude to start it ("open the claims r
 python3 -I scripts/claims-review/server.py        # then open http://127.0.0.1:8765
 ```
 
-In the desktop app it opens in the browser pane. Each claim is highlighted in the resume and letter as they will print. Press A to approve, E to edit (your edit is written into the document), R to reject. Fix anything the line-break check flags. When nothing is pending, press Render PDFs; both files are built and their page counts checked. You can try the page first on the bundled example: `python3 -I scripts/claims-review/server.py 8765 examples/applications`.
+In the desktop app it opens in the browser pane. Each claim is highlighted in the resume and letter as they will print. Press A to approve, E to edit (your edit is written into the document), R to reject. Fix anything the line-break check flags, and decide each item in the resume checks: fix it, or press Keep as is. When nothing is pending, press Render PDFs; both files are built and their page counts checked. You can try the page first on the bundled examples: `python3 -I scripts/claims-review/server.py 8765 examples/applications`.
 
 If you would rather answer in chat, reply by number ("1 and 2 yes. 3: that number was for the whole platform, not my product; say 'the platform's' not 'my'. 4 cut") and Claude applies it the same way. Corrections also go into your profile and the phrase linter. Open the checklist, follow it, and submit. Then tell Claude:
 
@@ -138,7 +142,7 @@ Most of the ongoing work is four requests: "add this job," "run the sweep again,
 
 **A push fails.** Claude will tell you rather than report success. The commits are safe locally. The usual cause is a GitHub credential that needs reconnecting.
 
-**You want to change direction.** Give new seed jobs and say so. The old tracker entries stay, dated; the new pattern drives the next sweep.
+**You want to change direction.** Give new seed jobs and say so. Claude updates `jobs/target-roles.json`; the old tracker entries stay, dated, and the new titles drive the next sweep. The first sweep after a change has no earlier one to compare with, so hiring signals resume the week after.
 
 ## Where to read more
 
@@ -146,4 +150,4 @@ Most of the ongoing work is four requests: "add this job," "run the sweep again,
 - `docs/Claude-User-Guide.md`: the requests that drive each piece of work, and how to answer the claims list.
 - `docs/AI-Assistant-Job-Search.md`: the scoring method with a worked example.
 - `CLAUDE.md`: every rule Claude follows here, including the attribution rules.
-- `examples/`: a complete fictional example of a profile, a package, and a tracker.
+- `examples/`: two fictional candidates, a product manager and an accountant, with profiles, packages, and a tracker.

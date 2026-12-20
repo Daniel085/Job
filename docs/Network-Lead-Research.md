@@ -11,7 +11,7 @@ For a target company or role, find who in the candidate's network can refer or i
 5. **Rank the paths:**
    1. A direct former colleague at the company.
    2. The recruiter who covers the function.
-   3. A PM or peer on the hiring team.
+   3. A peer on the hiring team.
    4. An executive or founder reachable through a strong mutual connection.
    5. Weak or unexplained mutuals.
 6. **Write up each lead:** person, role, path (direct, or intro via whom), why they are useful, the suggested ask (referral, intro to the hiring manager, or market intelligence), and status.
@@ -36,8 +36,8 @@ The boards worth sweeping are often the ones where you already know someone. Lin
 
 1. **Request the export.** On LinkedIn: Me, Settings & Privacy, Data privacy, Get a copy of your data. Choose "Want something in particular?", tick Connections, and request the archive. The email with the download link usually arrives within about ten minutes. The file you need is `Connections.csv` inside the zip.
 2. **Keep it out of this repository.** It holds other people's names and email addresses. Leave it in Downloads or a scratch folder and pass its path to the script. On a Mac, Claude Code's sandbox cannot read the Downloads folder; copy the zip somewhere it can read (Claude can run the copy in the app's Terminal panel), then unzip it there.
-3. **Run the sweep.** `python3 -I scripts/contact-companies.py <path>/Connections.csv <scratch>/contact-companies.json`. It counts connections per company (names are never written), guesses each company's board on Greenhouse, Ashby, and Lever, skips boards the standing sweep already covers, and lists senior product roles in the US or remote. Change the filters with `--titles` and `--locations`.
-4. **Check large employers on Workday.** Big companies run their own career sites. For the ones on Workday, `python3 -I scripts/workday-search.py tenant:wdN:site ...` searches by title (read the three parts from the careers page's address bar). Companies on other systems (Google, Meta, Apple, Microsoft, Amazon) need their own sites in the browser.
+3. **Run the sweep.** `python3 -I scripts/contact-companies.py <path>/Connections.csv <scratch>/contact-companies.json`. It counts connections per company (names are never written), guesses each company's board on Greenhouse, Ashby, and Lever, skips boards the standing sweep already covers, and lists the roles in the US or remote that match `jobs/target-roles.json` (its titles, exclusions, and `seniority`). Change the filters for one run with `--titles` and `--locations`.
+4. **Check large employers on Workday.** Big companies run their own career sites. For the ones on Workday, `python3 -I scripts/workday-search.py tenant:wdN:site ...` searches for the `queries` in `jobs/target-roles.json` (read the three parts from the careers page's address bar). Companies on other systems (Google, Meta, Apple, Microsoft, Amazon) need their own sites in the browser.
 5. **Score and record as usual.** Read every match on the employer's posting first: a slug guessed from a generic word can land on the wrong company's board. Score with `docs/AI-Assistant-Job-Search.md`, log screened-out roles, and add useful new boards to `scripts/sweep-boards.py` so the weekly sweep covers them from then on.
 6. **Save the company list** (company and connection count only, no names) to `network/`, which stays private like the rest of that folder.
 

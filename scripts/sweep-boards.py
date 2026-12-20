@@ -2,21 +2,22 @@
 """Sweep Greenhouse / Ashby / Lever / Workable / SmartRecruiters / Recruitee / Rippling boards for postings whose titles match your target roles.
 
 Usage:
-  python3 -I scripts/sweep-boards.py out.json                      # product-management titles (default)
-  python3 -I scripts/sweep-boards.py out.json --preset gtm         # sales, growth, revenue, partnerships leadership
+  python3 -I scripts/sweep-boards.py out.json                      # your titles, from jobs/target-roles.json
+  python3 -I scripts/sweep-boards.py out.json --preset gtm         # one-off: sales, growth, revenue, partnerships leadership
   python3 -I scripts/sweep-boards.py out.json --titles "data scientist|ml engineer" --exclude "intern"
 Then filter out.json by date, title, and location; see jobs/Seed-Jobs.md.
 
---preset picks a built-in title filter (see PRESETS below; add your own there). --titles and --exclude
-take regular expressions (case-insensitive) and override the preset's patterns. Edit the board slug
-lists below to point the sweep at your target companies.
+The titles to keep come from jobs/target-roles.json (scripts/targets.py explains it). For a one-off search,
+--preset uses a built-in set ("pm" or "gtm") and --titles / --exclude take regular expressions
+(case-insensitive). With no file and no flags the sweep stops and says so. Edit the board slug lists below
+to point the sweep at your target companies; the ones here are mostly software companies.
 Prints a per-board status line to stderr and writes every matching job to out.json.
 
 Each run also writes a dated snapshot, jobs/snapshots/YYYY-MM-DD.json: the jobs (descriptions cut to
 8,000 characters) plus every board's status, so scripts/hiring-signals.py can tell a closed posting from
-a board that did not answer. A second run on the same day replaces that day's snapshot. Runs with another
-preset or a custom --titles filter go to jobs/snapshots/<preset> or jobs/snapshots/custom, so each history
-compares like with like. --snapshot-dir changes the folder; --no-snapshot skips it.
+a board that did not answer. A second run on the same day replaces that day's snapshot. A one-off run goes
+to jobs/snapshots/<preset> or jobs/snapshots/custom unless its filter is the same as your saved one, so each
+history compares like with like. --snapshot-dir changes the folder; --no-snapshot skips it.
 """
 import argparse
 import concurrent.futures as cf
@@ -28,6 +29,9 @@ import sys
 
 import urllib.error
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import targets  # noqa: E402
 
 
 class _Resp:
@@ -51,28 +55,7 @@ class requests:  # minimal stand-in so the sweep runs on a stock Python with no 
 TIMEOUT = 25
 HDRS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"}
 
-PRESETS = {
-    # Product management: individual contributors through heads of product.
-    "pm": (
-        r"product (manager|management|lead|leader|owner)|head of product|"
-        r"(director|vp|vice president|chief).*product(?!ion)|product(?!ion).*(director|vp)|"
-        r"platform pm\b|\bpm\b",
-        r"product marketing|product design|product analyst|product operations|"
-        r"product counsel|product security|product support|product specialist|"
-        r"product engineer|sales|account|solutions",
-    ),
-    # Go-to-market leadership: sales, revenue, growth, commercial, customer success, partnerships.
-    "gtm": (
-        r"chief (growth|revenue|commercial|sales|customer|business) officer|\b(cro|cco|cgo)\b|"
-        r"(vp|vice president|svp|evp|head|director|general manager|\bgm\b).*(sales|revenue|growth|commercial|"
-        r"go[- ]to[- ]market|gtm|customer success|partnerships?|alliances|business development|channel)|"
-        r"(sales|revenue|growth|commercial|partnerships?|alliances|channel).*(vp|vice president|head|director|leader)",
-        r"sales engineer|solutions engineer|engineering|software|intern|coordinator|associate|"
-        r"representative|\bsdr\b|\bbdr\b|recruit",
-    ),
-}
-TITLE_RE = re.compile(PRESETS["pm"][0], re.I)
-EXCLUDE_RE = re.compile(PRESETS["pm"][1], re.I)
+TITLE_RE = EXCLUDE_RE = None  # set from your target roles in main(); see scripts/targets.py
 
 GREENHOUSE = """gleanwork anthropic twilio mercury pagerduty postman gitlab vercel telnyx54 pindropsecurity stytch withpersona cloudflare datadog confluent
 hashicorp netlify launchdarkly workato zapier shopify atlassian plaid stripe adyen checkoutcom lithic unit modern-treasury
@@ -370,19 +353,29 @@ def run(fn, slug):
     return slug, fn.__name__, f"{len(res)} matching roles", res
 
 
+def snapshot_folder(args, target, root=targets.ROOT):
+    """jobs/snapshots for the saved target roles; a subfolder for a one-off search."""
+    base = os.path.join(root, "jobs", "snapshots")
+    one_off = args.preset or args.titles or args.exclude is not None
+    try:
+        if not one_off or target.same_filter(targets.from_file(root)):
+            return base
+    except targets.TargetError:  # a broken file does not stop a one-off search
+        pass
+    return os.path.join(base, "custom" if args.titles or args.exclude is not None else args.preset)
+
+
 def main():
     global TITLE_RE, EXCLUDE_RE
     ap = argparse.ArgumentParser(description="Sweep job boards for matching titles.")
     ap.add_argument("out", help="output JSON file")
-    ap.add_argument("--preset", choices=sorted(PRESETS), default="pm", help="built-in title filter (default: pm)")
-    ap.add_argument("--titles", help="regex of titles to keep (overrides the preset)")
-    ap.add_argument("--exclude", help="regex of titles to drop (overrides the preset)")
-    ap.add_argument("--snapshot-dir", help="folder for the dated snapshot (default: jobs/snapshots for the pm preset, "
-                                           "jobs/snapshots/<preset> or jobs/snapshots/custom otherwise)")
+    targets.add_args(ap)
+    ap.add_argument("--snapshot-dir", help="folder for the dated snapshot (default: jobs/snapshots for your saved "
+                                           "target roles, jobs/snapshots/<preset> or jobs/snapshots/custom for a one-off)")
     ap.add_argument("--no-snapshot", action="store_true", help="do not write a snapshot")
     args = ap.parse_args()
-    TITLE_RE = re.compile(args.titles or PRESETS[args.preset][0], re.I)
-    EXCLUDE_RE = re.compile(args.exclude if args.exclude is not None else PRESETS[args.preset][1], re.I)
+    target = targets.from_args(args)
+    TITLE_RE, EXCLUDE_RE = target.title_re, target.exclude_re
     out_path = args.out
     jobs = []
     boards = {}
@@ -403,15 +396,13 @@ def main():
     print(f"\n{len(jobs)} matching jobs written to {out_path}", file=sys.stderr)
     if not args.no_snapshot:
         if not args.snapshot_dir:
-            base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs", "snapshots")
-            custom = args.titles or args.exclude is not None
-            args.snapshot_dir = base if (args.preset == "pm" and not custom) else os.path.join(base, "custom" if custom else args.preset)
+            args.snapshot_dir = snapshot_folder(args, target)
         today = dt.date.today().isoformat()
         os.makedirs(args.snapshot_dir, exist_ok=True)
         snap_path = os.path.join(args.snapshot_dir, f"{today}.json")
         snap = {
             "date": today,
-            "filter": {"preset": args.preset, "titles": TITLE_RE.pattern, "exclude": EXCLUDE_RE.pattern},
+            "filter": {"preset": target.preset, "titles": target.titles, "exclude": target.exclude},
             "boards": boards,
             "jobs": [dict(j, desc=(j.get("desc") or "")[:8000]) for j in jobs],
         }

@@ -2,7 +2,7 @@
 
 *Last Updated: [Current Date]*
 
-<!-- This is the single source of truth for all job evaluations and application materials. See /examples/Profile-example.md for a complete reference. -->
+<!-- This is the single source of truth for all job evaluations and application materials. See /examples/Profile-example.md (a product manager) and /examples/Profile-example-accounting.md (an accountant) for complete references. Rename or drop sections that do not fit your field. -->
 
 ---
 
@@ -18,9 +18,9 @@
 ## Professional Summary
 
 <!-- 2-3 sentences: (1) Years of experience + role (2) Core expertise (3) Key achievements -->
-<!-- Example: "Senior Product Manager with **8+ years** defining API strategy for SaaS platforms. Expertise in developer experience, REST APIs, and platform scaling. Proven track record leading products through 10x growth and driving $XM revenue." -->
+<!-- Example: "Accountant with **nine years** of experience, more than four in wholesale distribution. Most recently ran the month-end close for a $64M distributor and cut it from eleven business days to six. Licensed CPA in Ohio." -->
 
-[Your role] with **[X]+ years** [core responsibility] for [industry/domain]. Expertise in [skill 1], [skill 2], and [skill 3]. Proven track record [key achievement pattern].
+[Your role] with **[X]+ years** [core responsibility] for [industry/domain]. Most recently [what you owned], and [the result, with its number]. [License or credential, if your field has one.]
 
 ---
 
@@ -58,7 +58,7 @@
 
 <!-- Organize skills into 3-5 categories relevant to your target roles -->
 
-### [Category 1 - e.g., "Product Strategy & Execution"]
+### [Category 1 - e.g., "Close and Reporting" or "Product Strategy"]
 - [Skill or competency]
 - [Skill or competency]
 - [Skill or competency]
@@ -87,12 +87,12 @@
 <!-- This section is CRITICAL for fit scoring and resume tailoring. Include specific numbers whenever possible. -->
 
 ### Scale & Growth
-<!-- Examples: "Led product through 10x growth", "Platform serving 1M+ users", "Reduced churn by 40%" -->
+<!-- Examples: "Cut the month-end close from eleven days to six", "Grew API customers from 60 to 900", "Opened four clinics in two years" -->
 - [Achievement with metric]
 - [Achievement with metric]
 
 ### Revenue & Business Impact
-<!-- Examples: "Drove $3M revenue capture", "Increased adoption by 200%", "Saved $X annually" -->
+<!-- Examples: "Recovered $187K of duplicate payments", "31% of new revenue came through self-serve signup" -->
 - [Achievement with $ or % figure]
 - [Achievement with customer/user impact]
 
@@ -108,37 +108,34 @@
 
 ## Technical Skills
 
-<!-- Organize by category. Be specific about proficiency if relevant. -->
+<!-- The tools, systems, and methods of your field. Organize by category. Say how well you know each one: "daily user, not an administrator" is more useful than a name. -->
 
-### [Technology Category 1 - e.g., "APIs & Integration"]
-- [Technology] (e.g., "REST APIs", "GraphQL", "WebSockets")
+### [Category 1 - e.g., "Accounting systems" or "APIs & Integration"]
+- [Technology] (e.g., "NetSuite", "Epic", "REST APIs")
 - [Technology]
 
-### [Technology Category 2 - e.g., "Tools & Platforms"]
-- [Tool] (e.g., "Jira", "Figma", "Postman", "Datadog")
+### [Category 2 - e.g., "Tools & Platforms"]
+- [Tool] (e.g., "Excel", "Salesforce", "Figma", "Jira")
 - [Tool]
 
-### [Technology Category 3 - e.g., "Programming & Technical Background"] *(Optional for PMs)*
-- **Languages:** [List programming languages you know, or "None - Product-focused role"]
-- **Frameworks/Tools:** [List frameworks or "N/A"]
-
-<!-- For non-technical PMs: Focus on product tools (analytics, design, project management) rather than programming -->
+### [Category 3 - e.g., "Programming"] *(Optional - remove if your field does not use it)*
+- **Languages:** [The ones you use, and for what]
 
 ---
 
 ## GitHub Portfolio Analysis *(OPTIONAL - Delete entire section if not applicable)*
 
-<!-- Only include if you have a technical GitHub with projects demonstrating PM-relevant skills -->
+<!-- Only include if you have projects there that show skills your target roles ask for. If your field uses another kind of portfolio (writing, design, case studies), rename the section and list that. -->
 
 **[X] repositories** demonstrating [type of work - e.g., "hands-on API integration", "data analysis", "prototyping"]
 
 ### [Project Category - e.g., "API Integration Projects"]
-- **[Repo Name]** ([Language]) - [What it demonstrates about your PM skills]
+- **[Repo Name]** ([Language]) - [What it demonstrates]
 - **[Repo Name]** ([Language]) - [What it demonstrates]
 
 ### Skills Demonstrated Through GitHub
-- **[PM Competency - e.g., "Technical Depth"]** - [Evidence from projects]
-- **[PM Competency - e.g., "Hands-on Product Thinking"]** - [Evidence from projects]
+- **[Skill - e.g., "Data analysis"]** - [Evidence from projects]
+- **[Skill - e.g., "Prototyping"]** - [Evidence from projects]
 
 ---
 
@@ -155,7 +152,7 @@
 
 **Total [Your Role Type] Experience:** [X]+ years ([Start Year] - Present)
 
-<!-- Include internships or pre-PM roles only if relevant to target positions -->
+<!-- Include internships or roles from an earlier field only if relevant to target positions -->
 
 ---
 
@@ -166,7 +163,8 @@
   - [Graduation year or "Expected [Year]"]
   - *(Optional: Honors, relevant coursework, GPA if strong)*
 
-### Certifications *(Optional - remove if none)*
+### Licenses and Certifications *(Optional - remove if none)*
+<!-- For a license: the state or body, the year, and whether it is active -->
 - **[Certification Name]** - [Issuing Organization] ([Year])
 - **[Certification Name]** - [Issuing Organization] ([Year])
 
@@ -181,15 +179,15 @@
 <!-- What makes YOU different from other candidates with similar backgrounds? This is used for cover letters and interviews. -->
 
 ### Core Strengths
-1. **[Strength Category - e.g., "Customer-Centric Product Thinking"]** - [Evidence or example]
+1. **[Strength Category - e.g., "Shortens a close without adding people"]** - [Evidence or example]
 2. **[Strength Category - e.g., "Data-Driven Decision Making"]** - [Evidence or example]
 3. **[Strength Category - e.g., "Cross-Functional Leadership"]** - [Evidence or example]
 
 ### Competitive Advantages
 <!-- What's rare or valuable about your background? -->
-- **[Differentiator - e.g., "Former Software Engineer turned PM"]** - [Why this matters for target roles]
-- **[Differentiator - e.g., "Deep domain expertise in fintech"]** - [Why this matters]
-- **[Differentiator - e.g., "Experience at FAANG + high-growth startup"]** - [Why this matters]
+- **[Differentiator - e.g., "Former auditor who now runs a close"]** - [Why this matters for target roles]
+- **[Differentiator - e.g., "Deep experience in one industry"]** - [Why this matters]
+- **[Differentiator - e.g., "Experience at both a large employer and a small one"]** - [Why this matters]
 
 ---
 
@@ -197,15 +195,15 @@
 
 <!-- BE HONEST. This helps with fit scoring and interview prep. Gaps are normal - what matters is how you address them. -->
 
-### [Skill/Area - e.g., "Enterprise Sales Experience"]
-- **Current state:** [Honest assessment - e.g., "Limited direct experience with enterprise sales cycles"]
-- **Mitigation:** [How you address this - e.g., "Worked closely with sales on customer feedback loops, shadowed enterprise deals"]
+### [Skill/Area - e.g., "Managing a team"]
+- **Current state:** [Honest assessment - e.g., "One direct report; never a team"]
+- **Mitigation:** [How you address this - e.g., "Led audit fieldwork with one or two associates; describe it as that, not as management"]
 
-### [Skill/Area - e.g., "B2C Product Experience"]
+### [Skill/Area - e.g., "Standard costing"]
 - **Current state:** [Assessment]
 - **Mitigation:** [How you frame or address this]
 
-<!-- Common gaps for PMs: technical depth, domain expertise, specific methodologies (PLG, data science), design skills, or company stage experience -->
+<!-- Common gaps: people management, an industry you have not worked in, a method or system postings keep naming, or company size -->
 
 ---
 
@@ -223,7 +221,7 @@
 - **Preferred range:** $[X]K - $[Y]K (aligns with market rate for experience)
 - **Equity:** [Important/Nice-to-have/Not a priority]
 
-<!-- For reference: Senior PM $150-220K, Staff PM $180-280K, Principal PM $200-400K base (varies by location/company) -->
+<!-- Not sure what is realistic? After the first sweep, scripts/pay-bands.py shows what postings for your titles pay. -->
 
 ---
 
@@ -241,19 +239,19 @@
 <!-- What are you optimizing for in your next role? This guides job search and fit scoring. -->
 
 ### Must-Haves (Non-negotiable)
-1. [Requirement - e.g., "API or developer platform focus"]
+1. [Requirement - e.g., "A company that makes or moves physical goods"]
 2. [Requirement - e.g., "Remote or hybrid flexibility"]
-3. [Requirement - e.g., "Minimum $180K base compensation"]
-4. [Requirement - e.g., "IC role (not people management)"]
+3. [Requirement - e.g., "Base at or above my acceptable number"]
+4. [Requirement - e.g., "At least one direct report" or "No people management"]
 
 ### High Priority (Strongly preferred)
-1. [Preference - e.g., "B2B SaaS company"]
-2. [Preference - e.g., "Series B-D stage startup"]
-3. [Preference - e.g., "Technical stakeholders (eng-heavy culture)"]
+1. [Preference - e.g., "Industry or customer type"]
+2. [Preference - e.g., "Company size or stage"]
+3. [Preference - e.g., "A process that needs fixing"]
 
 ### Nice-to-Haves (Bonus points)
-- [Nice-to-have - e.g., "Fintech or healthcare domain"]
-- [Nice-to-have - e.g., "Strong engineering culture"]
+- [Nice-to-have - e.g., "A system I already know"]
+- [Nice-to-have - e.g., "Short commute"]
 - [Nice-to-have - e.g., "Stock options with upside potential"]
 
 ---
@@ -263,14 +261,14 @@
 <!-- Prepare these stories in advance. Use STAR method (Situation, Task, Action, Result) with metrics. -->
 
 ### Top Stories to Highlight
-1. **[Achievement Category - e.g., "Scaled Platform 10x"]** - [One-sentence story with metric]
+1. **[Achievement Category - e.g., "Eleven days to six"]** - [One-sentence story with metric]
 2. **[Achievement Category - e.g., "Drove Cross-Functional Alignment"]** - [One-sentence story]
-3. **[Unique Experience - e.g., "Pivoted Product Strategy Based on Data"]** - [One-sentence story]
+3. **[Unique Experience - e.g., "The duplicate-invoice review"]** - [One-sentence story]
 
 ### Addressing Potential Gaps
 <!-- How you'll address concerns about your background -->
-- **[Potential Concern - e.g., "Lack of B2C experience"]:** [Your response - "While my background is B2B, I've led consumer-facing features for 1M+ users and apply same user research methods"]
-- **[Potential Concern - e.g., "Limited technical depth"]:** [Your response]
+- **[Potential Concern - e.g., "Has managed only one person"]:** [Your response, in true and plain words - "I have one direct report today. A team of three would be new."]
+- **[Potential Concern - e.g., "New to the industry"]:** [Your response]
 
 ---
 
@@ -279,23 +277,23 @@
 <!-- This section guides Claude when calculating fit scores for job postings -->
 
 ### Strong Fit Indicators (Target 90-100 score)
-- [Characteristic - e.g., "API platform or developer tools"]
-- [Technology - e.g., "REST APIs, SDKs, or developer experience"]
-- [Company type - e.g., "B2B SaaS with API product"]
-- [Role level - e.g., "Principal or Staff PM level"]
+- [Characteristic - e.g., "Owns a month-end close"]
+- [Technology - e.g., "The tools and methods you use daily"]
+- [Company type - e.g., "Manufacturer or distributor under $200M"]
+- [Role level - e.g., "Manager, or senior with direct reports"]
 
 ### Good Fit Indicators (Target 80-89 score)
-- [Characteristic - e.g., "Platform or infrastructure product"]
-- [Domain - e.g., "Enterprise SaaS or developer-facing products"]
-- [Team structure - e.g., "IC role with cross-functional leadership"]
+- [Characteristic - e.g., "Same work in a neighboring industry"]
+- [Domain - e.g., "An industry you have served as an outsider"]
+- [Team structure - e.g., "One or two direct reports"]
 
 ### Moderate Fit Indicators (Target 75-79 score)
-- [Characteristic - e.g., "Technical product but not developer tools"]
+- [Characteristic - e.g., "Half the job is familiar, half is new"]
 - [Characteristic - e.g., "Some domain overlap but not primary expertise"]
 
 ### Weak Fit / Avoid (Below 75 score)
-- [Mismatch - e.g., "B2C consumer apps (no B2B experience)"]
-- [Mismatch - e.g., "Hardware or physical products"]
+- [Mismatch - e.g., "Requires a license I do not hold"]
+- [Mismatch - e.g., "The main duty is something I have never done"]
 - [Disqualifier - e.g., "Requires relocation to specific city"]
 - [Disqualifier - e.g., "Below minimum compensation threshold"]
 

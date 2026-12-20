@@ -23,8 +23,9 @@ BANNED=(
   'from concept to market'
   'single-handedly'
   'spearheaded'
-  # A skills grid invites a solo coding test; most PM resumes are better without one:
-  'Technical Skills</h2>'
+  # A skills grid invites a solo coding test in some fields (product management is one). If yours is
+  # one of them, remove the # below; many fields expect the grid, so it is off by default:
+  # 'Technical Skills</h2>'
   # Placeholders left over from a template:
   '\[Your Name\]|\[Company Name\]|\[Role Title\]'
 )

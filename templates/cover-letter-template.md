@@ -1,6 +1,6 @@
 # Cover letter template
 
-The letter is short, specific, and honest about gaps. Four paragraphs and a one-line close, under 350 words. The complete example is `examples/applications/northwind-platform-pm/cover-letter-northwind-platform-pm.md`.
+The letter is short, specific, and honest about gaps. Four paragraphs and a one-line close, under 350 words. Two complete examples: `examples/applications/northwind-platform-pm/` (a product manager) and `examples/applications/alder-creek-accounting-manager/` (an accountant).
 
 ## File layout
 
@@ -11,8 +11,8 @@ Save as `applications/<company-role>/cover-letter-<company-role>.md`.
 
 [Your Name]
 [phone] | [email]
-[linkedin.com/in/you](https://linkedin.com/in/you) | [github.com/you](https://github.com/you)
-Work sample: [a public link to something you built, if you have one]
+[linkedin.com/in/you](https://linkedin.com/in/you)
+Work sample: [a public link to something you made, if your field has them; otherwise delete this line]
 
 ---
 
@@ -45,7 +45,7 @@ The contact header uses single line breaks; `scripts/build-letter.sh` keeps them
 
 > At Ledgerline I owned the developer-facing surface of a payments-reconciliation platform used by 2,400 finance teams: the public REST API, webhooks and events, SDKs in four languages, and the developer portal. The reconciliation engine was designed before I joined; what I built is how developers reach it. We moved from 60 partner integrations to 900 active API customers in fourteen months.
 
-**Paragraph 3: a second experience, or how you work.** Two to four sentences. Either a second role that answers a second requirement, or a short account of your method with one concrete instance. Prototyping, discovery, a migration handled without a cliff: whichever the posting cares about.
+**Paragraph 3: a second experience, or how you work.** Two to four sentences. Either a second role that answers a second requirement, or a short account of your method with one concrete instance. A process you shortened, a difficult handover, how you check your own work: whichever the posting cares about.
 
 **Paragraph 4: what you have not done.** One to three sentences, plain. If the posting asks for something your record lacks, say so here, with the nearest thing you have done and without apology. This paragraph is the one most readers remember, and the one most letters omit.
 
@@ -62,7 +62,6 @@ The contact header uses single line breaks; `scripts/build-letter.sh` keeps them
 - Do not name a former employer's customers or partners unless you have confirmed they are public and you are comfortable naming them to this company. "Launch partners" and "enterprise customers" are usually enough.
 - No "mentored" dressed as "managed," and no "managed" when the record says "mentored."
 - Strip phrasing that reads as machine-written before sending: "the shape of," "it's not X, it's Y," "I should say plainly," rhetorical triplets, and a closing line that restates the posting back at the company.
-
 - Name what would be new in one plain sentence, then the nearest true experience. No apology.
 - Close on one sentence about what you would do first, with customers or users as the subject, then the availability line. More in `docs/Writing-Style.md`.
 
@@ -72,8 +71,7 @@ Three hundred to three hundred fifty words. Short declarative sentences. First p
 
 ## Before sending
 
-- Answer every numbered claim. Corrections are applied everywhere the phrase appears, not only in this letter.
-- Delete the claims block.
-- Run `scripts/lint-claims.sh`.
-- Build the PDF with `scripts/build-letter.sh <letter.md> <out.pdf>` and confirm one page.
+- Decide every claim in the claims review. Corrections are applied everywhere the phrase appears, not only in this letter.
+- Run `scripts/lint-claims.sh` and `scripts/lint-style.sh`.
+- Press Render PDFs in the review page, or run `scripts/build-letter.sh <letter.md> <out.pdf>`; both check that the letter is one page.
 - Record the submission in the tracker when it is in.

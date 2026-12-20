@@ -55,7 +55,7 @@ class Repo(unittest.TestCase):
         self.set_up_on("2026-08-01")
         write(self.root, "jobs/snapshots/2026-11-23.json", "{}")
         write(self.root, "jobs/snapshots/2026-11-30.json", "{}")
-        write(self.root, "jobs/snapshots/gtm/2026-12-02.json", "{}")  # other presets do not count
+        write(self.root, "jobs/snapshots/gtm/2026-12-02.json", "{}")  # one-off searches do not count
         write(self.root, "jobs/Similar-Job-Postings.md",
               "# Tracker\n## LinkedIn pass, November 16, 2026\n## Discovery Re-run, November 30, 2026\n"
               "## Notes on January 4, 2027 plans\n")
@@ -125,6 +125,9 @@ class Repo(unittest.TestCase):
         self.assertIn("DUE: Follow-up review", text)
         self.assertIn("never run", text)
         self.assertNotIn("Board sweep", text)  # not due until Monday Dec 7
+        self.assertIn("Set my target roles", text)
+        write(self.root, "jobs/target-roles.json", "{}")
+        self.assertNotIn("Set my target roles", due.hook_text(self.root, self.today))
         os.remove(os.path.join(self.root, "Profile.md"))
         self.assertIn("not set up", due.hook_text(self.root, self.today))
 

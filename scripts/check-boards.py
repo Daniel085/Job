@@ -2,7 +2,7 @@
 """Find where the sweep's dead board names went.
 
 Usage:
-  python3 -I scripts/check-boards.py [jobs/snapshots/YYYY-MM-DD.json] [--apply]
+  python3 -I scripts/check-boards.py [jobs/snapshots/YYYY-MM-DD.json] [--add system:name,...]
 
 Reads the latest sweep snapshot (or the one named), takes every company that answered "no board" on
 every system the sweep asked it on, and tries the name on all seven systems the sweep reads (Greenhouse,

@@ -1,0 +1,5 @@
+{
+  "_about": "Target roles for Jordan Avery, the fictional product manager: the built-in product-management set, with the searches narrowed to Jordan's level.",
+  "preset": "pm",
+  "queries": ["staff product manager", "principal product manager", "senior product manager"]
+}

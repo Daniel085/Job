@@ -2,7 +2,10 @@
 
 ## Using the HTML Resume Template
 
-The best approach for creating your resume is to **use `/examples/applications/northwind-platform-pm/resume-northwind-platform-pm.html` as your base template** and customize it with your information.
+The best approach for creating your resume is to **copy one of the two example resumes and replace its content with yours**:
+
+- `/examples/applications/northwind-platform-pm/resume-northwind-platform-pm.html`: small type for a long record, with a projects section (a product manager).
+- `/examples/applications/alder-creek-accounting-manager/resume-alder-creek-accounting-manager.html`: larger type for a shorter record, with a tools section (an accountant).
 
 ### Why HTML?
 
@@ -24,7 +27,7 @@ Tell Claude:
 
 Claude will:
 1. Read your Profile.md
-2. Copy the structure from `/examples/applications/northwind-platform-pm/resume-northwind-platform-pm.html`
+2. Copy the structure from the example resume that suits your record
 3. Replace content with your information
 4. Save to `/applications/generic/resume-designed.html` (your base resume; every tailored resume starts from it)
 
@@ -112,8 +115,8 @@ The example resume has no tag row. Add one on a tailored resume only when every 
 - Include metrics whenever possible
 - Most recent role gets most detail
 
-### 5. Skills Section (optional)
-The example resume has no Technical Skills grid. For product managers a skills grid tends to invite a solo coding test, and the experience bullets already show the tools in use. If your field expects one, use the two-column layout:
+### 5. Skills Section (depends on your field)
+Where postings name the software (accounting, engineering, clinical work), list your tools and how well you know them. The accounting example does this in two lines under "Systems and Tools." For product managers a skills grid tends to invite a solo coding test, and the experience bullets already show the tools in use, so the product-management example leaves it out; if that is your field, uncomment the skills-grid pattern in `scripts/lint-claims.sh`. For a longer list, use the two-column layout:
 
 ```html
 <div class="two-col">
@@ -156,7 +159,7 @@ One line each for school, degree, and details. A one-line "School — Degree" en
 - Professional appearance
 
 The only CSS you might adjust:
-- `font-size` in `body` (currently 10.5px) - only if content doesn't fit on 2 pages
+- The font sizes and `line-height`, to fit 2 pages. Sizes are set per element, so change them together, not only the one in `body`
 
 ---
 
@@ -180,8 +183,7 @@ Once you have `/applications/generic/resume-designed.html`, create tailored vers
 **What gets customized:**
 - Professional Summary (emphasize relevant background)
 - Achievement bullets (reorder to highlight matches)
-- Core Expertise tags (prioritize job requirements)
-- Skill categories (emphasize required technologies)
+- Skills section, if you have one (put what the posting names first)
 
 **What stays the same:**
 - Contact information
@@ -210,8 +212,8 @@ Once you have `/applications/generic/resume-designed.html`, create tailored vers
 **Or adjust CSS:**
 ```css
 body {
-  font-size: 10px;  /* down from 10.5px */
-  line-height: 1.3;  /* down from 1.35 */
+  font-size: 10px;
+  line-height: 1.25;  /* down from 1.3 */
 }
 ```
 
@@ -224,37 +226,23 @@ body {
 
 ---
 
-## Example Tailoring: API PM Role
+## Example Tailoring: Accounting Manager
 
-**Base Resume Summary:**
-> "Product Manager with 10+ years building SaaS platforms..."
+The posting asks for someone to own the month-end close, supervise three people, and reconcile inventory.
 
-**Tailored for API Platform Role:**
-> "API Product Manager with 10+ years defining REST API strategy for developer platforms. Led API products serving 1M+ developers with focus on developer experience and platform scaling..."
+**Base resume summary:**
+> "Accountant with nine years of experience in wholesale distribution, public accounting, and nonprofit finance. Licensed CPA in Ohio."
 
-**Base Core Expertise Tags (order):**
-1. Product Management
-2. SaaS Platforms
-3. Cross-Functional Leadership
-4. REST APIs
-5. Developer Experience
-...
+**Tailored for this posting:**
+> "CPA with nine years of accounting experience, the last four and a half running the month-end close for a $64M wholesale distributor with three warehouses. Cut that close from eleven business days to six..."
 
-**Tailored Core Expertise Tags (reordered):**
-1. REST APIs (moved to first)
-2. Developer Experience (moved to second)
-3. API Platform Strategy (added because the posting names it)
-4. SDK Development (moved up)
-5. Product Management
-...
+**What moved:**
+- The close comes first, in the summary and in the bullets, because the posting leads with it.
+- "Variance analysis" replaces "variance notes" where the record supports the posting's word.
+- The one direct report is stated as one. The posting wants three, and the cover letter says that would be new.
+- Nothing was added because the posting named it. Standard costing is not on the record, so it is not on the resume.
 
-**Achievement Emphasis:**
-Base resume spreads bullets across all experiences.
-
-Tailored resume leads with API-specific achievements:
-- "Led REST API platform serving 1M+ developers..." (top bullet)
-- "Designed and shipped 15+ API endpoints..." (high priority)
-- "Reduced API support tickets 40%..." (API focus)
+A tailored resume may carry a row of expertise tags only when every tag uses the posting's own words and maps to a bullet below it. The base resume has none.
 
 ---
 
@@ -279,13 +267,10 @@ google-chrome applications/generic/resume-designed.html
 ## For Reference
 
 **See these examples:**
-- `/examples/applications/northwind-platform-pm/resume-northwind-platform-pm.html` - a complete two-page resume for a fictional candidate
-- `/examples/applications/northwind-platform-pm/application-checklist.md` - the checklist that travels with every package
+- `/examples/applications/northwind-platform-pm/` - a complete package for a fictional product manager
+- `/examples/applications/alder-creek-accounting-manager/` - a complete package for a fictional accountant
 
-**Compare:**
-- Base vs. tailored professional summaries
-- How achievement bullets get reordered
-- Skill tag prioritization changes
+Compare each resume with its candidate's profile in `/examples/` to see what was chosen, reordered, and left out.
 
 ---
 

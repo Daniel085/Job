@@ -114,11 +114,11 @@ def k(v):
 
 # ---------- titles and locations ----------
 
-LEVELS = ["Director and above", "Principal", "Staff or Group", "Senior", "Product Manager (unleveled)", "Other"]
-
+LEVELS = ["Director and above", "Principal", "Staff or Group", "Senior", "No level in title"]
 
 _LEVEL_RULES = [
-    ("Director and above", r"\b(director|head of|vp|svp|evp|vice president|chief|cpo)\b"),
+    ("Director and above", r"\b(director|head of|vp|svp|evp|vice president|chief|"
+                           r"ceo|cfo|coo|cto|cio|cro|cmo|cpo|cco|cgo|chro|ciso)\b"),
     ("Principal", r"\bprincipal\b"),
     ("Staff or Group", r"\b(staff|group|lead)\b"),
     ("Senior", r"\b(senior|sr)\b"),
@@ -139,9 +139,7 @@ def level(title):
             for name, rx in _LEVEL_RULES:
                 if re.fullmatch(r"(?:" + rx + r")(?:\s\w+)?", part):
                     return name
-    if re.search(r"product manag|\bpm\b", t):
-        return "Product Manager (unleveled)"
-    return "Other"
+    return LEVELS[-1]
 
 
 def remote_rule(location="", remote=None, text=""):

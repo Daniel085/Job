@@ -74,20 +74,22 @@ Good seeds are postings you would apply to today, at the level you are targeting
 
 ## Sources
 
-- `scripts/sweep-boards.py`, with the Greenhouse, Ashby, and Lever slug lists edited toward the companies in the pattern
+- `jobs/target-roles.json`, holding the titles from the pattern; every script below reads it
+- `scripts/sweep-boards.py`, with its company lists (one per hiring system) edited toward the companies in the pattern
+- `jobs/watchlist.txt`, for companies that post only on their own site
 - Aggregator boards for companies on other applicant-tracking systems
 - Web search queries built from the pattern: [list the five to ten queries used]
 
-To widen the sweep into a new industry, add a slice of boards to the slug lists in `scripts/sweep-boards.py`, for example a healthcare slice. Check that each slug answers on the public Greenhouse, Ashby, or Lever API before adding it; companies on Workday go to `scripts/workday-search.py` instead. Note the slice and the date here.
+To widen the sweep into a new industry, add a slice of boards to the slug lists in `scripts/sweep-boards.py`, for example a healthcare slice. Check that each slug answers on its hiring system's public API before adding it; companies on Workday go to `scripts/workday-search.py` instead. Note the slice and the date here.
 
 ## Standing searches (LinkedIn)
 
 The keyword searches run on LinkedIn with each sweep, kept here so they live in one place instead of in dated tracker notes. Each runs with the location set to United States, the remote filter on, and the date filter at the past 14 days, as `docs/LinkedIn-Workflow.md` describes. Edit the list when the pattern above changes, and log each run under Re-runs.
 
-1. "[title from the pattern] [main surface]", for example "Staff Product Manager API"
-2. "[title] [second surface]", for example "Principal Product Manager platform"
-3. "[title] [domain]", for example "Senior Product Manager payments"
-4. "[adjacent title] [main surface]", for example "Group Product Manager developer"
+1. "[title from the pattern] [main surface]", for example "Accounting Manager manufacturing"
+2. "[title] [second surface]", for example "Accounting Manager inventory"
+3. "[title] [domain]", for example "Senior Accountant distribution"
+4. "[adjacent title] [main surface]", for example "Assistant Controller manufacturing"
 5. [optional: a search for one industry slice]
 6. [optional: a search for a skill the seeds share]
 
@@ -101,7 +103,7 @@ Next re-run: shown by `python3 -I scripts/due.py` (every three weeks by default)
 
 ## Changing direction
 
-To pivot, replace the seeds and say so: "Replace seed 2 with [URL] and re-extract the pattern." The old pattern and run log stay above, dated, so a later reader can see when the target moved.
+To pivot, replace the seeds and say so: "Replace seed 2 with [URL] and re-extract the pattern." Claude updates `jobs/target-roles.json` to match. The old pattern and run log stay above, dated, so a later reader can see when the target moved.
 
 ## Example entry
 

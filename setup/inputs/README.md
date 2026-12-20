@@ -40,22 +40,22 @@ About
 
 Experience
 
-Senior Product Manager
+[Job title]
 Company Name · Full-time
 Jan 2022 - Present · 3 yrs
 [Description]
 
-Product Manager
+[Earlier job title]
 Previous Company · Full-time
 Mar 2019 - Dec 2021 · 2 yrs 10 mos
 [Description]
 
 Skills
-Product Management · APIs · REST APIs · Python · ...
+Financial Reporting · Month-End Close · NetSuite · Excel · ...
 
 Education
 University Name
-Bachelor of Science - BS, Computer Science
+Bachelor of Science - BS, [field]
 2015 - 2019
 ```
 
@@ -68,11 +68,12 @@ Bachelor of Science - BS, Computer Science
 - You want to provide specific guidance to Claude
 
 **What to include:**
-- Compensation expectations: "Target $200K-$350K for Principal PM roles"
-- Location preferences: "Remote only" or "Open to SF Bay Area hybrid"
-- Job priorities: "Must-have: API platform focus, B2B SaaS, IC role"
-- Technologies not on resume: "Proficient in GraphQL (not listed on resume)"
-- Achievements with specific metrics: "Increased API adoption 200% in 6 months"
+- Titles you want and do not want: "Accounting manager or assistant controller; nothing in tax"
+- Compensation expectations: "$95K acceptable, $108K preferred"
+- Location preferences: "Remote only" or "Hybrid within 40 minutes of Columbus"
+- Job priorities: "Must-have: a company that makes physical goods, and at least one direct report"
+- Tools, licenses, or methods not on the resume: "Active CPA; two years of Sage Intacct"
+- Achievements with specific metrics: "Cut the month-end close from eleven days to six"
 - Anything clarifying or additional
 
 ---
