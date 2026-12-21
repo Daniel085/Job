@@ -120,5 +120,33 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(self.run_cli().returncode, 2)
 
 
+
+class MilitaryTerms(unittest.TestCase):
+    def found(self, bullet):
+        src = CLEAN.replace("<li>Cut support tickets 30%</li>", "<li>%s</li>" % bullet)
+        return [f for f in rc.run(src) if f["check"] == "military-terms"]
+
+    def test_a_civilian_resume_has_no_finding(self):
+        self.assertEqual(self.found("Cut support tickets 30%"), [])
+        with open(EXAMPLE, encoding="utf-8") as f:
+            self.assertEqual([x for x in rc.run(f.read()) if x["check"] == "military-terms"], [])
+
+    def test_terms_civilians_use_for_other_things_are_left_alone(self):
+        for ok in ("Earned the MOS Excel certification", "Wrote the SOP for the Denver, CO site",
+                   "Ran SPC charts; shipped FOB origin", "Moved logs to S3 for the CPO"):
+            self.assertEqual(self.found(ok), [], ok)
+
+    def test_acronyms_grades_and_unit_words_are_listed_with_counts(self):
+        f = self.found("Served as NCOIC of the S-4 shop for an infantry battalion as an E-6 (MOS 92Y); NCOIC again in 2024")
+        self.assertEqual(len(f), 1)
+        items = f[0]["items"]
+        self.assertIn("NCOIC, 2 places", items)
+        self.assertIn("E-6, 1 place", items)
+        self.assertIn("S-4, 1 place", items)
+        self.assertIn("battalion, 1 place", items)
+        self.assertIn("MOS 92Y, 1 place", items)
+        self.assertTrue(f[0]["message"].startswith("5 military terms"))
+
+
 if __name__ == "__main__":
     unittest.main()

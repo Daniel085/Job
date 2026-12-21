@@ -84,7 +84,7 @@ class Choosing(Base):
     def test_template_and_examples_load(self):
         files = [os.path.join(ROOT, "templates", "target-roles-template.json")]
         files += glob.glob(os.path.join(ROOT, "examples", "jobs", "target-roles*.json"))
-        self.assertEqual(len(files), 3)
+        self.assertEqual(len(files), 4)
         for p in files:
             with open(p) as f:
                 t = targets.build(json.load(f))

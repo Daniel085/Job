@@ -2,7 +2,7 @@
 
 *Last Updated: [Current Date]*
 
-<!-- This is the single source of truth for all job evaluations and application materials. See /examples/Profile-example.md (a product manager) and /examples/Profile-example-accounting.md (an accountant) for complete references. Rename or drop sections that do not fit your field. -->
+<!-- This is the single source of truth for all job evaluations and application materials. See /examples/Profile-example.md (a product manager), /examples/Profile-example-accounting.md (an accountant), and /examples/Profile-example-veteran.md (an Army supply sergeant moving into warehouse operations) for complete references. Rename or drop sections that do not fit your field. -->
 
 ---
 
@@ -28,6 +28,7 @@
 
 **[Job Title]** at **[Company Name]** ([Start Date] - [End Date or Present])
 <!-- State what was there before you arrived and what you built or owned. This is where attribution starts. -->
+<!-- Military assignment? Write the title in plain words with the official duty title after it, the unit by type and size ("a 130-person infantry company") instead of its designation, and the scope in numbers: people supervised, value of property, budget. A verb that understates is as wrong as one that overstates: if you rated and supervised people, write "supervised" or "managed," not "helped with." -->
 
 - [What you owned, in the weakest verb the evidence supports: built, helped guide, documented]
 - [Key achievement with a number]
@@ -51,6 +52,45 @@
 
 - [What you owned or did]
 - [Achievement with its number]
+
+---
+
+## Military Service *(OPTIONAL - delete the entire section if you did not serve)*
+
+<!-- For veterans and transitioning service members. This section is the record in the military's own terms; it is for Claude and for forms that ask. The resume is written from "Most Recent Role" and "Earlier Roles" above, where each assignment appears as a job in civilian words. See /examples/Profile-example-veteran.md and docs/Military-Transition.md. -->
+
+- **Branch and component:** [U.S. Army, active duty / Army National Guard / Navy Reserve ...]
+- **Dates of service:** [Month Year - Month Year, or "separating Month Year; terminal leave from Month Year"]
+- **Final rank and pay grade:** [Staff Sergeant, E-6]
+- **Occupation:** [code and official title, e.g., "92Y, Unit Supply Specialist"], [years held]. Secondary: [code and title, if any]
+- **Character of service:** [Honorable] <!-- For forms that ask. Never record separation or reentry codes, or the narrative reason. -->
+- **Security clearance:** [Level], [current / lapsed Month Year], [last investigation year if known] <!-- Level and status only. Nothing about programs, systems, or what it gave access to. -->
+- **Veterans' preference and status (forms only):** [e.g., "5-point preference eligible"; whether you identify as a protected veteran on employer forms is your decision each time, so no answer is stored here]
+
+### Assignments, in the military's words and in plain words
+
+<!-- One row per assignment, newest first. "Plain-words title" is what goes on the resume, with the official title beside it. The scope columns come from evaluations or from the resume interview; leave a cell blank rather than estimating for the record. -->
+
+| Dates | Official duty title, unit type | Plain-words title | People supervised and rated | Equipment or property accountable for | Budget or spend | Evidence |
+|-------|-------------------------------|-------------------|------------------------------|----------------------------------------|-----------------|----------|
+| [2023-2026] | [Company Supply Sergeant, infantry company] | [Supply and Inventory Supervisor] | [3 supervised; rated 2] | [$14.2M, 1,900 line items] | [$180K annual supply budget, managed for the commander] | [NCOER 2024, 2025] |
+| [2020-2023] | [...] | [...] | [...] | [...] | [...] | [...] |
+
+### Terms and their plain equivalents
+
+<!-- Every acronym or military term that appears anywhere in this profile, with the wording a civilian reader gets instead. Claude uses this list when writing, and scripts/resume-checks.py flags military terms left in a resume. Add to it whenever a term comes up. -->
+
+| Term | Plain words |
+|------|-------------|
+| [NCOIC] | [supervisor of the section] |
+| [GCSS-Army] | [the Army's SAP-based supply and maintenance system] |
+| [CSDP inspection] | [the Army's recurring audit of a unit's property and supply records] |
+
+### Not to be written anywhere
+
+<!-- Operational details, locations, unit capabilities, or anything else you have been told not to discuss. Claude treats this list as a hard stop in every resume, letter, form, and interview answer. When unsure, put it here. -->
+
+- [e.g., "Nothing about the 2022 deployment beyond its dates and the region as publicly announced"]
 
 ---
 
@@ -203,7 +243,7 @@
 - **Current state:** [Assessment]
 - **Mitigation:** [How you frame or address this]
 
-<!-- Common gaps: people management, an industry you have not worked in, a method or system postings keep naming, or company size -->
+<!-- Common gaps: people management, an industry you have not worked in, a method or system postings keep naming, or company size. Leaving the military: no civilian employer yet, a degree the posting asks for, commercial software you have not used, profit-and-loss responsibility. State each plainly; "no experience" is almost never one of them. -->
 
 ---
 

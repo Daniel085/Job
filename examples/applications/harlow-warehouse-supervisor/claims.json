@@ -1,0 +1,101 @@
+{
+  "role": "Harlow",
+  "pdf_prefix": "Casey-Dalton",
+  "posting": "examples/jobs/descriptions/Harlow-Building-Products-Warehouse-Operations-Supervisor.md",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Plain-words job title: \"Supply and Inventory Supervisor\"",
+      "why": "A translation of the official title, Company Supply Sergeant, proposed by Claude and listed in Profile.md's assignments table. The official title stays beside it. Confirm this is what you would call the job to a civilian manager.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-harlow-warehouse-supervisor.html",
+          "text": "Supply and Inventory Supervisor (Company Supply Sergeant)"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c2",
+      "label": "\"Ran supply and inventory control\": raised from \"helped with supply\"",
+      "why": "Your own notes said \"helped with supply for the company.\" The 2024 evaluation says \"responsible for the accountability of company property valued at $18.4M,\" so the weaker wording understates the record. The verb was raised to meet the evaluation, and \"inventory control\" is the posting's term for property accountability. Confirm both.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-harlow-warehouse-supervisor.html",
+          "text": "ran supply and inventory control for a 140-person unit"
+        },
+        {
+          "file": "resume-harlow-warehouse-supervisor.html",
+          "text": "Ran supply and inventory control for a 140-person infantry unit"
+        },
+        {
+          "file": "cover-letter-harlow-warehouse-supervisor.md",
+          "text": "I ran supply and inventory control for a 140-person unit"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c3",
+      "label": "\"Cycle counts\" for the monthly cyclic inventory",
+      "why": "The posting says \"cycle count program.\" Profile.md's terms table gives \"a cycle count: 10 percent of the property each month\" for the Army's cyclic inventory. Confirm the two are the same practice before the posting's word is used.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-harlow-warehouse-supervisor.html",
+          "text": "Ran monthly cycle counts of 10 percent of the inventory"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c4",
+      "label": "\"Army property audits\" for Command Supply Discipline Program inspections",
+      "why": "A translation. An inspection by the higher headquarters is not an external audit; \"Army property audits\" and \"Army auditors\" say who did it. Confirm the wording does not suggest an outside audit firm.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-harlow-warehouse-supervisor.html",
+          "text": "Passed three consecutive Army property audits"
+        },
+        {
+          "file": "cover-letter-harlow-warehouse-supervisor.md",
+          "text": "Army auditors inspected the records in 2023, 2024, and 2025"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c5",
+      "label": "The Army's supply system described as \"SAP-based\"",
+      "why": "A fact about the system, not about you: GCSS-Army is built on SAP. The resume and letter both say you have not used a commercial SAP installation. Confirm you are comfortable being asked SAP questions on that basis.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-harlow-warehouse-supervisor.html",
+          "text": "the Army's SAP-based supply and maintenance system"
+        },
+        {
+          "file": "cover-letter-harlow-warehouse-supervisor.md",
+          "text": "The Army's supply system is built on SAP"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c6",
+      "label": "The supply room \"had gone four months without a supervisor\"",
+      "why": "Profile.md says the previous supply sergeant had left four months earlier and the shortage list had not been worked since. Confirm nobody was acting in the job during those months.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "cover-letter-harlow-warehouse-supervisor.md",
+          "text": "had gone four months without a supervisor"
+        }
+      ],
+      "history": []
+    }
+  ]
+}

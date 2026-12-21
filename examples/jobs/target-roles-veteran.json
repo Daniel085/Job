@@ -1,0 +1,8 @@
+{
+  "_about": "Target roles for Casey Dalton, the fictional Army supply sergeant. The starting list came from scripts/military-crosswalk.py for Army 92Y; Casey kept the supervisor and inventory titles, dropped the clerk-level and transportation ones, and added the titles local postings actually use.",
+  "preset": null,
+  "titles": ["warehouse (operations )?(supervisor|lead|manager)", "(supervisor|manager),? warehouse", "inventory (control )?(supervisor|manager|lead|specialist)", "(supervisor|manager),? inventory", "supply chain (supervisor|coordinator)", "materials? (supervisor|coordinator)", "stockroom (supervisor|manager)", "receiving (supervisor|lead)", "logistics (supervisor|coordinator)"],
+  "exclude": ["driver", "dispatch", "seasonal", "intern\\b", "sales", "software"],
+  "seniority": "",
+  "queries": ["warehouse supervisor", "inventory control supervisor", "inventory manager", "receiving supervisor", "materials coordinator", "logistics coordinator"]
+}

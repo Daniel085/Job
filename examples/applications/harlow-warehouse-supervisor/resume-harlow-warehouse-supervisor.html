@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casey Dalton - Resume</title>
+  <!-- Fictional example candidate. Every company and figure here is invented. -->
+  <style>
+    /* Same larger type as the accounting example: eight years in three assignments fills two pages at this
+       size. Every military term is in plain words; the official duty title follows the first job title once. */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @page {
+      size: letter;
+      margin: 0.5in 0.6in;
+    }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+      section.experience {
+        page-break-inside: auto;
+      }
+      .job {
+        page-break-inside: avoid;
+      }
+      .two-col {
+        page-break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+      h2 {
+        page-break-after: avoid;
+      }
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #2d3748;
+      background: #fff;
+      padding: 0.5in 0.6in;
+      max-width: 8.5in;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3182ce;
+      margin-bottom: 10px;
+    }
+    h1 {
+      /* Small caps look capitalized but keep the name's own case in the text layer; uppercase
+         text makes parsers guess ("O'rorke"). Write the name in normal case below. */
+      font-variant-caps: all-small-caps;
+      font-size: 32px;
+      font-weight: 600;
+      color: #1a365d;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .contact-info {
+      color: #4a5568;
+      font-size: 14px;
+    }
+    .contact-info a {
+      color: #3182ce;
+      text-decoration: none;
+    }
+    .contact-info span {
+      margin: 0 6px;
+      color: #a0aec0;
+    }
+    .contact-info.portfolio {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    section {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #3182ce;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .summary {
+      color: #4a5568;
+      line-height: 1.4;
+    }
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .job {
+      margin-bottom: 14px;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+    .job-title {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14.5px;
+    }
+    .job-date {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .job-company {
+      color: #4a5568;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .job-location {
+      color: #a0aec0;
+      font-size: 12.5px;
+    }
+    .job-desc {
+      color: #4a5568;
+      font-style: italic;
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    ul {
+      margin-left: 4px;
+      color: #4a5568;
+      list-style: none;
+    }
+    /* The bullet is generated content, not a list marker, so it lands in the PDF's text layer.
+       ATS parsers split on it; with list markers they can run a job's bullets into one paragraph. */
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+    }
+    li::before {
+      content: "\2022\00a0";
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .edu-school {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14px;
+    }
+    .edu-degree {
+      color: #4a5568;
+      font-size: 13px;
+    }
+    .edu-details {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .cert-item {
+      color: #4a5568;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    li, p, .cert-item {
+      text-wrap: pretty;
+    }
+    .contact-info a {
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Casey Dalton</h1>
+    <div class="contact-info">
+      555-010-0167 <span>|</span>
+      <a href="mailto:casey.dalton@example.com">casey.dalton@example.com</a> <span>|</span>
+      <a href="https://linkedin.com/in/casey-dalton-example">linkedin.com/in/casey-dalton-example</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">Supply and inventory supervisor with eight years in U.S. Army logistics. For the last three years and eight months, ran supply and inventory control for a 140-person unit: $18.4M of equipment across 2,150 line items, with three supply specialists to supervise. Passed three consecutive Army property audits with no major findings and cut the list of missing components from 212 items to 37. Used the Army's SAP-based supply system daily for six years.</p>
+  </section>
+
+  <section class="experience">
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Supply and Inventory Supervisor (Company Supply Sergeant)</span>
+        <span class="job-date">Mar 2022 – Nov 2025</span>
+      </div>
+      <div class="job-company">U.S. Army <span class="job-location">• Fort Campbell, KY</span></div>
+      <p class="job-desc">Ran supply and inventory control for a 140-person infantry unit. Reported to the unit's commander, who signed for the equipment and approved spending.</p>
+      <ul>
+        <li>Maintained accountability for $18.4M of equipment across 2,150 line items, with nothing unaccounted for in two full physical inventories</li>
+        <li>Supervised three supply specialists: daily tasking, training, and written monthly performance reviews; wrote the annual evaluation for one</li>
+        <li>Passed three consecutive Army property audits, 2023 through 2025, with no major findings; the 2024 audit rated the supply room "commendable"</li>
+        <li>Cut the list of missing equipment components from 212 items to 37 in ten months by ordering weekly and tracking each order to receipt</li>
+        <li>Ran monthly cycle counts of 10 percent of the inventory, so that every item was counted each year</li>
+        <li>Finished two full physical inventories of all 2,150 line items in 21 and 19 days of the 30 allowed</li>
+        <li>Managed a supply budget of about $240K a year for the commander and ended fiscal 2024 within 1 percent of the allocation</li>
+        <li>Led the turn-in of 340 excess items worth $1.3M in 2023 and cleared them from the inventory records</li>
+        <li>Planned and documented the rail and sea shipment of 38 vehicles and 22 containers for a nine-month rotation to Europe; all arrived and returned with no loss</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Supply Sergeant, Logistics Office (earlier Supply Specialist)</span>
+        <span class="job-date">Aug 2019 – Mar 2022</span>
+      </div>
+      <div class="job-company">U.S. Army <span class="job-location">• Fort Campbell, KY</span></div>
+      <p class="job-desc">One of five in the logistics office and receiving warehouse of a 600-person support unit.</p>
+      <ul>
+        <li>Received, stored, and issued supplies in the unit's warehouse: about 9,000 receipts a year, each matched to its order before issue</li>
+        <li>Counted 1,400 stocked lines each quarter with the warehouse team; accuracy averaged 98 percent over two years against a standard of 95</li>
+        <li>Trained 14 newly assigned supply clerks on the supply system from a written checklist, which the office adopted for all new arrivals</li>
+        <li>Supervised one junior supply specialist in the warehouse from 2020, after promotion to sergeant</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Supply Specialist and Arms Room Custodian</span>
+        <span class="job-date">Aug 2017 – Aug 2019</span>
+      </div>
+      <div class="job-company">U.S. Army <span class="job-location">• Fort Bliss, TX</span></div>
+      <ul>
+        <li>Kept the secured storage room for a 120-person unit: 310 weapons and other serial-numbered sensitive items</li>
+        <li>Counted every item by serial number each month for 18 months, with no item lost or misrecorded</li>
+        <li>Issued and received items for training, for up to 120 people in a morning, with a signature for every item</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Systems and Tools</h2>
+    <div class="cert-item">• <strong>Inventory systems:</strong> GCSS-Army, the Army's SAP-based supply and maintenance system (daily user, six years); handheld barcode scanners</div>
+    <div class="cert-item">• <strong>Office:</strong> Excel (lookups, sorted and filtered trackers), Word, Outlook, Teams</div>
+    <div class="cert-item">• <strong>Equipment:</strong> 4,000-pound forklift, operated under an Army operator's permit</div>
+  </section>
+
+  <section>
+    <h2>Training and Recognition</h2>
+    <div class="cert-item">• Army Advanced Leader Course, Unit Supply, 2022 (seven weeks: supervising a supply section)</div>
+    <div class="cert-item">• Army Basic Leader Course, 2020 (four weeks: first-line supervision)</div>
+    <div class="cert-item">• Supply Sergeant of the Year for a 600-person unit, 2024</div>
+    <div class="cert-item">• Army Commendation Medal, 2023 and 2025, each for sustained performance in the supply role</div>
+    <div class="cert-item">• Secret security clearance, current</div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <!-- One line each for school, degree, and details, so ATS parsers read the degree. -->
+    <div class="education-item">
+      <div class="edu-school">Austin Peay State University</div>
+      <div class="edu-degree">Coursework toward a Bachelor of Science (B.S.), Business</div>
+      <div class="edu-details">Nine credits completed; enrolled part time since 2025</div>
+    </div>
+  </section>
+</body>
+</html>

@@ -6,6 +6,14 @@ __pycache__/
 setup/inputs/resume.*
 setup/inputs/linkedin-profile.txt
 setup/inputs/additional-info.txt
+setup/inputs/service/
+
+# Service records carry identity numbers; never commit them, wherever they are saved
+*[Dd][Dd]214*
+*[Dd][Dd]-214*
+*[Nn][Cc][Oo][Ee][Rr]*
+*[Ff][Ii][Tt][Rr][Ee][Pp]*
+*[Vv][Mm][Ee][Tt]*
 
 # LinkedIn data exports name other people; never commit them
 Connections.csv

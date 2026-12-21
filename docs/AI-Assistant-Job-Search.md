@@ -46,6 +46,14 @@ Then apply the exclusions, which are not point deductions:
 - A posting with no working application link is excluded.
 - A posting that requires a legal status the candidate lacks (a right to work in a region, a clearance) is excluded. So is one that requires a license the candidate does not hold and cannot get in time (a nursing license, a CPA, a bar admission); a license that is only preferred is a deduction.
 
+For a candidate whose record is military service (`docs/Military-Transition.md`):
+
+- Years in an assignment count as years of experience in the work that assignment was, at the scope Profile.md records. Do not discount them for being military, and do not count all years of service toward a requirement only some assignments meet.
+- "Or equivalent experience" is met by service that did the work. A degree required with no alternative is a missing requirement, scored as one.
+- A current clearance the posting requires scores as direct experience with a named requirement. A lapsed clearance is not a held one; score it as a preferred item and say so in the analysis.
+- Veterans' preference and employer veteran-hiring programs are noted in the entry and never added to the score.
+- "No civilian employer yet" is not a deduction by itself. Missing commercial software, profit-and-loss responsibility, or an industry are, where the posting asks for them.
+
 The bar is 75. A role at or above it gets a full entry and a package. A role under it gets a row in the below-threshold table.
 
 Two deliberate exceptions are written into `CLAUDE.md`. A role shared by a friend or family member is packaged at 65 or above if the candidate accepts its location, with the location presented as their decision rather than a reason to exclude. And the candidate may ask for a package below the bar for reasons of their own (a local office, a former employer); the tracker records the score honestly and notes that the package was built at their request.

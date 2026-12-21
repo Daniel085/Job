@@ -9,6 +9,7 @@ Have these ready:
 - Your current resume as a PDF or HTML file.
 - The text of your LinkedIn profile, copied into a plain text file: the About section, every experience description, skills, education, certifications, and any projects or publications.
 - Two or three job postings that represent what you want, in any field. Postings you would apply to today are better than aspirational ones.
+- If you served in the military: you can start from your service records instead of a resume. See "If you are leaving or have left the military" below.
 - Claude Code installed.
 - Google Chrome, for rendering PDFs. Python 3 is already on macOS and most Linux systems; nothing else needs installing.
 
@@ -38,6 +39,14 @@ setup/inputs/additional-info.txt (optional)
 The folder is git-ignored. Nothing you put there is committed.
 
 `additional-info.txt` is for anything not on the resume or LinkedIn: achievements with numbers you never wrote down, technologies you know but did not list, a departure you want to describe in your own words, or constraints such as "will not relocate." If your resume is a scanned PDF that will not parse, paste its text here.
+
+### If you are leaving or have left the military
+
+A resume and a LinkedIn profile are not required. Put your evaluations, Joint Services Transcript, VMET, award citations, and DD-214 in `setup/inputs/service/` after blacking out your Social Security number and DoD ID (the full list, and what else to redact, is in `setup/inputs/README.md`). Then say:
+
+> Help me set up this job search repository. I served in the [branch] as a [occupation, code]. My records are in setup/inputs/service/.
+
+Claude drafts the profile from the records, then interviews you one assignment at a time in plain language: how many people, how much equipment, what budget, what changed. Your evaluations already hold the evidence; the interview turns it into words a civilian hiring manager reads the way your rater meant them. If you do not know which civilian jobs fit, say so, and Claude will look your occupation up in the O*NET military crosswalk and show you titles to choose from. `docs/Military-Transition.md` explains the whole path, and `examples/Profile-example-veteran.md` shows a finished profile.
 
 ## Step 2: Generate your profile (thirty to forty minutes, with the interview)
 

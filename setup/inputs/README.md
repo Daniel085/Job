@@ -4,6 +4,8 @@ Place your input files here to begin setup.
 
 ## Required Files
 
+A resume and LinkedIn text are the usual starting point. If you served in the military and have neither, skip to item 4: your service records are enough.
+
 ### 1. Resume File
 **Filename:** `resume.pdf` or `resume.html`
 
@@ -76,6 +78,38 @@ Bachelor of Science - BS, [field]
 - Achievements with specific metrics: "Cut the month-end close from eleven days to six"
 - Anything clarifying or additional
 
+### 4. Service Records (if you served in the military)
+**Folder:** `setup/inputs/service/`
+
+You do not need a resume or a LinkedIn profile to start. If you are leaving or have left the armed forces, your service records hold more evidence than most civilian resumes: who you supervised, what you were accountable for, and what a rater wrote about the result. Put whichever of these you have in `setup/inputs/service/`, as PDFs or text:
+
+| Document | What it gives the profile |
+|----------|---------------------------|
+| Performance evaluations (NCOER, OER, FITREP, EVAL, CHIEFEVAL, EPB, OPB, Coast Guard EER) | Duty title, dates, number of people supervised, value of equipment, and the rater's statements of results. These are the best evidence you have |
+| Joint Services Transcript (JST), or the CCAF transcript for the Air Force and Space Force | Training completed and the college credit recommended for it |
+| Verification of Military Experience and Training (VMET, DD Form 2586) | Occupations held, with civilian-language descriptions |
+| Award citations and narratives | What was done, in what period, at what scale |
+| Training and school certificates, licenses, credentials earned through COOL | Certifications a civilian employer recognizes |
+| DD Form 214 | Dates of service, final rank, occupational codes, character of service |
+
+**Before you put a file there, black out what the search does not need:**
+
+- Your Social Security number and DoD ID number, on every page. The DD-214, older evaluations, and orders carry them.
+- Your date of birth and home of record.
+- On the DD-214: the separation code, reentry code, and narrative reason for separation. No employer needs them, and Claude will not ask for them.
+- Anything classified or marked for controlled distribution does not go in this folder at all, redacted or not.
+
+Claude reads these files only to draft your Profile.md. If it finds a Social Security number in a file, it stops and tells you which file, and copies nothing from that page until you have redacted it. The folder is git-ignored.
+
+If you have none of these to hand, say so. Claude will build the profile by interviewing you, and you can add the documents later. To request your records: milConnect (DD-214, VMET), the JST website, or the National Archives for older service.
+
+In `additional-info.txt`, add what the records do not say:
+
+- Your occupational code and branch: "Army, 92Y" or "Navy, LS" or "Air Force, 2T2X1"
+- Your security clearance, if any: the level and whether it is current. Nothing about what it was used for
+- Whether you are still serving, your separation date, and when your terminal leave starts
+- The kind of civilian work you want, or "I do not know yet"; either is a fine place to start
+
 ---
 
 ## Example Directory Structure
@@ -86,6 +120,7 @@ When ready for setup, your `/setup/inputs/` directory should look like:
 setup/inputs/resume.pdf
 setup/inputs/linkedin-profile.txt
 setup/inputs/additional-info.txt  (optional)
+setup/inputs/service/             (optional: evaluations, JST, VMET, award citations, DD-214, redacted)
 ```
 
 ---
@@ -105,7 +140,7 @@ Claude will read these files and generate your Profile.md.
 
 ## Privacy Note
 
-These files are only used locally by Claude to generate your Profile.md. They are NOT committed to git (see `.gitignore`). Once Profile.md is generated, you can delete these input files if desired.
+These files are only used locally by Claude to generate your Profile.md. They are NOT committed to git (see `.gitignore`). Redact identity numbers from service records before placing them here (see item 4). Once Profile.md is generated, you can delete these input files if desired.
 
 ---
 

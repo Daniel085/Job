@@ -24,7 +24,9 @@ Profile.md                                          the single source of truth
 
 **Critical:** `Profile.md` is the single source of truth. All fit scores, resume customizations, and cover letters derive from this document. Always read `Profile.md` first when evaluating new jobs or creating application materials.
 
-**Never assume the field.** The candidate may be an accountant, a nurse, a sales leader, or a product manager. Titles come from `jobs/target-roles.json`, everything else about them from `Profile.md`. The product-management and accounting packages in `examples/` show structure, not defaults.
+**Never assume the field.** The candidate may be an accountant, a nurse, a sales leader, or a product manager. Titles come from `jobs/target-roles.json`, everything else about them from `Profile.md`. The product-management, accounting, and veteran packages in `examples/` show structure, not defaults.
+
+**Never assume there is a resume.** A veteran or transitioning service member may arrive with service records and no civilian resume, and with the belief that they have no experience. They have a documented record; the work is translating it. See "Veterans and Transitioning Service Members" below and `docs/Military-Transition.md`.
 
 ### Fit Scoring Algorithm
 
@@ -126,9 +128,10 @@ When user says "Help me set up this job search repository" or similar:
 
 **Step 1: Verify Input Files**
 - Check `/setup/inputs/` for:
-  - `resume.pdf` or `resume.html` (required)
-  - `linkedin-profile.txt` (required)
+  - `resume.pdf` or `resume.html` (required, unless there are service records)
+  - `linkedin-profile.txt` (required, unless there are service records)
   - `additional-info.txt` (optional)
+  - `service/` (optional): evaluations, Joint Services Transcript, VMET, award citations, DD-214. When this folder has files, or the user says they served and has no resume, follow "Veterans and Transitioning Service Members" for Steps 2 to 6; a resume and LinkedIn text are then not required
 - If files missing, direct user to `/setup/GETTING-STARTED.md` for instructions
 
 **Step 2: Parse Resume and LinkedIn**
@@ -170,12 +173,14 @@ I've drafted your Profile.md from your resume and LinkedIn. Let me clarify a few
 7. **Management**: Have you formally managed people? If you mentored or led without the title, say so; the materials will state it accurately.
 
 8. **Licenses and field norms**: Does your field require a license or certification, and is yours active? Do resumes in your field list tools and systems in their own section?
+
+9. **Military service** [ask only if the inputs show service]: Are you still serving, and what is your separation date? Do you hold a clearance (level and whether it is current, nothing more)? Is there anything about your service that must not be written anywhere?
 ```
 
 **Step 4: Generate Profile.md**
 - Use `/templates/Profile-template.md` as structure guide
 - Map parsed data + user responses to appropriate sections
-- Reference `/examples/Profile-example.md` (product manager) and `/examples/Profile-example-accounting.md` (accountant) for formatting patterns; both candidates are fictional. Drop or rename template sections that do not fit the field
+- Reference `/examples/Profile-example.md` (product manager) and `/examples/Profile-example-accounting.md` (accountant) for formatting patterns, and `/examples/Profile-example-veteran.md` (Army supply sergeant) when the record is military service; all three candidates are fictional. Drop or rename template sections that do not fit the field
 - Ensure all required sections are populated, including "Most Recent Role," "Earlier Roles" (the bullets and figures for each older job), "Areas for Development," and an empty "Approved Wording and Corrections" log
 - Include inline comments where user should add more detail
 - Save to `/Profile.md`
@@ -227,6 +232,35 @@ Next steps:
 
 Ready to add seed jobs? Share 2-3 job posting URLs.
 ```
+
+## Veterans and Transitioning Service Members
+
+Full reference: `docs/Military-Transition.md`. The rules that bind every session:
+
+**Setup from service records.** When `setup/inputs/service/` has files, or the user says they served and has no resume:
+
+1. Read the records. If any page shows a Social Security number or DoD ID, stop, name the file, and ask the user to redact it; copy nothing from that page. Never record an identity number, a separation or reentry code, or the narrative reason for separation, in any file.
+2. Draft Profile.md with each assignment as a job in plain words (official duty title beside it), and fill the "Military Service" section: the assignments table from the evaluations, the terms table from every acronym you had to translate. Cells the records do not support stay blank.
+3. Ask the clarifying questions, including question 9, and ask what belongs on "Not to be written anywhere."
+4. Run the `resume-interview` skill in military-service mode on the most recent assignment before anything is tailored. For this user it is not optional polish; it is where the profile comes from. They can still decline.
+5. If they do not know which civilian titles to look for, run `python3 -I scripts/military-crosswalk.py <code> --branch <branch>` and go through the result together before "Setting the Target Roles." The crosswalk says which occupations share duties with the code. It does not say the candidate did those duties; only Profile.md does.
+
+**Writing.**
+
+- Plain words for every military term, from Profile.md's terms table. The branch of service and "U.S. Army" (and the like) stay; unit designations become type and size ("a 130-person infantry company"); a rank appears once, in the job line, if at all.
+- The official duty title follows the plain-words title on the resume: "Supply and Inventory Supervisor (Company Supply Sergeant)." The plain-words title is a claim until the user approves it.
+- Scope in numbers on the first bullet of each assignment: people supervised and rated, value of property, budget.
+- Never write operational detail, a location the user has not cleared, or anything on the "Not to be written anywhere" list. A clearance is stated as level and status only.
+- Do not thank the user for their service in materials, and do not write letters that lean on service as a virtue ("as a veteran, I bring discipline"). The record carries it.
+- `scripts/resume-checks.py` flags military terms left in a resume; each is translated or kept on purpose.
+
+**Scoring.**
+
+- Years in an assignment count as years of experience in the work that assignment was. A posting's "or equivalent experience" is met by service that did the work; a degree stated as required with no alternative is still a missing requirement.
+- A current clearance the posting requires is direct experience with a named requirement, not just a credential; a lapsed one is stated as lapsed.
+- Veterans' preference and employer veteran-hiring programs do not change the fit score. Note them in the entry; they are a reason to apply at 75, not points.
+
+**Forms.** Whether to self-identify as a protected veteran or disclose a disability is the user's answer on every form; the skills leave those fields alone, and Profile.md stores no default.
 
 ## Common Development Tasks
 
@@ -461,6 +495,7 @@ Proceed with these updates? (Yes/No)
 - `Form-Fill-Design.md` - How form filling works, and the autofill tools assessed and not adopted
 - `LinkedIn-Workflow.md` - Pulling the LinkedIn tracker and searches, and recording them
 - `Network-Lead-Research.md` - Finding and ranking referral paths in the user's network
+- `Military-Transition.md` - The path for veterans and transitioning service members: which records to bring and redact, how assignments are translated, the occupational crosswalk, clearance and disclosure rules, and what is not built yet
 - `Premium-Features-Plan.md` - Which LinkedIn Premium Career features the repository covers, the scripts and skills that replace the rest from public data, and what only LinkedIn can provide
 
 ### Recurring work (`cadence.json`, `docs/Running-It.md`)
@@ -479,7 +514,7 @@ Proceed with these updates? (Yes/No)
 - `check-boards.py [--add system:name,...]` - Finds which hiring system a dead board name moved to; read the samples before adding
 - `lint-claims.sh` - Greps application materials for phrases that have already been corrected once (add your own patterns)
 - `lint-style.sh` - Greps application materials for phrasing that reads as machine-written (`docs/Writing-Style.md`)
-- `resume-checks.py <resume.html> [--posting file] [--skip Company]` - What resume scanners flag and the linters do not: no location in the header, first person, paragraphs over 40 words, a repeated opening verb, bullets without a number, headings and lines that parsers split or drop, and repeated posting terms the resume never uses. Every finding is for the user to weigh; it exits 0 unless `--strict`
+- `resume-checks.py <resume.html> [--posting file] [--skip Company]` - What resume scanners flag and the linters do not: no location in the header, first person, paragraphs over 40 words, a repeated opening verb, bullets without a number, headings and lines that parsers split or drop, military acronyms, pay grades, and unit words a civilian reader may not parse, and repeated posting terms the resume never uses. Every finding is for the user to weigh; it exits 0 unless `--strict`
 - `style-examples.py` - Prints the user's own wording edits from every package's `claims.json`, newest first; read before drafting
 - `build-resume.sh` - Renders a resume HTML to PDF with headless Chrome and fails if it is not two pages
 - `build-letter.sh` - Renders a cover letter Markdown file to a one-page PDF (headless Chrome; no pandoc)
@@ -488,6 +523,7 @@ Proceed with these updates? (Yes/No)
 - `contact-companies.py Connections.csv out.json` - Checks Greenhouse, Ashby, and Lever boards at every company in a LinkedIn connections export and lists the roles there that match the target roles (`docs/Network-Lead-Research.md`, "Companies your contacts work at")
 - `workday-search.py tenant:wdN:site ...` - Searches large employers' Workday career sites for the target roles' `queries` (or `--query`)
 - `mobius-search.py out.json` - Weekly pull of US remote postings for the target roles' `queries` from MobiusEngine Jobs Data (Workday, iCIMS, and about 30 other systems), through the Treg CLI in the Docker sandbox in `treg-sandbox/` (build and sign-in steps in its Dockerfile). Paid per job from your own balance; output is licensed for personal use only. See `docs/AI-Assistant-Job-Search.md`
+- `military-crosswalk.py <code> [--branch army] [--file crosswalk.csv] [--targets out.json]` - Civilian occupations related to a military occupational code, from the O*NET military crosswalk (the user's own free O*NET Web Services key in `ONET_API_KEY`, or a crosswalk file they downloaded). Prints titles for the user to choose from; `--targets` drafts a target-roles file from the ones they pick. It suggests where to look and is never evidence of what the candidate did
 - `form-questions.py <greenhouse-job-url> applications/{pkg}` - Reads a Greenhouse form's questions through the public board API and drafts `form-answers.md` (PROFILE / DRAFT / USER owners) before you apply. See `docs/Form-Fill-Design.md`
 - `hiring-signals.py [--company slug] [--csv out.csv]` - Compares the last two sweep snapshots in `jobs/snapshots/`: new, reposted, and closed postings per company, days open. A board that did not answer is not counted as closed. Paste the Markdown under the sweep's dated section in the tracker
 - `pay-bands.py [--slice name=regex] [--company C] [--level X] [--remote R] [--figure N]` - Posted base bands from `jobs/pipeline.csv` and the newest snapshot (or `--tracker`), by level, remote rule, and slice, with quartiles
@@ -504,7 +540,7 @@ Proceed with these updates? (Yes/No)
 - `linkedin-search` - Pull the user's LinkedIn jobs tracker and run the standing searches in the Claude desktop app's built-in browser, score each new posting, record it. Desktop app only; from a cloud session it says so and stops.
 - `network-leads <company>` - Map referral and intro paths at a target company from the user's LinkedIn network, write `network/leads-<company>.md`, draft outreach for approval. Desktop app only; never sends.
 - `ats-apply` - Fill the common fields of a Greenhouse, Ashby, or Lever application in the built-in browser from `applications/application-profile.json` and the package's `form-answers.md`, with an in-page helper that refuses protected and already-filled fields; stops before Submit. Desktop app only; the user uploads files, answers voluntary disclosures and consents, and submits.
-- `resume-interview` - A headhunter-style interview, one question at a time, that turns a past role (deep mode) or one posting's gaps (targeted mode) into claim cards: what changed, how it was measured, what was the user's. Notes go to `interviews/{role}-{date}.md`. Nothing reaches Profile.md without the user's confirmation, and it never suggests a number or a stronger verb.
+- `resume-interview` - A headhunter-style interview, one question at a time, that turns a past role (deep mode), a military assignment (military-service mode: scope in numbers, "we" separated into what was theirs, terms translated and confirmed), or one posting's gaps (targeted mode) into claim cards: what changed, how it was measured, what was the user's. Notes go to `interviews/{role}-{date}.md`. Nothing reaches Profile.md without the user's confirmation, and it never suggests a number or a stronger verb.
 - `workday-apply` - Fill a Workday application page by page from `applications/application-profile.json` (built from `templates/application-profile-template.json`), stopping for review before each Save and Continue. Desktop app only; the user signs in, uploads files, answers voluntary disclosures, and submits.
 - `interview-coach` - Mock interview for one package (recruiter screen, hiring manager, or the skills round the field uses), one question at a time, each answer checked against Profile.md for numbers and verbs; notes to `interviews/{company-role}-coach-{date}.md`. Never writes an answer or supplies a number.
 - `company-brief <company>` - One page before outreach or an interview: open roles and trend from the snapshots, dated and sourced news, contacts from `network/`, questions to ask. Writes `network/brief-{company}.md`.
@@ -529,7 +565,7 @@ Proceed with these updates? (Yes/No)
 
 ### Templates and Examples
 - `templates/` - Blank Profile, target roles, cover letter, resume guide, seed-jobs, application-profile, and CSV templates
-- `examples/` - Two fictional candidates: a product manager (profile, package, target roles, tracker, snapshots) and an accountant (profile, package, posting, target roles)
+- `examples/` - Three fictional candidates: a product manager (profile, package, target roles, tracker, snapshots), an accountant (profile, package, posting, target roles), and an Army supply sergeant moving into warehouse operations (profile with a Military Service section, package, posting, target roles)
 
 ## Key Constraints
 
@@ -546,13 +582,13 @@ Proceed with these updates? (Yes/No)
 The most common error in AI-drafted materials is attributing what a **product** does to what the **candidate** did. Public sources (docs, press releases, product pages) describe the product. Only `Profile.md` describes the candidate's role in it. Follow these rules on every resume, cover letter, fit analysis, and recruiter message:
 
 1. **A claim about the candidate's role must trace to Profile.md.** If it is not there, it does not go in a deliverable as fact. Draft it, mark it, and list it under "Claims to confirm."
-2. **Use the weakest verb the evidence supports.** Built / designed (sole, confirmed) > helped guide / co-designed / with Architecture (shared) > documented / wrote the guide for / owns the surface of (exposed). When unsure, go one tier down.
+2. **Use the weakest verb the evidence supports.** Built / designed (sole, confirmed) > helped guide / co-designed / with Architecture (shared) > documented / wrote the guide for / owns the surface of (exposed). When unsure, go one tier down. The rule has a floor as well as a ceiling: a verb weaker than the evidence is also inaccurate. When an evaluation, an award citation, or the candidate's confirmed account shows they supervised, ran, or were accountable for something, write that, not "helped with" or "assisted." This matters most for veterans, who tend to say "we" for work they led. Raising a verb to meet the evidence is a claim like any other: it goes in `claims.json` with the evidence quoted, and the candidate approves it.
 3. **Never upgrade a verb while tailoring.** "Led" in Profile.md does not become "built from scratch" in a cover letter. Reuse the Profile.md phrasing or quote it.
 4. **Public product facts stay product facts.** "The platform applies consent before an agent acts" is fine. "The candidate designed consent enforcement" is not, unless Profile.md says so.
 5. **Every new material has its claims listed for review** in `claims.json` (and the checklist), and Profile.md is updated only after the user confirms. Do not render final PDFs while claims are pending.
 6. **Run `scripts/lint-claims.sh` and `scripts/lint-style.sh` before sending or committing** application materials. Add a pattern every time a correction lands.
 7. **Inherited text is not verified text.** Lines from an old resume carry the same risk as new inferences. When a line is challenged, fix it everywhere it appears.
-8. **Management claims are exact.** "Mentored" or "onboarded" is not "managed." When a posting asks for people management and the record has none, the letter says so.
+8. **Management claims are exact.** "Mentored" or "onboarded" is not "managed." When a posting asks for people management and the record has none, the letter says so. Exact cuts both ways: a service member who supervised people and wrote their evaluations managed them, and the materials say "supervised" or "managed" with the number rated. Leading people for a task without rating them is "led," with the number and the task.
 9. **Never name a company's customers or partners in external material** unless the user confirms they are public and approves. Say "launch partners" or "enterprise customers."
 
 ### Compensation Rule

@@ -1,6 +1,6 @@
 # Examples Directory
 
-Everything in this directory describes two fictional candidates: **Jordan Avery**, a product manager, and **Riley Marsh**, an accountant. Jordan's set is complete, tracker and sweep data included; Riley's shows how the same pieces look in another field. The companies, products, metrics, links, and people are invented so the examples can show structure and tone without publishing anyone's real record. Do not copy the content; copy the shape.
+Everything in this directory describes three fictional candidates: **Jordan Avery**, a product manager, **Riley Marsh**, an accountant, and **Casey Dalton**, an Army supply sergeant moving into warehouse operations. Jordan's set is complete, tracker and sweep data included; Riley's shows how the same pieces look in another field; Casey's shows them for someone whose whole record is military service. The companies, products, metrics, links, and people are invented so the examples can show structure and tone without publishing anyone's real record. Do not copy the content; copy the shape.
 
 ## What's Here
 
@@ -16,6 +16,9 @@ A complete Profile.md for Jordan:
 ### Profile-example-accounting.md
 The same document for Riley: a licensed profession, one direct report described exactly, tools listed with how well each is known, and gaps that matter in accounting (standard costing, public-company reporting).
 
+### Profile-example-veteran.md
+The same document for Casey: eight years in the Army and no civilian employer. Each assignment is written as a job in plain words with the official duty title beside it. A "Military Service" section keeps the record in the military's own terms: an assignments table (people supervised and rated, property, budget, evidence), a table of terms with their plain equivalents, and a list of what must never be written. The corrections log shows a verb raised to meet the evaluation ("helped with supply" became "ran supply and property accountability") next to verbs lowered ("managed $18.4M" became "maintained accountability for"). `docs/Military-Transition.md` explains the path.
+
 ### applications/northwind-platform-pm/
 One complete application package, the unit this repository works in:
 - `resume-northwind-platform-pm.html`: a two-page print-optimized resume. The CSS is the base template; copy this file to `applications/generic/resume-designed.html` and replace the content with yours. No Technical Skills grid and no tag row; the experience bullets carry the evidence.
@@ -26,8 +29,11 @@ One complete application package, the unit this repository works in:
 ### applications/alder-creek-accounting-manager/
 The same four files for Riley, applying to the posting in `jobs/descriptions/Alder-Creek-Foods-Accounting-Manager.md`. What differs: larger type for a shorter record, a short "Systems and Tools" section because accounting postings name the software, and a checklist that shows how the score was reached.
 
-### jobs/target-roles.json and jobs/target-roles-accounting.json
-The file that tells every search which titles to look for, once for each candidate. Jordan's starts from the built-in `pm` set; Riley's writes the titles out. In your copy there is one file, `jobs/target-roles.json`.
+### applications/harlow-warehouse-supervisor/
+The same four files for Casey, applying to the posting in `jobs/descriptions/Harlow-Building-Products-Warehouse-Operations-Supervisor.md`. What differs: no military term is left untranslated, every translation is a claim to confirm (the job title, "cycle counts," "Army property audits"), one claim records a verb raised to match the evaluation, the letter names four things that would be new, and the checklist leaves the veteran and disability self-identification fields to the candidate.
+
+### jobs/target-roles.json, jobs/target-roles-accounting.json, and jobs/target-roles-veteran.json
+The file that tells every search which titles to look for, once for each candidate. Jordan's starts from the built-in `pm` set; Riley's writes the titles out; Casey's started from `scripts/military-crosswalk.py` and was edited down. In your copy there is one file, `jobs/target-roles.json`.
 
 ### jobs/watchlist.txt
 The format for careers pages that no board API covers.
@@ -55,6 +61,7 @@ python3 -I scripts/gap-study.py --tracker examples/jobs/Similar-Job-Postings.md 
 ## What Makes These Good Examples
 
 - Every claim about the candidate's role traces to Profile.md, and the verb is the weakest one the evidence supports ("owned the developer-facing surface," not "designed the platform"; "helped the NetSuite consultant design," not "implemented NetSuite").
+- A verb is also never weaker than the evidence: where an evaluation names the candidate as responsible, the materials say so ("ran supply and inventory control," not "helped with supply").
 - Gaps are stated in the letter in plain words, before an interviewer finds them.
 - The letter does not restate the posting back at the company, and it closes on availability rather than enthusiasm.
 - The checklist makes the form a ten-minute task.

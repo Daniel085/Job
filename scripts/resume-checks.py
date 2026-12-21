@@ -15,6 +15,7 @@ The checks:
   verbs          an opening verb used on three or more bullets
   numbers        how many bullets carry no number (candidates for the resume interview, never for invented figures)
   structure      headings and lines that resume parsers split, rename, or drop
+  military-terms acronyms, rank abbreviations, pay grades, and unit words a civilian reader may not parse
   posting-terms  with --posting: repeated posting terms that are absent from the resume
 
 Nothing here rewrites the resume, and no finding is a reason to claim something the record does not support.
@@ -250,6 +251,40 @@ def check_structure(root):
              "items": out}]
 
 
+# ---------- military terms ----------
+
+# Only terms that are military wherever they appear. Left out on purpose because civilians use them for
+# something else: MOS, PCS, CO, XO, SOP, POC, SPC, CPT, CPL, CPO, CSM, CDR, FOB, NEC, EPR, S3.
+MILITARY_ACRONYMS = """
+NCO NCOIC OIC NCOER FITREP CHIEFEVAL TDY CONUS OCONUS MTOE CSDP FLIPL PMCS OPORD FRAGO OPTEMPO METL UCMJ
+1SG SSG SFC SGT GySgt SSgt TSgt MSgt SMSgt CMSgt LCpl AFSC LPO LCPO DFAC JRTC ARCOM
+""".split()
+MILITARY_PATTERNS = [
+    (r"\b(?:%s)\b" % "|".join(MILITARY_ACRONYMS), False),
+    (r"\b[EOW]-[1-9]\b", False),                       # pay grades
+    (r"\bMOS\s+\d\d\w*", False),                      # "MOS 92Y"; MOS alone is also a Microsoft credential
+    (r"\b[SGJ]-[1-9]\b", False),                        # staff sections: S-4, G-3
+    (r"\b(?:platoons?|battalions?|brigades?|regiments?|squadrons?|fire ?teams?|garrison|downrange|"
+     r"in theater|area of operations|chain of command)\b", True),
+]
+
+
+def check_military_terms(root):
+    text = root.text()
+    found = Counter()
+    for pattern, any_case in MILITARY_PATTERNS:
+        for m in re.finditer(pattern, text, re.I if any_case else 0):
+            found[m.group(0) if not any_case else m.group(0).lower()] += 1
+    if not found:
+        return []
+    n = len(found)
+    return [{"check": "military-terms", "message": "%d military term%s a civilian reader may not parse. Use the "
+             "plain words from Profile.md's terms table, or keep one on purpose (an official duty title beside its "
+             "plain-words title is fine). A translation is a claim until the candidate approves it."
+             % (n, "" if n == 1 else "s"),
+             "items": ["%s, %d place%s" % (t, c, "" if c == 1 else "s") for t, c in sorted(found.items())]}]
+
+
 # ---------- posting terms ----------
 
 def norm(w):
@@ -302,7 +337,8 @@ def run(source, posting=None, skip=()):
     """All findings for one resume's HTML source: a list of {check, message, items}."""
     root = parse(source)
     out = []
-    for fn in (check_location, check_first_person, check_paragraphs, check_verbs, check_numbers, check_structure):
+    for fn in (check_location, check_first_person, check_paragraphs, check_verbs, check_numbers, check_structure,
+               check_military_terms):
         out += fn(root)
     if posting:
         out += check_posting_terms(root, posting, skip)
