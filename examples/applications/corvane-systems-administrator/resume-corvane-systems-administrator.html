@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morgan Ellis - Resume</title>
+  <!-- Fictional example candidate. Every company and figure here is invented. -->
+  <style>
+    /* Same larger type as the Army and accounting examples: eight years in three assignments fills two pages
+       at this size. Every Navy term is in plain words; the official duty title follows the first job title once.
+       Nothing here names a network, a ship, or a command. */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @page {
+      size: letter;
+      margin: 0.5in 0.6in;
+    }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+      section.experience {
+        page-break-inside: auto;
+      }
+      .job {
+        page-break-inside: avoid;
+      }
+      .two-col {
+        page-break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+      h2 {
+        page-break-after: avoid;
+      }
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #2d3748;
+      background: #fff;
+      padding: 0.5in 0.6in;
+      max-width: 8.5in;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3182ce;
+      margin-bottom: 10px;
+    }
+    h1 {
+      /* Small caps look capitalized but keep the name's own case in the text layer; uppercase
+         text makes parsers guess ("O'rorke"). Write the name in normal case below. */
+      font-variant-caps: all-small-caps;
+      font-size: 32px;
+      font-weight: 600;
+      color: #1a365d;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .contact-info {
+      color: #4a5568;
+      font-size: 14px;
+    }
+    .contact-info a {
+      color: #3182ce;
+      text-decoration: none;
+    }
+    .contact-info span {
+      margin: 0 6px;
+      color: #a0aec0;
+    }
+    .contact-info.portfolio {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    section {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #3182ce;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .summary {
+      color: #4a5568;
+      line-height: 1.4;
+    }
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .job {
+      margin-bottom: 14px;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+    .job-title {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14.5px;
+    }
+    .job-date {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .job-company {
+      color: #4a5568;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .job-location {
+      color: #a0aec0;
+      font-size: 12.5px;
+    }
+    .job-desc {
+      color: #4a5568;
+      font-style: italic;
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    ul {
+      margin-left: 4px;
+      color: #4a5568;
+      list-style: none;
+    }
+    /* The bullet is generated content, not a list marker, so it lands in the PDF's text layer.
+       ATS parsers split on it; with list markers they can run a job's bullets into one paragraph. */
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+    }
+    li::before {
+      content: "\2022\00a0";
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .edu-school {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14px;
+    }
+    .edu-degree {
+      color: #4a5568;
+      font-size: 13px;
+    }
+    .edu-details {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .cert-item {
+      color: #4a5568;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    li, p, .cert-item {
+      text-wrap: pretty;
+    }
+    .contact-info a {
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Morgan Ellis</h1>
+    <div class="contact-info">
+      555-010-0183 <span>|</span>
+      <a href="mailto:morgan.ellis@example.com">morgan.ellis@example.com</a> <span>|</span>
+      <a href="https://linkedin.com/in/morgan-ellis-example">linkedin.com/in/morgan-ellis-example</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">Systems administrator and IT operations supervisor with eight years of U.S. Navy IT work, all on classified and unclassified networks. For the last two years and nine months, ran daily operations of an eight-person IT division: the service desk and system administration for 1,200 users. Cut the median time to close a ticket from 3.2 working days to 1.4 and held on-time patching at or above 95 percent. Holds a current Top Secret clearance and CompTIA Security+ CE.</p>
+  </section>
+
+  <section class="experience">
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">IT Operations Supervisor (Leading Petty Officer, IT Division)</span>
+        <span class="job-date">Feb 2023 – Nov 2025</span>
+      </div>
+      <div class="job-company">U.S. Navy <span class="job-location">• Norfolk, VA</span></div>
+      <p class="job-desc">Ran daily operations of the IT division at a shore command of 1,200 people, on classified and unclassified networks. Reported to the division's officer and its senior enlisted leader.</p>
+      <ul>
+        <li>Supervised eight IT technicians: daily tasking, training, and written midterm reviews; drafted all eight annual evaluations and signed five as rater</li>
+        <li>Ran a two-tier service desk for 1,200 users, about 5,400 tickets a year, and cut the median time to close a ticket from 3.2 working days to 1.4</li>
+        <li>Held on-time patching of about 45 servers and 700 workstations at or above 95 percent every month from 2023 through 2025</li>
+        <li>Led the IT division's preparation for the command's 2023 cyber readiness inspection, 90 days of remediation by eight technicians; the command passed</li>
+        <li>Planned and led the replacement of 420 workstations in 2024, in 11 weeks of the 16 allowed</li>
+        <li>Wrote 14 service desk procedures; new technicians closed tickets unassisted within three weeks, down from eight</li>
+        <li>Wrote a Security+ study plan for three junior technicians who arrived without the certification; all three passed on the first attempt</li>
+        <li>Wrote the after-hours on-call rotation and took a turn on it, about one week in five</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Systems Administrator</span>
+        <span class="job-date">Dec 2021 – Feb 2023</span>
+      </div>
+      <div class="job-company">U.S. Navy <span class="job-location">• Norfolk, VA</span></div>
+      <p class="job-desc">One of nine in the same IT division, before becoming its supervisor.</p>
+      <ul>
+        <li>Administered Windows Server and Active Directory for 1,200 users: accounts, Group Policy, and file and print services</li>
+        <li>Ran the monthly patch cycle for about 45 servers and 700 workstations with two other technicians; on-time patching rose from 81 percent to 97 in ten months</li>
+        <li>Applied DISA STIGs to servers and workstations and remediated ACAS scan findings each week</li>
+        <li>Started a quarterly review of user accounts with the security office; the first disabled 140 unused accounts</li>
+        <li>Ran nightly backups and a monthly test restore</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">IT Support Technician</span>
+        <span class="job-date">Jan 2017 – Nov 2021</span>
+      </div>
+      <div class="job-company">U.S. Navy <span class="job-location">• Norfolk, VA</span></div>
+      <p class="job-desc">One of eleven in the IT division of a 300-person ship, after 32 weeks of initial training. Worked under the division's two senior administrators.</p>
+      <ul>
+        <li>Maintained user accounts and patched workstations and servers on classified and unclassified networks serving 300 users</li>
+        <li>Closed about 2,300 trouble tickets in four years aboard, including two deployments</li>
+        <li>Took on server duties in 2020 as one of three technicians: server patching, nightly backups, and a weekly test restore</li>
+        <li>Restored a failed file server from backup in six hours in 2021, with no data lost</li>
+        <li>Trained nine newly arrived technicians on account and service desk procedures, and supervised two on the service desk from 2020</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Systems and Tools</h2>
+    <div class="cert-item">• <strong>Systems:</strong> Windows Server, Active Directory, Group Policy, Windows workstations</div>
+    <div class="cert-item">• <strong>Security and compliance:</strong> DISA STIGs, ACAS (Tenable Nessus) scan remediation, account management under DoD policy</div>
+    <div class="cert-item">• <strong>Scripting:</strong> PowerShell (reads and changes scripts; has written short account and patch reports)</div>
+    <div class="cert-item">• <strong>Exposure:</strong> VMware vSphere (snapshots and restarts from a checklist); AWS (a personal account for self-study, no production use)</div>
+  </section>
+
+  <section>
+    <h2>Certifications</h2>
+    <div class="cert-item">• CompTIA Security+ CE, current through March 2027 (meets DoD 8140, formerly 8570 IAT Level II)</div>
+    <div class="cert-item">• Top Secret security clearance, current</div>
+  </section>
+
+  <section>
+    <h2>Training and Recognition</h2>
+    <div class="cert-item">• Navy Information Systems Administrator course, 2020</div>
+    <div class="cert-item">• Navy Advanced Leader Development Course, 2022 (one week: first-line supervision)</div>
+    <div class="cert-item">• Navy and Marine Corps Commendation Medal, 2025, for sustained performance as the IT division's supervisor</div>
+    <div class="cert-item">• Senior Sailor of the Quarter for a shore command of 1,200, 2024</div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <!-- One line each for school, degree, and details, so ATS parsers read the degree. -->
+    <div class="education-item">
+      <div class="edu-school">Tidewater Community College</div>
+      <div class="edu-degree">Coursework toward an Associate of Applied Science (A.A.S.), Information Systems Technology</div>
+      <div class="edu-details">30 credits completed; enrolled part time since 2023</div>
+    </div>
+  </section>
+</body>
+</html>

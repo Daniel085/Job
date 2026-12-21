@@ -1,0 +1,150 @@
+{
+  "role": "Saltmarsh",
+  "pdf_prefix": "Taylor-Okafor",
+  "posting": "examples/jobs/descriptions/Saltmarsh-Aero-Services-Aircraft-Maintenance-Shift-Lead.md",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Plain-words job titles: \"Aircraft Maintenance Shift Supervisor\" and \"Lead Aircraft Technician for One Assigned Aircraft\"",
+      "why": "Translations of the official titles, Aircraft Section Chief (swing shift) and Dedicated Crew Chief, proposed by Claude and listed in Profile.md's assignments table. The first official title stays beside its translation. Confirm these are what you would call the jobs to a civilian manager, and that \"second shift\" is right for swing shift.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "Aircraft Maintenance Shift Supervisor (Aircraft Section Chief)"
+        },
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "Lead Aircraft Technician for One Assigned Aircraft"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c2",
+      "label": "\"Supervised\" the second-shift crew: raised from \"helped run swing shift\"",
+      "why": "Your own notes said \"helped run swing shift.\" The 2024 evaluation says \"Supervised 14 Airmen; directed swing-shift mx on 12 acft,\" so the weaker wording understates the record. The verb was raised to meet the evaluation. The number rated stays separate: you supervised 14 and wrote the annual evaluation for four. Confirm both numbers.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "supervised the 14-person second-shift crew of a 180-person maintenance unit"
+        },
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "Supervised 14 aircraft technicians on second shift"
+        },
+        {
+          "file": "cover-letter-saltmarsh-maintenance-shift-lead.md",
+          "text": "I supervised a 14-person second-shift crew"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c3",
+      "label": "\"Directed the shift's maintenance on 12 assigned aircraft\": lowered from \"managed a fleet of 12 aircraft\"",
+      "why": "An early draft said \"managed a fleet of 12 aircraft.\" The aircraft were the unit's and the production superintendent set the unit's priorities; the 2024 evaluation's word is \"directed,\" for one shift. The verb was lowered to the evaluation's. The letter says the crew \"maintained\" the 12 aircraft, which also claims no more than the shift's work. Confirm.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "directed the shift's maintenance on 12 assigned aircraft"
+        },
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "Directed the shift's maintenance on 12 assigned aircraft"
+        },
+        {
+          "file": "cover-letter-saltmarsh-maintenance-shift-lead.md",
+          "text": "crew that maintained 12 C-17 cargo aircraft"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c4",
+      "label": "\"On-time departure rate for maintenance\" for logistics departure reliability",
+      "why": "The posting says \"keep aircraft leaving on time.\" Profile.md's terms table gives \"the on-time departure rate for maintenance: the share of departures not delayed by a maintenance cause\" for the Air Force's logistics departure reliability. A civilian operator's on-time figure counts every cause of delay, so \"for maintenance\" must stay attached. Confirm the translation and that 93.1 percent is the shift's figure, not the unit's.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "the shift's on-time departure rate for maintenance was 93.1 percent"
+        },
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "Reached an on-time departure rate for maintenance of 93.1 percent on the shift"
+        },
+        {
+          "file": "cover-letter-saltmarsh-maintenance-shift-lead.md",
+          "text": "93.1 percent of the shift's departures left on time for maintenance"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c5",
+      "label": "\"Inspected and signed off safety-critical repairs under Air Force authority\" for clearing Red X conditions",
+      "why": "A translation, and a deliberate limit. Profile.md records that as a 7-level on the special certification roster you inspected and cleared Red X conditions. \"Returned aircraft to service\" was rejected because in civil aviation that is a certificated mechanic's act; \"under Air Force authority\" says whose rules the sign-off was made under. \"Air Force maintenance manuals\" stands for technical orders. Confirm the wording claims neither more nor less than what you signed for.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "Inspected and signed off safety-critical repairs under Air Force authority, each task done and documented to Air Force maintenance manuals"
+        },
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "Qualified in 2021 to supervise and to inspect and sign off other technicians' safety-critical repairs under Air Force authority"
+        },
+        {
+          "file": "cover-letter-saltmarsh-maintenance-shift-lead.md",
+          "text": "inspected and signed off the safety-critical repairs under Air Force authority"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c6",
+      "label": "The A&P status, word for word",
+      "why": "The posting accepts military equivalent experience with the certificate obtained within 12 months of hire. Profile.md gives the status: not yet held; authorized by the FAA to test on military experience (October 2025); General and Airframe written tests passed; Powerplant written test and the oral and practical exams still to take; plan to finish by June 2026. Confirm every part is still true on the day you apply, and never let it be shortened to \"A&P certified\" or \"A&P eligible.\"",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "FAA Airframe and Powerplant (A&P) certificate: not yet held. Authorized by the FAA to test on military experience (October 2025); General and Airframe written tests passed; Powerplant written test and the oral and practical exams still to take"
+        },
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "FAA Airframe and Powerplant (A&P) certificate not yet held: authorized to test, two of three written tests passed"
+        },
+        {
+          "file": "cover-letter-saltmarsh-maintenance-shift-lead.md",
+          "text": "I do not hold an A&P certificate yet: the FAA authorized me to test on my military experience in October 2025, I have passed the General and Airframe written tests, and the Powerplant written test and the oral and practical exams are still to take. I plan to finish by June 2026"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c7",
+      "label": "The handover checklist: \"wrote\" raised from \"we put together\"; the drop in repeat faults stated as the unit's",
+      "why": "Your notes said \"we put together a turnover checklist.\" The 2023 evaluation says \"authored shift turnover checklist; adopted unit-wide,\" so \"wrote\" is yours. The fall from 34 repeat faults to 13 happened across all three shifts, so it is given as the unit's result. \"Shift handover\" is the posting's term for shift turnover, and \"repeat faults\" stands for repeat and recurring discrepancies. Confirm the verb, the two translations, and the split of credit.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-saltmarsh-maintenance-shift-lead.html",
+          "text": "Wrote a shift handover checklist that the unit adopted for all three shifts; repeat faults across the unit fell from 34 in 2022 to 13 in 2024"
+        },
+        {
+          "file": "cover-letter-saltmarsh-maintenance-shift-lead.md",
+          "text": "I wrote a shift handover checklist and the unit adopted it for all three shifts"
+        },
+        {
+          "file": "cover-letter-saltmarsh-maintenance-shift-lead.md",
+          "text": "a result that belongs to all three shifts"
+        }
+      ],
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "role": "Corvane",
+  "pdf_prefix": "Morgan-Ellis",
+  "posting": "examples/jobs/descriptions/Corvane-Federal-Services-Systems-Administrator.md",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Plain-words job title: \"IT Operations Supervisor\"",
+      "why": "A translation of the official title, Leading Petty Officer, IT Division, proposed by Claude and listed in Profile.md's assignments table. The official title stays beside it. Confirm this is what you would call the job to a civilian manager; \"IT Manager\" would be too strong, because the division officer and the chief were above you.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "IT Operations Supervisor (Leading Petty Officer, IT Division)"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c2",
+      "label": "\"Ran daily operations\" of the division: raised from \"we ran the help desk\"",
+      "why": "Your own notes said \"we ran the help desk\" and \"helped run the IT shop.\" The 2024 evaluation says \"As Leading Petty Officer, directs daily operations of an 8-Sailor division supporting 1,200 users,\" so the weaker wording understates the record. The verb was raised to meet the evaluation. It stops at daily operations: the division officer and the chief set priorities and answered for the networks. Confirm.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "ran daily operations of an eight-person IT division"
+        },
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "Ran daily operations of the IT division at a shore command of 1,200 people"
+        },
+        {
+          "file": "cover-letter-corvane-systems-administrator.md",
+          "text": "I ran daily operations of the eight-person IT division"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c3",
+      "label": "\"Led the division's preparation\" for the cyber readiness inspection: raised from \"helped get ready\"",
+      "why": "Your notes said \"helped get the division ready for the cyber inspection.\" The 2023 evaluation says \"Led division preparation for the command cyber readiness inspection.\" The verb was raised to meet it. \"The command's cyber readiness inspection\" is the plain form of Command Cyber Readiness Inspection from Profile.md's terms table, and \"the command passed\" keeps the result with the command. No score or finding is written. Confirm the verb and the translation.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "Led the IT division's preparation for the command's 2023 cyber readiness inspection"
+        },
+        {
+          "file": "cover-letter-corvane-systems-administrator.md",
+          "text": "I also led the division's preparation for the command's 2023 cyber readiness inspection"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c4",
+      "label": "\"Maintained user accounts and patched\": lowered from \"administered the ship's networks\"",
+      "why": "An earlier draft said \"administered the ship's networks.\" Profile.md says the division's chief and a senior petty officer were the administrators and you worked under them, with server duties only from June 2020. The verb was lowered to what the record supports. Confirm it is not now too weak for the last year and a half aboard, which the next bullet covers.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "Maintained user accounts and patched workstations and servers on classified and unclassified networks serving 300 users"
+        },
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "Worked under the division's two senior administrators"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c5",
+      "label": "The posting's words \"DISA STIGs\" and \"ACAS scan findings\"",
+      "why": "The posting says \"Apply DISA STIGs and remediate ACAS scan findings.\" Profile.md has you applying the security configuration standards and remediating the weekly vulnerability scan findings, and its terms table gives both names. You read scan results; you did not administer the scanner, and the resume does not say you did. Confirm both names may be written and that \"each week\" is right.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "Applied DISA STIGs to servers and workstations and remediated ACAS scan findings each week"
+        },
+        {
+          "file": "cover-letter-corvane-systems-administrator.md",
+          "text": "I applied STIGs and remediated ACAS scan findings each week"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c6",
+      "label": "\"A two-tier service desk\" beside the posting's \"tier 2 and tier 3\"",
+      "why": "The posting asks for tier 2 and tier 3 ticket work. Profile.md says you split the queue into two tiers; it does not say your tiers match the posting's. The resume says \"two-tier\" and no more. Confirm the wording, and be ready to say in an interview which of your tickets were tier 2 or tier 3 as Corvane counts them.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "Ran a two-tier service desk for 1,200 users"
+        },
+        {
+          "file": "cover-letter-corvane-systems-administrator.md",
+          "text": "split it into two tiers"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c7",
+      "label": "The clearance stated as \"current\" and, in the letter, as \"active\"",
+      "why": "Profile.md records \"Top Secret, current.\" The posting's word is \"active,\" and the letter answers it with \"I hold both.\" You separated in November 2025, so confirm with your former command's security office how the clearance stands today and which word is accurate before this goes out. Level and status only: nothing about access, and nothing about what it was used for.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "Holds a current Top Secret clearance and CompTIA Security+ CE"
+        },
+        {
+          "file": "resume-corvane-systems-administrator.html",
+          "text": "Top Secret security clearance, current"
+        },
+        {
+          "file": "cover-letter-corvane-systems-administrator.md",
+          "text": "an active Top Secret clearance and Security+ CE"
+        }
+      ],
+      "history": []
+    }
+  ]
+}

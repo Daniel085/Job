@@ -254,18 +254,26 @@ def check_structure(root):
 # ---------- military terms ----------
 
 # Only terms that are military wherever they appear. Left out on purpose because civilians use them for
-# something else: MOS, PCS, CO, XO, SOP, POC, SPC, CPT, CPL, CPO, CSM, CDR, FOB, NEC, EPR, S3.
+# something else: MOS, PCS, CO, XO, SOP, POC, SPC, CPT, CPL, CPO, CSM, CDR, FOB, NEC, EPR, S3, AFB, RMF, and
+# words such as squad, flight, wing, division, and underway.
 MILITARY_ACRONYMS = """
 NCO NCOIC OIC NCOER FITREP CHIEFEVAL TDY CONUS OCONUS MTOE CSDP FLIPL PMCS OPORD FRAGO OPTEMPO METL UCMJ
 1SG SSG SFC SGT GySgt SSgt TSgt MSgt SMSgt CMSgt LCpl AFSC LPO LCPO DFAC JRTC ARCOM
+SNCO SNCOIC JEPES MCTIMS RFMSS NAVMC Sgt Cpl
+DIVO NAVPERS BUPERS ESWS EIWS TAD PO1 PO2 PO3 NIPRNet SIPRNet NMCI CCRI
+A1C SrA EPB IMDS AMXS
 """.split()
+# Navy rates: a rating and a class, as in IT1 or HM2. A fixed list, so EC2 and S3 are not caught.
+NAVY_RATINGS = "AD AM AO AT BM CS CTN CTR DC EM EN ET FC GM HM HT IS IT LS MA MM OS QM ST YN".split()
 MILITARY_PATTERNS = [
     (r"\b(?:%s)\b" % "|".join(MILITARY_ACRONYMS), False),
+    (r"\b(?:%s)[123]\b" % "|".join(NAVY_RATINGS), False),
+    (r"\b[3579]-level\b", False),                      # Air Force skill levels
     (r"\b[EOW]-[1-9]\b", False),                       # pay grades
     (r"\bMOS\s+\d\d\w*", False),                      # "MOS 92Y"; MOS alone is also a Microsoft credential
     (r"\b[SGJ]-[1-9]\b", False),                        # staff sections: S-4, G-3
     (r"\b(?:platoons?|battalions?|brigades?|regiments?|squadrons?|fire ?teams?|garrison|downrange|"
-     r"in theater|area of operations|chain of command)\b", True),
+     r"in theater|area of operations|chain of command|division officers?|work ?center supervisors?)\b", True),
 ]
 
 

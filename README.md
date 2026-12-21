@@ -4,7 +4,7 @@ This repository runs a professional job search end to end with Claude Code, in w
 
 It was built for one real search, a senior product manager's, and used daily through it. What is specific to you lives in two files: `Profile.md` says who you are, and `jobs/target-roles.json` says which titles to look for. The design choices below come from what went wrong along the way, and the most important one is this: **nothing about you goes into an application unless it traces to one document you have approved.** The most common failure in AI-written application material is attribution, where the model reads a product's public documentation and writes as if you built the product. The same slip happens in any field, when a company's result becomes yours. Most of the machinery here exists to stop that.
 
-This repository is the public template. Your search lives in your own **private** copy, made with **Use this template** on GitHub; your profile, tracker, packages, and outreach never come back here. Everything in `examples/` describes three fictional candidates: a product manager, an accountant, and an Army supply sergeant moving into warehouse operations. Veterans and service members in transition can start from their service records instead of a resume; see [`docs/Military-Transition.md`](docs/Military-Transition.md).
+This repository is the public template. Your search lives in your own **private** copy, made with **Use this template** on GitHub; your profile, tracker, packages, and outreach never come back here. Everything in `examples/` describes six fictional candidates: a product manager, an accountant, and four veterans (Army supply, Marine Corps infantry, Navy IT, Air Force aircraft maintenance) moving into civilian work. Veterans and service members in transition can start from their service records instead of a resume; see [`docs/Military-Transition.md`](docs/Military-Transition.md).
 
 ---
 
@@ -80,7 +80,7 @@ This repository is the public template. Your search lives in your own **private*
 | See the rules Claude follows | [`CLAUDE.md`](CLAUDE.md) |
 | Know what runs on its own and what is due when | [`docs/Running-It.md`](docs/Running-It.md) |
 | Start from military service records instead of a resume | [`docs/Military-Transition.md`](docs/Military-Transition.md) |
-| See complete packages for three fictional candidates | [`examples/`](examples/) |
+| See complete packages for six fictional candidates | [`examples/`](examples/) |
 
 ---
 
@@ -141,7 +141,7 @@ Three principles run through everything:
 | Piece | What it gives you |
 |---|---|
 | `CLAUDE.md` | The rules: scoring, attribution, writing style, outreach, privacy |
-| `templates/` and `examples/` | Profile, target-roles, resume, letter, and seed-job templates, and three complete fictional packages |
+| `templates/` and `examples/` | Profile, target-roles, resume, letter, and seed-job templates, and six complete fictional packages |
 | `scripts/` | Board sweep and the other searches, the list of postings not yet tracked, hiring signals, pay bands, funnel, gap study, the schedule reminder, PDF rendering, linters and resume checks, form pre-flight, LinkedIn reconciliation, the claims review page |
 | `.claude/skills/` | Nine skills for browser, interview, and research work (listed below) |
 | `docs/` | Method and workflow guides |
@@ -166,7 +166,7 @@ Three principles run through everything:
 
 ### Path 1: See it work in two minutes
 
-Run the claims review page against the three fictional example packages:
+Run the claims review page against the six fictional example packages:
 
 ```bash
 python3 -I scripts/claims-review/server.py 8765 examples/applications
@@ -420,7 +420,7 @@ cadence.json                 the schedule of recurring work (your changes go in 
 
 setup/                       first-run guide and the git-ignored inputs folder
 templates/                   profile, target-roles, resume, letter, seed-jobs, application-profile, and CSV templates
-examples/                    three fictional candidates: profiles, packages, target roles, and a tracker
+examples/                    six fictional candidates: profiles, packages, target roles, and a tracker
 
 jobs/
   target-roles.json          the titles every search looks for (created during setup)

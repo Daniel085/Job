@@ -1,0 +1,146 @@
+{
+  "role": "Tarrow",
+  "pdf_prefix": "Devon-Reyes",
+  "posting": "examples/jobs/descriptions/Tarrow-Composites-Production-Supervisor.md",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Plain-words job titles: \"Team Supervisor\" and \"Training Coordinator\"",
+      "why": "Translations of the official titles, Squad Leader and Company Training NCO, proposed by Claude and listed in Profile.md's assignments table. The official title stays beside the first one, as \"Rifle Squad Leader.\" Confirm these are what you would call the two jobs to a civilian manager.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "Team Supervisor (Rifle Squad Leader)"
+        },
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "Training Coordinator"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c2",
+      "label": "\"Supervised 12 people\": lowered from \"managed 13 Marines\"",
+      "why": "Your own notes said \"managed 13 Marines.\" The 13 counts you, and you recommended performance marks without writing a formal evaluation on anyone, so \"managed\" claims more than the record. The 2025 fitness report says \"supervised and counseled a squad of 12 Marines.\" The verb was lowered to meet it. Confirm the number and that all tasking went through the three team leaders.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "supervised a 12-person team through three team leaders"
+        },
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "Supervised 12 people through three team leaders for 14 months"
+        },
+        {
+          "file": "cover-letter-tarrow-production-supervisor.md",
+          "text": "I supervised a 12-person infantry team through three team leaders"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c3",
+      "label": "\"Planned and scheduled training\": raised from \"helped out with the training schedule\"",
+      "why": "Your own notes said \"helped out with the training schedule in the company office.\" The 2024 award citation says \"planned, scheduled, and resourced all company training for 175 Marines,\" so the weaker wording understates the record. The verb was raised to meet the citation and no further: \"ran the unit's training\" would be too strong, because the commander approved every schedule. Confirm.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "planned and scheduled training for a 175-person unit for eight months"
+        },
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "Planned and scheduled training for a 175-person infantry unit"
+        },
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "Planned and scheduled training for 175 people for eight months"
+        },
+        {
+          "file": "cover-letter-tarrow-production-supervisor.md",
+          "text": "I planned and scheduled training for a 175-person unit"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c4",
+      "label": "\"Trained and led the team to second place\": raised from \"we came second\"",
+      "why": "Your own notes said \"we came second in the squad competition.\" The 2025 fitness report says \"trained and led the squad to second place of 27.\" The resume and letter use the report's verbs. \"A 900-person unit's annual graded skills competition\" is a translation of the battalion squad competition. Confirm both.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "Trained and led the team to second place among 27 teams"
+        },
+        {
+          "file": "cover-letter-tarrow-production-supervisor.md",
+          "text": "I trained and led the team to second place among 27"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c5",
+      "label": "\"Accounted for\" the equipment: lowered from \"responsible for $390K of equipment\"",
+      "why": "Your own notes said \"responsible for $390K of equipment.\" The officers signed for it; you counted it by serial number and reported. The 2025 fitness report says \"accounted for 96 serialized items valued at $390K without loss.\" Confirm the count, the value, and that nothing was lost or written off in the 14 months.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "Accounted for 96 serial-numbered items worth about $390K"
+        },
+        {
+          "file": "cover-letter-tarrow-production-supervisor.md",
+          "text": "I counted 96 serial-numbered items worth about $390K"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c6",
+      "label": "\"Written performance review\" for a monthly counseling",
+      "why": "The posting says \"written performance reviews.\" Profile.md's terms table gives \"a written monthly performance review\" for a counseling. A counseling is not an annual evaluation, and the letter says you did not write those. Confirm every one of the 12 had one in writing every month.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "a written performance review for each person every month"
+        },
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "a written performance review for each every month"
+        },
+        {
+          "file": "cover-letter-tarrow-production-supervisor.md",
+          "text": "a written performance review from me every month"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c7",
+      "label": "\"No lost-time injuries\" for no injury that cost a duty day",
+      "why": "The posting's term. Profile.md records that no injury in the squad cost a duty day in 14 months, on your account and the squad's medical log; the terms table maps light or limited duty to lost time. Confirm nobody was put on light or limited duty for an injury during those months, including injuries away from the range.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "with no lost-time injuries and no equipment lost"
+        },
+        {
+          "file": "resume-tarrow-production-supervisor.html",
+          "text": "with no lost-time injuries in 14 months"
+        },
+        {
+          "file": "cover-letter-tarrow-production-supervisor.md",
+          "text": "we had no lost-time injuries"
+        }
+      ],
+      "history": []
+    }
+  ]
+}

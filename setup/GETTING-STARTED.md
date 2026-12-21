@@ -46,7 +46,7 @@ A resume and a LinkedIn profile are not required. Put your evaluations, Joint Se
 
 > Help me set up this job search repository. I served in the [branch] as a [occupation, code]. My records are in setup/inputs/service/.
 
-Claude drafts the profile from the records, then interviews you one assignment at a time in plain language: how many people, how much equipment, what budget, what changed. Your evaluations already hold the evidence; the interview turns it into words a civilian hiring manager reads the way your rater meant them. If you do not know which civilian jobs fit, say so, and Claude will look your occupation up in the O*NET military crosswalk and show you titles to choose from. `docs/Military-Transition.md` explains the whole path, and `examples/Profile-example-veteran.md` shows a finished profile.
+Claude drafts the profile from the records, then interviews you one assignment at a time in plain language: how many people, how much equipment, what budget, what changed. Your evaluations already hold the evidence; the interview turns it into words a civilian hiring manager reads the way your rater meant them. If you do not know which civilian jobs fit, say so, and Claude will look your occupation up in the O*NET military crosswalk and show you titles to choose from. `docs/Military-Transition.md` explains the whole path, and there are finished example profiles for an Army supply sergeant, a Marine Corps infantry sergeant, a Navy IT petty officer, and an Air Force aircraft maintainer (`examples/Profile-example-veteran*.md`).
 
 ## Step 2: Generate your profile (thirty to forty minutes, with the interview)
 

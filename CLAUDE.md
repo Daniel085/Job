@@ -94,7 +94,7 @@ Every new package lists its claims (anything inferred, combined, or newly worded
 
 ```bash
 python3 -I scripts/claims-review/server.py                           # your packages, http://127.0.0.1:8765
-python3 -I scripts/claims-review/server.py 8765 examples/applications # try it on the two examples
+python3 -I scripts/claims-review/server.py 8765 examples/applications # try it on the examples
 ```
 
 - The left side lists each claim with its source; the right side shows the resume and letter laid out at the printed page width, with every claim highlighted in place.
@@ -180,7 +180,7 @@ I've drafted your Profile.md from your resume and LinkedIn. Let me clarify a few
 **Step 4: Generate Profile.md**
 - Use `/templates/Profile-template.md` as structure guide
 - Map parsed data + user responses to appropriate sections
-- Reference `/examples/Profile-example.md` (product manager) and `/examples/Profile-example-accounting.md` (accountant) for formatting patterns, and `/examples/Profile-example-veteran.md` (Army supply sergeant) when the record is military service; all three candidates are fictional. Drop or rename template sections that do not fit the field
+- Reference `/examples/Profile-example.md` (product manager) and `/examples/Profile-example-accounting.md` (accountant) for formatting patterns, and, when the record is military service, the closest of `/examples/Profile-example-veteran.md` (Army supply), `-veteran-marines.md` (infantry), `-veteran-navy.md` (IT, cleared work), and `-veteran-air-force.md` (aircraft maintenance, a license not yet held); every candidate is fictional. Drop or rename template sections that do not fit the field
 - Ensure all required sections are populated, including "Most Recent Role," "Earlier Roles" (the bullets and figures for each older job), "Areas for Development," and an empty "Approved Wording and Corrections" log
 - Include inline comments where user should add more detail
 - Save to `/Profile.md`
@@ -259,6 +259,11 @@ Full reference: `docs/Military-Transition.md`. The rules that bind every session
 - Years in an assignment count as years of experience in the work that assignment was. A posting's "or equivalent experience" is met by service that did the work; a degree stated as required with no alternative is still a missing requirement.
 - A current clearance the posting requires is direct experience with a named requirement, not just a credential; a lapsed one is stated as lapsed.
 - Veterans' preference and employer veteran-hiring programs do not change the fit score. Note them in the entry; they are a reason to apply at 75, not points.
+
+**Licenses and cleared work.**
+
+- Military qualification is not a civilian license. Where the field has one (an FAA mechanic certificate, a nursing or EMT license, a commercial driver's license), Profile.md records the exact status in one sentence and every material repeats that sentence; never "certified," "licensed," or "eligible" on its own. A posting that requires the license with no alternative is excluded until it is issued.
+- Work on classified systems is described by the work and the scale ("classified and unclassified networks serving 1,200 users"), never by a system's name, purpose, level, or layout. The same holds in interview preparation.
 
 **Forms.** Whether to self-identify as a protected veteran or disclose a disability is the user's answer on every form; the skills leave those fields alone, and Profile.md stores no default.
 
@@ -565,7 +570,7 @@ Proceed with these updates? (Yes/No)
 
 ### Templates and Examples
 - `templates/` - Blank Profile, target roles, cover letter, resume guide, seed-jobs, application-profile, and CSV templates
-- `examples/` - Three fictional candidates: a product manager (profile, package, target roles, tracker, snapshots), an accountant (profile, package, posting, target roles), and an Army supply sergeant moving into warehouse operations (profile with a Military Service section, package, posting, target roles)
+- `examples/` - Six fictional candidates: a product manager (profile, package, target roles, tracker, snapshots), an accountant (profile, package, posting, target roles), and four veterans, each with a profile that has a Military Service section, a package, a posting, and target roles: Army supply sergeant to warehouse supervisor, Marine Corps infantry sergeant to production supervisor, Navy IT petty officer to a cleared systems administrator job, Air Force aircraft maintainer to a civil maintenance shift lead
 
 ## Key Constraints
 

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devon Reyes - Resume</title>
+  <!-- Fictional example candidate. Every company and figure here is invented. -->
+  <style>
+    /* Same larger type as the Army example: five years in three assignments fills two pages at this
+       size. Every military term is in plain words; the official duty title follows the first job title once. */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @page {
+      size: letter;
+      margin: 0.5in 0.6in;
+    }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+      section.experience {
+        page-break-inside: auto;
+      }
+      .job {
+        page-break-inside: avoid;
+      }
+      .two-col {
+        page-break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+      h2 {
+        page-break-after: avoid;
+      }
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #2d3748;
+      background: #fff;
+      padding: 0.5in 0.6in;
+      max-width: 8.5in;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3182ce;
+      margin-bottom: 10px;
+    }
+    h1 {
+      /* Small caps look capitalized but keep the name's own case in the text layer; uppercase
+         text makes parsers guess ("O'rorke"). Write the name in normal case below. */
+      font-variant-caps: all-small-caps;
+      font-size: 32px;
+      font-weight: 600;
+      color: #1a365d;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .contact-info {
+      color: #4a5568;
+      font-size: 14px;
+    }
+    .contact-info a {
+      color: #3182ce;
+      text-decoration: none;
+    }
+    .contact-info span {
+      margin: 0 6px;
+      color: #a0aec0;
+    }
+    .contact-info.portfolio {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    section {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #3182ce;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .summary {
+      color: #4a5568;
+      line-height: 1.4;
+    }
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .job {
+      margin-bottom: 14px;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+    .job-title {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14.5px;
+    }
+    .job-date {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .job-company {
+      color: #4a5568;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .job-location {
+      color: #a0aec0;
+      font-size: 12.5px;
+    }
+    .job-desc {
+      color: #4a5568;
+      font-style: italic;
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    ul {
+      margin-left: 4px;
+      color: #4a5568;
+      list-style: none;
+    }
+    /* The bullet is generated content, not a list marker, so it lands in the PDF's text layer.
+       ATS parsers split on it; with list markers they can run a job's bullets into one paragraph. */
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+    }
+    li::before {
+      content: "\2022\00a0";
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .edu-school {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14px;
+    }
+    .edu-degree {
+      color: #4a5568;
+      font-size: 13px;
+    }
+    .edu-details {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .cert-item {
+      color: #4a5568;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    li, p, .cert-item {
+      text-wrap: pretty;
+    }
+    .contact-info a {
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Devon Reyes</h1>
+    <div class="contact-info">
+      555-010-0171 <span>|</span>
+      <a href="mailto:devon.reyes@example.com">devon.reyes@example.com</a> <span>|</span>
+      <a href="https://linkedin.com/in/devon-reyes-example">linkedin.com/in/devon-reyes-example</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">First-line supervisor with five years in the U.S. Marine Corps infantry. For the last 14 months, supervised a 12-person team through three team leaders: daily tasking, training, and a written performance review for each person every month, with no lost-time injuries and no equipment lost. Before that, planned and scheduled training for a 175-person unit for eight months and raised completion of required annual training from 81 percent to 97.</p>
+  </section>
+
+  <section class="experience">
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Team Supervisor (Rifle Squad Leader)</span>
+        <span class="job-date">Sep 2024 – Oct 2025</span>
+      </div>
+      <div class="job-company">U.S. Marine Corps <span class="job-location">• Camp Lejeune, NC</span></div>
+      <p class="job-desc">Supervised a 12-person infantry team, one of nine in a 175-person unit. The unit's officers approved the training plan and signed for the equipment.</p>
+      <ul>
+        <li>Supervised 12 people through three team leaders for 14 months: daily tasking, training, and a written performance review for each every month</li>
+        <li>Accounted for 96 serial-numbered items worth about $390K, counted every week and after each training event, with none lost in 14 months</li>
+        <li>Trained and led the team to second place among 27 teams in a 900-person unit's annual graded skills competition in 2025</li>
+        <li>Gave the safety brief before each of 22 live-fire training days and enforced the range safety rules, with no lost-time injuries in 14 months</li>
+        <li>Planned the team's weekly training from the unit's schedule and prepared the team for 22 live-fire days and 9 multi-day field exercises</li>
+        <li>Trained and tested each of the 12 in at least two positions on the team, to cover absences</li>
+        <li>Prepared all 12 for the annual rifle qualification in 2025; all 12 passed on the first attempt</li>
+        <li>Recommended performance marks for all 12 to the unit's officers each marking period; three were promoted during the 14 months</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Training Coordinator</span>
+        <span class="job-date">Jan 2024 – Sep 2024</span>
+      </div>
+      <div class="job-company">U.S. Marine Corps <span class="job-location">• Camp Lejeune, NC</span></div>
+      <p class="job-desc">Planned and scheduled training for a 175-person infantry unit from its headquarters office. The commander set the priorities and approved each week's schedule.</p>
+      <ul>
+        <li>Planned and scheduled training for 175 people for eight months: 34 weekly schedules, each approved by the commander</li>
+        <li>Raised completion of required annual training from 81 percent to 97 in six months by tracking every person against 11 requirements</li>
+        <li>Booked 58 ranges and training areas through the base's scheduling system, with no training day lost to a missed or conflicting booking</li>
+        <li>Drafted the risk assessment for 24 live-fire and field training events; an officer reviewed and signed each before the event</li>
+        <li>Scheduled the annual rifle qualification for 175 people over three range weeks in 2024, and the make-up days for those who missed</li>
+        <li>Briefed the commander every week on who was overdue for which requirement, from a tracker built in Excel</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Team Leader (earlier team member)</span>
+        <span class="job-date">Apr 2021 – Dec 2023</span>
+      </div>
+      <div class="job-company">U.S. Marine Corps <span class="job-location">• Camp Lejeune, NC</span></div>
+      <ul>
+        <li>Led three others in a four-person infantry team for 22 months, including a seven-month deployment aboard ship in 2023</li>
+        <li>Trained five newly arrived team members on their equipment and duties over the 22 months</li>
+        <li>Taught 16 one-hour classes on first aid and map reading to groups of up to 40</li>
+        <li>Accounted for the team's 28 serial-numbered items every day of the deployment, with none lost</li>
+        <li>Promoted to corporal in 2022 and to sergeant in 2024</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Systems and Tools</h2>
+    <div class="cert-item">• <strong>Training and scheduling:</strong> the Marine Corps' training-records system (daily user, eight months); the base's range-scheduling system (58 bookings)</div>
+    <div class="cert-item">• <strong>Office:</strong> Excel (a training tracker for 175 people with filters, lookups, and conditional formatting), Word, PowerPoint, Outlook, Teams</div>
+  </section>
+
+  <section>
+    <h2>Training and Recognition</h2>
+    <div class="cert-item">• Marine Corps Sergeants School, 2025 (four weeks: supervising and developing a team)</div>
+    <div class="cert-item">• Marine Corps Corporals Course, 2022 (three weeks: first-line leadership)</div>
+    <div class="cert-item">• Navy and Marine Corps Achievement Medal, 2024, for planning and scheduling a 175-person unit's training</div>
+    <div class="cert-item">• Certificate of Commendation, 2023, as a team leader during a seven-month deployment</div>
+    <div class="cert-item">• Good Conduct Medal, 2023 (three years of service with no disciplinary action)</div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <!-- One line each for school, degree, and details, so ATS parsers read the degree. -->
+    <div class="education-item">
+      <div class="edu-school">High School Diploma</div>
+      <div class="edu-details">2020</div>
+    </div>
+  </section>
+</body>
+</html>

@@ -136,6 +136,25 @@ class MilitaryTerms(unittest.TestCase):
                    "Ran SPC charts; shipped FOB origin", "Moved logs to S3 for the CPO"):
             self.assertEqual(self.found(ok), [], ok)
 
+    def test_every_branch_has_terms_it_knows(self):
+        for bullet, term in (("Promoted to Sgt after the JEPES cycle", "Sgt"), ("Served as IT1 and LPO", "IT1"),
+                             ("Drafted evaluations for the division officer", "division officer"),
+                             ("Upgraded to 7-level as a TSgt", "7-level"), ("Supervised three SrA", "SrA")):
+            items = " ".join(self.found(bullet)[0]["items"])
+            self.assertIn(term + ",", items, bullet)
+        for ok in ("Launched EC2 fleets for three squads", "Ran the IT division; project now underway",
+                   "Passed the Level 3 audit at Travis AFB"):
+            self.assertEqual(self.found(ok), [], ok)
+
+    def test_the_veteran_examples_are_clean(self):
+        import glob
+        pattern = os.path.join(ROOT, "examples", "applications", "*", "resume-*.html")
+        resumes = glob.glob(pattern)
+        self.assertEqual(len(resumes), 6)
+        for path in resumes:
+            with open(path, encoding="utf-8") as f:
+                self.assertEqual([x for x in rc.run(f.read()) if x["check"] == "military-terms"], [], path)
+
     def test_acronyms_grades_and_unit_words_are_listed_with_counts(self):
         f = self.found("Served as NCOIC of the S-4 shop for an infantry battalion as an E-6 (MOS 92Y); NCOIC again in 2024")
         self.assertEqual(len(f), 1)

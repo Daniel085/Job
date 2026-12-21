@@ -1,0 +1,33 @@
+{
+  "_about": "Target roles for Devon Reyes, the fictional Marine Corps infantry sergeant. scripts/military-crosswalk.py describes the occupation, and an infantry code has no close civilian twin, so the list was built from Devon's assignments instead: supervising a 12-person team gave the supervisor and team-lead titles, and eight months as the unit's training coordinator gave the training and scheduling ones. Devon left out security, driving, and sales, and added the titles local postings actually use.",
+  "preset": null,
+  "titles": [
+    "(production|shift|operations|warehouse|line|floor|team) (supervisor|lead|leader)",
+    "(supervisor|lead|leader),? (production|operations|warehouse|shift|second shift|third shift)",
+    "first[- ]line supervisor",
+    "supervisor trainee",
+    "(supervisor|manager)[- ]in[- ]training",
+    "training (coordinator|scheduler)",
+    "(production|operations) (scheduler|coordinator)"
+  ],
+  "exclude": [
+    "security",
+    "guard",
+    "driver",
+    "dispatch",
+    "sales",
+    "seasonal",
+    "intern\\b",
+    "software",
+    "nurs"
+  ],
+  "seniority": "",
+  "queries": [
+    "production supervisor",
+    "shift supervisor",
+    "operations supervisor",
+    "warehouse supervisor",
+    "team lead",
+    "training coordinator"
+  ]
+}

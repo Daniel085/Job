@@ -2,7 +2,7 @@
 
 *Last Updated: [Current Date]*
 
-<!-- This is the single source of truth for all job evaluations and application materials. See /examples/Profile-example.md (a product manager), /examples/Profile-example-accounting.md (an accountant), and /examples/Profile-example-veteran.md (an Army supply sergeant moving into warehouse operations) for complete references. Rename or drop sections that do not fit your field. -->
+<!-- This is the single source of truth for all job evaluations and application materials. See /examples/Profile-example.md (a product manager), /examples/Profile-example-accounting.md (an accountant), and the four /examples/Profile-example-veteran*.md files (Army supply, Marine Corps infantry, Navy IT, Air Force aircraft maintenance) for complete references. Rename or drop sections that do not fit your field. -->
 
 ---
 

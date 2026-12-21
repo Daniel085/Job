@@ -1,0 +1,8 @@
+{
+  "_about": "Target roles for Morgan Ellis, the fictional Navy Information Systems Technician. The starting list came from scripts/military-crosswalk.py for the Navy IT rating; Morgan kept the administrator, IT operations, and service desk lead titles, dropped the developer and cable-installer ones, and added the titles cleared postings in Norfolk actually use.",
+  "preset": null,
+  "titles": ["systems? administrator", "(windows|network|server|it) administrator", "administrator,? (systems?|network)", "it operations (supervisor|lead|manager|specialist|analyst)", "(service|help) desk (lead|supervisor|manager)", "it (support )?(supervisor|lead|specialist)", "information systems (specialist|administrator)", "(desktop|technical) support (lead|supervisor)"],
+  "exclude": ["software (engineer|developer)", "database administrator", "salesforce", "sales", "intern\\b", "principal", "director"],
+  "seniority": "",
+  "queries": ["systems administrator top secret", "systems administrator security+", "windows administrator", "IT operations lead", "service desk lead", "IT specialist"]
+}

@@ -1,0 +1,8 @@
+{
+  "_about": "Target roles for Taylor Okafor, the fictional Air Force aircraft maintenance shift supervisor. The starting list came from scripts/military-crosswalk.py for Air Force 2A5X1; Taylor kept the lead, supervisor, controller, and planner titles, dropped the avionics and engine-shop ones, and added the titles local repair stations and cargo operators actually use. A posting that requires the A&P certificate with no alternative is excluded at scoring until the certificate is issued; no title filter can see that.",
+  "preset": null,
+  "titles": ["(aircraft|aviation|line|base|hangar) maintenance (shift |crew )?(supervisor|lead|manager|controller|planner)", "(supervisor|lead|manager),? (aircraft|aviation|line|base|hangar) maintenance", "lead (aircraft|aviation) (maintenance )?(technician|mechanic)", "(aircraft|aviation) (maintenance )?(technician|mechanic),? lead", "maintenance control(ler)?", "(aircraft|aviation) (maintenance |production )(planner|scheduler)", "crew chief"],
+  "exclude": ["avionics", "engine shop", "facilit", "building", "inspector", "director", "intern\\b", "software"],
+  "seniority": "",
+  "queries": ["aircraft maintenance lead", "aircraft maintenance supervisor", "line maintenance supervisor", "maintenance controller", "aircraft maintenance planner", "lead aircraft mechanic"]
+}

@@ -29,7 +29,14 @@ With no documents at all, the profile is built from the interview, and the evide
 3. **Translate, then confirm.** Every acronym and term goes into the profile's terms table with its plain equivalent. A translation Claude proposes is a draft until the candidate approves it, because a wrong one is a false claim: a battalion is not a "department," and an inspection by a higher headquarters is not an external audit.
 4. **Record what must never be written.** The profile has a "Not to be written anywhere" list for operational detail, locations, and anything else the candidate has been told not to discuss. Claude treats it as a hard stop.
 
-`examples/Profile-example-veteran.md` is a finished profile for a fictional Army supply sergeant.
+There are four finished profiles, all fictional, each with a full application package beside it:
+
+| Profile | Record | The problem it works through |
+|---------|--------|------------------------------|
+| `examples/Profile-example-veteran.md` | Army supply sergeant, eight years | A close civilian twin (warehouse and inventory work); translating terms and getting "supervised" and "rated" exact |
+| `examples/Profile-example-veteran-marines.md` | Marine Corps infantry sergeant, five years | No civilian twin. The target comes from what the assignments were: supervising 12 people and scheduling training for 175 |
+| `examples/Profile-example-veteran-navy.md` | Navy IT petty officer first class, nearly nine years | A job that requires a clearance and a certification; describing work on classified networks without describing the networks |
+| `examples/Profile-example-veteran-air-force.md` | Air Force aircraft maintenance technical sergeant, ten years | The work transfers and the civilian license does not; the license status is stated exactly, everywhere |
 
 ## Supervising, leading, and rating
 
@@ -39,7 +46,7 @@ Management claims are exact in both directions.
 - Led people for a task (a working party, an inventory team, a convoy) without being their supervisor: "led," with the number and the task.
 - Trained people: "trained," with the number.
 
-The example profile shows all three for one person: three supervised, one of them rated, ten led for inventories, fourteen trained.
+The Army example shows all three for one person: three supervised, one of them rated, ten led for inventories, fourteen trained. Each service draws the lines differently (who writes an evaluation, who only recommends marks, who drafts and who signs), and each example profile says exactly which the candidate did.
 
 Rank is never translated into a civilian title by formula. The plain-words title comes from what the assignment was.
 
@@ -73,9 +80,14 @@ Seed postings still matter. Two or three postings the candidate would apply to t
 - `scripts/resume-checks.py` lists military acronyms, pay grades, and unit words left in a resume. Each is translated or kept on purpose.
 - Last check before sending: read the resume aloud to someone who has never served. Any word they stop on goes in the terms table.
 
+## Licenses
+
+Being qualified in the service is not the same as holding the civilian license, and the difference is the first thing a civilian employer checks. Aircraft mechanics need the FAA certificate, medics and corpsmen need a state or national certification to do clinical work, and drivers need a commercial license. For each one the profile holds a single sentence with the exact status (what has been authorized, what has been passed, what is left, and the planned date), and every resume, letter, and form answer repeats it word for word. A posting that requires the license with no alternative is excluded until it is issued; one that says "or obtained within N months" is a real target with a deduction. The Air Force example works through this.
+
 ## Clearance, disclosure, and documents
 
-- A clearance is written as level and status only: "Secret, current." Nothing about what it was used for. A lapsed clearance is written as lapsed.
+- A clearance is written as level and status only: "Secret, current." Nothing about what it was used for. A lapsed clearance is written as lapsed. After separation, "current" and "active" are not the same thing to a security office; the candidate confirms the status before a letter uses the posting's word.
+- Work on classified systems is described by the work and its scale, never by a system's name, purpose, classification, or layout, and counts are not split by network. In an interview the answer is that the systems cannot be described and the work can. The Navy example's checklist has the wording.
 - Whether to self-identify as a protected veteran, and whether to disclose a disability, are the candidate's answers on each form. Both are voluntary. The profile stores no default and the form-filling skills leave those fields alone.
 - Disability ratings, medical history, and the reason for separation are never asked about and never recorded.
 - A DD-214 is not uploaded with an application. If an employer asks after an offer, send the copy without the separation code.
@@ -90,7 +102,7 @@ The method in `docs/AI-Assistant-Job-Search.md` applies, with these readings:
 - Veterans' preference and veteran-hiring programs are noted and never scored.
 - "No civilian employer" is not a deduction. Missing commercial software, an industry, or profit-and-loss responsibility are, where the posting asks for them.
 
-The example checklist in `examples/applications/harlow-warehouse-supervisor/` shows a score reached this way.
+Each veteran example's checklist shows a score reached this way; `examples/applications/corvane-systems-administrator/` shows a required clearance scored as a named requirement.
 
 ## Still serving
 
@@ -101,7 +113,8 @@ If the separation date is ahead: record it and the terminal leave date in the pr
 - **Federal jobs.** No USAJOBS search, no federal resume pattern, and no handling of veterans' preference documents. Federal applications follow different rules from the two-page private-sector resume here, and those rules have changed recently; they need to be read from OPM's current guidance before anything is built.
 - **Cleared-job boards and SkillBridge.** Not swept. Employer careers pages with veteran programs can be added to `jobs/watchlist.txt` by hand.
 - **Credential mapping.** The services' COOL sites map occupations to civilian certifications and say what the service will pay for. Not read by any script.
-- **Other services' terms.** The example and most of the wording here are Army. The skill and the checks are written for all branches, but only the Army example has been worked through.
+- **Coast Guard and Space Force.** The skill, the crosswalk, and the checks accept both, but neither has an example, and the terms check knows few of their terms.
+- **A veteran's review.** The four examples were written from general knowledge of each service. Details such as course lengths, who signs which evaluation, and typical promotion timing have not yet been checked by people who served in each.
 - **Guard and Reserve** candidates with a civilian job alongside their service, and **military spouses**, whose search has its own shape (gaps from moves, remote work, licensing across states). Neither has an example.
 - The crosswalk script has been tested against the web service's published schema and against small files written for the tests, not against a live key or the full downloaded crosswalk.
 

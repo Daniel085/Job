@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taylor Okafor - Resume</title>
+  <!-- Fictional example candidate. Every company and figure here is invented. -->
+  <style>
+    /* Same larger type as the Army and accounting examples: ten years in three assignments fills two pages at
+       this size. Every Air Force term is in plain words; the official duty title follows the first job title once.
+       The A&P line under Certifications states the exact status from the profile and is never shortened. */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @page {
+      size: letter;
+      margin: 0.5in 0.6in;
+    }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+      section.experience {
+        page-break-inside: auto;
+      }
+      .job {
+        page-break-inside: avoid;
+      }
+      .two-col {
+        page-break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+      h2 {
+        page-break-after: avoid;
+      }
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #2d3748;
+      background: #fff;
+      padding: 0.5in 0.6in;
+      max-width: 8.5in;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3182ce;
+      margin-bottom: 10px;
+    }
+    h1 {
+      /* Small caps look capitalized but keep the name's own case in the text layer; uppercase
+         text makes parsers guess ("O'rorke"). Write the name in normal case below. */
+      font-variant-caps: all-small-caps;
+      font-size: 32px;
+      font-weight: 600;
+      color: #1a365d;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .contact-info {
+      color: #4a5568;
+      font-size: 14px;
+    }
+    .contact-info a {
+      color: #3182ce;
+      text-decoration: none;
+    }
+    .contact-info span {
+      margin: 0 6px;
+      color: #a0aec0;
+    }
+    .contact-info.portfolio {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    section {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #3182ce;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .summary {
+      color: #4a5568;
+      line-height: 1.4;
+    }
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .job {
+      margin-bottom: 14px;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+    .job-title {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14.5px;
+    }
+    .job-date {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .job-company {
+      color: #4a5568;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .job-location {
+      color: #a0aec0;
+      font-size: 12.5px;
+    }
+    .job-desc {
+      color: #4a5568;
+      font-style: italic;
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    ul {
+      margin-left: 4px;
+      color: #4a5568;
+      list-style: none;
+    }
+    /* The bullet is generated content, not a list marker, so it lands in the PDF's text layer.
+       ATS parsers split on it; with list markers they can run a job's bullets into one paragraph. */
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+    }
+    li::before {
+      content: "\2022\00a0";
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .edu-school {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14px;
+    }
+    .edu-degree {
+      color: #4a5568;
+      font-size: 13px;
+    }
+    .edu-details {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .cert-item {
+      color: #4a5568;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    li, p, .cert-item {
+      text-wrap: pretty;
+    }
+    .contact-info a {
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Taylor Okafor</h1>
+    <div class="contact-info">
+      555-010-0196 <span>|</span>
+      <a href="mailto:taylor.okafor@example.com">taylor.okafor@example.com</a> <span>|</span>
+      <a href="https://linkedin.com/in/taylor-okafor-example">linkedin.com/in/taylor-okafor-example</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">Aircraft maintenance supervisor with ten years in U.S. Air Force maintenance on C-17 cargo aircraft. For the last three years and three months, supervised the 14-person second-shift crew of a 180-person maintenance unit and directed the shift's maintenance on 12 assigned aircraft. In fiscal 2024 the shift's on-time departure rate for maintenance was 93.1 percent against a goal of 90. FAA Airframe and Powerplant (A&amp;P) certificate not yet held: authorized to test, two of three written tests passed.</p>
+  </section>
+
+  <section class="experience">
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Aircraft Maintenance Shift Supervisor (Aircraft Section Chief)</span>
+        <span class="job-date">Aug 2022 – Nov 2025</span>
+      </div>
+      <div class="job-company">U.S. Air Force <span class="job-location">• Joint Base Charleston, SC</span></div>
+      <p class="job-desc">Supervised the second-shift crew of a 180-person maintenance unit with 12 assigned C-17 aircraft.</p>
+      <ul>
+        <li>Supervised 14 aircraft technicians on second shift: assigned work, set priorities, trained, and gave written feedback; wrote the annual evaluation for four</li>
+        <li>Directed the shift's maintenance on 12 assigned aircraft: inspections, servicing, repairs, and about 480 departures a year</li>
+        <li>Reached an on-time departure rate for maintenance of 93.1 percent on the shift in fiscal 2024, against a unit goal of 90</li>
+        <li>Passed 141 of 147 quality assurance inspections of the crew's technicians and finished work in 2024, against a goal of 90 percent</li>
+        <li>Inspected and signed off safety-critical repairs under Air Force authority, each task done and documented to Air Force maintenance manuals</li>
+        <li>Wrote a shift handover checklist that the unit adopted for all three shifts; repeat faults across the unit fell from 34 in 2022 to 13 in 2024</li>
+        <li>Trained nine newly assigned technicians to full qualification and signed off their task training; all nine finished within the time allowed</li>
+        <li>Ran tool control for the shift: 42 tool kits and test equipment sets valued at $1.2M, with no lost-tool incident in over three years</li>
+        <li>Led 22 scheduled inspections with teams of eight from four specialties; 20 of the 22 finished on or ahead of schedule</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Lead Aircraft Technician for One Assigned Aircraft</span>
+        <span class="job-date">Jun 2019 – Aug 2022</span>
+      </div>
+      <div class="job-company">U.S. Air Force <span class="job-location">• Joint Base Charleston, SC</span></div>
+      <ul>
+        <li>Maintained one assigned C-17 and its maintenance records for three years in the same unit</li>
+        <li>Passed 37 of 38 quality assurance inspections of the assigned aircraft between 2019 and 2022</li>
+        <li>Supervised two junior technicians from 2020 and wrote the annual evaluation for one</li>
+        <li>Qualified in 2021 to supervise and to inspect and sign off other technicians' safety-critical repairs under Air Force authority</li>
+        <li>Qualified in 2020 to run engines on the ground and to supervise aircraft towing</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Aircraft Maintenance Technician</span>
+        <span class="job-date">Sep 2015 – Jun 2019</span>
+      </div>
+      <div class="job-company">U.S. Air Force <span class="job-location">• Joint Base Lewis-McChord, WA</span></div>
+      <ul>
+        <li>Inspected, serviced, and prepared C-17 aircraft for departure as one of a six-person shift crew in a 160-person maintenance unit</li>
+        <li>Reached full technician qualification in 15 months, in 2017</li>
+        <li>Completed 310 preflight and postflight inspections during a five-month deployment in 2018, with no departure delayed for maintenance</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Certifications</h2>
+    <div class="cert-item">• FAA Airframe and Powerplant (A&amp;P) certificate: not yet held. Authorized by the FAA to test on military experience (October 2025); General and Airframe written tests passed; Powerplant written test and the oral and practical exams still to take</div>
+    <div class="cert-item">• Air Force craftsman qualification in aircraft maintenance, 2021 (qualified to supervise and to inspect and sign off work)</div>
+    <div class="cert-item">• Secret security clearance, current</div>
+  </section>
+
+  <section>
+    <h2>Systems and Tools</h2>
+    <div class="cert-item">• <strong>Maintenance tracking:</strong> G081, the Air Force's maintenance tracking system for cargo aircraft (daily user, nine years): work orders, inspection records, parts orders, aircraft status</div>
+    <div class="cert-item">• <strong>Aircraft and equipment:</strong> C-17 (four-engine jet transport); engine ground runs, towing, jacking, refueling, ground power and hydraulic test equipment</div>
+    <div class="cert-item">• <strong>Office:</strong> Excel (shift schedules, training trackers), Word, Outlook, Teams</div>
+  </section>
+
+  <section>
+    <h2>Training and Recognition</h2>
+    <div class="cert-item">• Air Force Noncommissioned Officer Academy, 2023 (five weeks: leading other supervisors)</div>
+    <div class="cert-item">• Airman Leadership School, 2019 (five weeks: first-line supervision)</div>
+    <div class="cert-item">• Noncommissioned Officer of the Quarter for a 480-person maintenance organization, 2024</div>
+    <div class="cert-item">• Air and Space Commendation Medal, 2025, for sustained performance as shift supervisor</div>
+    <div class="cert-item">• Crew Chief of the Quarter for a 180-person maintenance unit, 2021</div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <!-- One line each for school, degree, and details, so ATS parsers read the degree. -->
+    <div class="education-item">
+      <div class="edu-school">Community College of the Air Force</div>
+      <div class="edu-degree">Associate of Applied Science (A.A.S.), Aviation Maintenance Technology</div>
+      <div class="edu-details">Awarded 2021</div>
+    </div>
+  </section>
+</body>
+</html>
