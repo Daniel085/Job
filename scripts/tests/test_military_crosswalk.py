@@ -101,6 +101,22 @@ class Api(unittest.TestCase):
                       mc.report("92Y", "army", [], api, {}))
         self.assertNotIn("This site incorporates", mc.report("92Y", "army", [], [dict(api[0], match="file")], {}))
 
+    def test_long_tail_without_shared_duties_is_counted_not_listed(self):
+        def c(match, n):
+            return [{"code": f"{match}{i}", "title": "T", "match": match, "preparation": "", "pay_grade": "",
+                     "bright_outlook": False} for i in range(n)]
+        shown, hidden = mc.closest(c("most_duties", 7) + c("some_duties", 3) + c("crosswalk", 30), total=165)
+        self.assertEqual((len(shown), hidden), (10, 155))
+        self.assertIn("155 more", mc.report("92Y", "army", [], shown, {}, hidden))
+        # A short tail stays, and so does a list with no shared duties at all.
+        self.assertEqual(len(mc.closest(c("some_duties", 5) + c("crosswalk", 5), total=10)[0]), 10)
+        self.assertEqual(len(mc.closest(c("crosswalk", 30), total=30)[0]), 30)
+
+    def test_branch_is_not_repeated_when_the_title_names_it(self):
+        text = mc.report("0311", "marine_corps", [{"branch": "marine_corps", "code": "0311",
+                         "title": "Rifleman (Marine Corps - Enlisted)", "active": True}], [], {})
+        self.assertNotIn("(marine corps)", text)
+
     def test_bad_key_says_what_to_do(self):
         def open_(req, timeout=0):
             raise urllib.error.HTTPError(req.full_url, 401, "Unauthorized", {}, io.BytesIO(b"{}"))

@@ -26,6 +26,7 @@ Two sources:
              job titles employers use for each one). Never overwrites a file.
   --json     print the result as JSON
   --limit N  occupations to show (default 40)
+  --all      with the web service: also show the occupations listed without shared duties
 
 O*NET occupation titles ("First-Line Supervisors of ...") are not the titles employers post. With the
 web service, --pick fetches each occupation's "also called" titles, which are. With --file there are
@@ -86,8 +87,8 @@ def _get(path, params, key, opener=urllib.request.urlopen):
             if e.code == 429 and attempt < 2:
                 time.sleep(0.5 * (attempt + 1))
                 continue
-            if e.code == 401:
-                raise CrosswalkError("O*NET Web Services refused the key in ONET_API_KEY (401). Keys for "
+            if e.code in (401, 403):
+                raise CrosswalkError(f"O*NET Web Services refused the key in ONET_API_KEY ({e.code}). Keys for "
                                      "version 2.0 are issued at https://services.onetcenter.org/.")
             if e.code == 422:
                 try:
@@ -101,12 +102,15 @@ def _get(path, params, key, opener=urllib.request.urlopen):
     raise CrosswalkError("O*NET Web Services is busy (429). Try again in a minute.")
 
 
-def from_api(code, branch, key, limit=40, opener=urllib.request.urlopen):
-    """(military matches, occupations) for one code from the web service."""
+def from_api(code, branch, key, limit=40, opener=urllib.request.urlopen, meta=None):
+    """(military matches, occupations) for one code from the web service. meta, if given, receives
+    the service's total count of occupations."""
     data = _get("/veterans/military", {"keyword": code, "branch": branch, "start": 1, "end": max(limit, 20)},
                 key, opener)
     military = [{"branch": m.get("branch", ""), "code": m.get("code", ""), "title": m.get("title", ""),
                  "active": m.get("active", True)} for m in data.get("military_match") or []]
+    if meta is not None:
+        meta["total"] = data.get("total") or 0
     careers = []
     for c in data.get("career") or []:
         if not c.get("code") or not c.get("title"):
@@ -288,6 +292,18 @@ def ranked(careers, limit):
     return [c for _, c in indexed][:limit]
 
 
+def closest(careers, total=0, keep=10):
+    """(occupations to show, how many were left out). The web service lists every occupation in the
+    code's broad crosswalk group, alphabetically, after the ones that share duties: over 150 for an Army
+    supply specialist, animal breeders among them. When some occupations share duties and the rest run
+    past `keep`, only the ones that share duties are shown."""
+    shared = [c for c in careers if c["match"] in ("most_duties", "some_duties")]
+    rest = len(careers) - len(shared)
+    if not shared or rest <= keep:
+        return careers, max(0, total - len(careers))
+    return shared, max(total, len(careers)) - len(shared)
+
+
 def title_pattern(title):
     """A case-insensitive pattern for one job title that also catches the employer's variants:
     'Warehouse Supervisor' matches 'Warehouse Supervisor II' and 'Supervisor, Warehouse'."""
@@ -325,12 +341,13 @@ def draft_targets(code, branch, picked, with_titles):
     }
 
 
-def report(code, branch, military, careers, picked_titles=None):
+def report(code, branch, military, careers, picked_titles=None, hidden=0):
     out = []
     if military:
         out.append("Military occupations matched:")
         for m in military:
-            b = f" ({m['branch']})" if m["branch"] and m["branch"] not in m["title"].lower() else ""
+            name = m["branch"].replace("_", " ")
+            b = f" ({name})" if name and name not in m["title"].lower() else ""
             out.append(f"  {m['code']}  {m['title']}{b}" + ("" if m["active"] else "  [no longer an active code]"))
         if len({(m["branch"], m["title"]) for m in military}) > 1 and branch == "all":
             out.append("  More than one occupation uses this code. Pass --branch to keep one service's.")
@@ -352,6 +369,8 @@ def report(code, branch, military, careers, picked_titles=None):
         out.append(f"  {i:>2}. {c['title']}  [{c['code']}]  ({'; '.join(notes)})")
         for t in (picked_titles or {}).get(c["code"], [])[:8]:
             out.append(f"        posted as: {t}")
+    if hidden:
+        out.append(f"  {hidden} more are listed in the crosswalk without shared duties; --all shows them.")
     out.append("")
     out.append("Next: go through the list with the candidate, then --pick the numbers they choose "
                "(add --targets FILE for a draft target-roles file).")
@@ -383,6 +402,8 @@ def main(argv=None):
     ap.add_argument("--pick", help="numbers from the list, comma-separated")
     ap.add_argument("--targets", help="write a draft target-roles file from the picked occupations")
     ap.add_argument("--limit", type=int, default=40)
+    ap.add_argument("--all", action="store_true",
+                    help="with the web service: also show occupations listed without shared duties")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
@@ -392,12 +413,13 @@ def main(argv=None):
         if args.targets and os.path.exists(args.targets):
             raise CrosswalkError(f"{args.targets} exists and is not overwritten. Choose another name.")
         key = os.environ.get("ONET_API_KEY", "").strip()
+        meta, hidden = {}, 0
         if args.file:
             military, careers, cols = from_file(args.file, args.code, args.branch)
             if args.columns:
                 print("Columns recognized: " + ", ".join(f"{k} = \"{v}\"" for k, v in cols.items()), file=sys.stderr)
         elif key:
-            military, careers = from_api(args.code, args.branch, key, args.limit)
+            military, careers = from_api(args.code, args.branch, key, args.limit, meta=meta)
         else:
             raise CrosswalkError(
                 "No source. Either set ONET_API_KEY to your own O*NET Web Services key (free; register at "
@@ -405,6 +427,8 @@ def main(argv=None):
                 "military crosswalk CSV from https://www.onetcenter.org/crosswalks.html. Without either, "
                 "the same search is at https://www.mynextmove.org/vets/ in a browser.")
         careers = ranked(careers, args.limit)
+        if not args.file and not args.all:
+            careers, hidden = closest(careers, meta.get("total", 0))
         picks = parse_picks(args.pick, len(careers)) if args.pick else []
         picked = [careers[i - 1] for i in picks]
         titles = {}
@@ -418,10 +442,10 @@ def main(argv=None):
                 f.write("\n")
         if args.json:
             print(json.dumps({"code": args.code.upper(), "branch": args.branch, "military": military,
-                              "occupations": careers, "picked": picked, "posted_titles": titles,
+                              "occupations": careers, "not_shown": hidden, "picked": picked, "posted_titles": titles,
                               "draft_targets": draft, "attribution": ATTRIBUTION}, indent=2))
         else:
-            print(report(args.code, args.branch, military, careers, titles))
+            print(report(args.code, args.branch, military, careers, titles, hidden))
             if args.targets:
                 print(f"\nDraft written to {args.targets}. It is a draft: read it with the candidate before it "
                       "becomes jobs/target-roles.json.")
