@@ -85,7 +85,6 @@ class Repo(unittest.TestCase):
         self.assertEqual(r["linkedin-search"]["due"], "2026-11-30")
         self.assertEqual(r["resume-interview"]["state"], "overdue")
         self.assertEqual(r["profile-check"]["state"], "never run")
-        self.assertNotIn("mobius-search", r)  # off by default
 
     def test_new_user_is_not_flooded(self):
         self.set_up_on("2026-11-25")
@@ -98,13 +97,11 @@ class Repo(unittest.TestCase):
         write(self.root, "network/sweep-for-a-friend.md", "**Next due:** Friday, Dec 4\n")
         with open(os.path.join(self.root, "cadence.local.json"), "w") as f:
             json.dump({"tasks": [
-                {"id": "mobius-search", "enabled": True},
                 {"id": "profile-check", "enabled": False},
                 {"id": "friend", "title": "Sweep for a friend", "every": 7, "weekday": "Friday",
                  "evidence": [{"next_due": "network/sweep-for-a-friend.md"}]},
             ]}, f)
         r = self.rows()
-        self.assertIn("mobius-search", r)
         self.assertNotIn("profile-check", r)
         self.assertEqual(r["friend"]["due"], "2026-12-04")
         self.assertEqual(r["friend"]["state"], "due soon")

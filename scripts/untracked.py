@@ -8,7 +8,7 @@ Usage:
       [--tracker jobs/Similar-Job-Postings.md] [--max-age 60] [--json out.json]
 
 Inputs are any mix of sweep-boards.py output (a list of postings), a sweep snapshot (a dict with "jobs"),
-mobius-search.py output, workday-search.py output, or careers-watch.py output. A posting counts as tracked
+workday-search.py output, or careers-watch.py output. A posting counts as tracked
 when its link appears in pipeline.csv or the tracker, or when pipeline.csv already has a row with the same
 company and title (any stage, screened_out included). Everything else is listed, newest first, with the
 quick screens applied as labels rather than drops, so the round still logs each screen-out:

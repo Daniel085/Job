@@ -29,7 +29,6 @@ Without it, the sweep is simply one more item the session reminder lists on Mond
 | Follow-up review | Weekly, Monday | "Review email and LinkedIn for follow-ups" | desktop app (browser), email connector |
 | LinkedIn tracker and standing searches | Every two weeks, Monday | "Check LinkedIn" | desktop app's browser, signed in to LinkedIn |
 | Discovery re-run from the seed patterns | Every three weeks, Monday | "Run the discovery search again" | any session |
-| MobiusEngine pull (off by default) | Weekly, Monday | `python3 -I scripts/mobius-search.py jobs/mobius-latest.json` | the Treg sandbox; see the README |
 | Funnel review | Monthly | `python3 -I scripts/funnel.py --html jobs/funnel.html` | `jobs/pipeline.csv` |
 | Gap study | Monthly | "Run the gap study" | a tracker with fit analyses |
 | Resume interview | Monthly | "Interview me about [role]" | any session |
@@ -41,7 +40,7 @@ To see the whole table with last-run and due dates at any time:
 python3 -I scripts/due.py
 ```
 
-The weekly round starts from `scripts/untracked.py` (every posting the sources found that the tracker does not have yet, with no date window) and covers the sweep's finds (`jobs/sweep-latest.json`), the watched careers pages (`scripts/careers-watch.py`), the hiring signals, and any LinkedIn or MobiusEngine results, scored against `Profile.md` and recorded in the tracker under a dated heading. That dated heading is what tells `due.py` the round ran.
+The weekly round starts from `scripts/untracked.py` (every posting the sources found that the tracker does not have yet, with no date window) and covers the sweep's finds (`jobs/sweep-latest.json`), the watched careers pages (`scripts/careers-watch.py`), the hiring signals, and any LinkedIn results, scored against `Profile.md` and recorded in the tracker under a dated heading. That dated heading is what tells `due.py` the round ran.
 
 ## What always waits for you
 
@@ -51,7 +50,7 @@ The schedule never sends, applies, posts, or spends anything. These stay yours h
 - Every application: Claude fills the form up to Submit; you upload files, answer disclosures, and submit.
 - Every claim in a resume or letter: approved in the claims review before a PDF is rendered.
 - Every change to `Profile.md`: shown to you first.
-- Anything with a cost, such as adding funds to MobiusEngine.
+- Anything with a cost, such as a LinkedIn InMail credit.
 
 ## Changing the schedule
 
@@ -62,7 +61,6 @@ Do not edit `cadence.json` for personal changes; it is the shared default and la
   "tasks": [
     {"id": "board-sweep", "weekday": "Friday"},
     {"id": "linkedin-search", "every": 7},
-    {"id": "mobius-search", "enabled": true},
     {"id": "profile-check", "enabled": false},
     {
       "id": "friend-sweep",

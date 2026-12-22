@@ -8,7 +8,7 @@ LinkedIn Premium Career lists about twenty features. This page sorts them into t
 
 | Premium feature | What this repository already has |
 |---|---|
-| Top applicant jobs, AI job match | Fit scores from `Profile.md`, the 75 bar, board sweeps (`sweep-boards.py`, `workday-search.py`, `mobius-search.py`), and the standing LinkedIn searches in `templates/seed-jobs-template.md` |
+| Top applicant jobs, AI job match | Fit scores from `Profile.md`, the 75 bar, board sweeps (`sweep-boards.py`, `workday-search.py`), and the standing LinkedIn searches in `templates/seed-jobs-template.md` |
 | AI-powered job insights (tips on a posting) | Fit analyses with named gaps; tailored packages; `form-questions.py` drafts form answers |
 | Refine your messages | Drafts in your voice, checked by `lint-style.sh` and `lint-claims.sh`; nothing is sent without your approval |
 | Network introductions, who's hiring | The `network-leads` skill; `contact-companies.py` across your connections export |
@@ -34,7 +34,7 @@ Collecting LinkedIn data automatically is against LinkedIn's terms. This reposit
 
 ## How to use them
 
-Each script runs from the repository root with `python3 -I` and needs no installs. The four insight scripts read files only; the searches (`sweep-boards.py`, `workday-search.py`, `contact-companies.py`, `mobius-search.py`, `careers-watch.py`, `check-boards.py`) use the network. Try every one on the fictional data first; the commands are in `examples/README.md`.
+Each script runs from the repository root with `python3 -I` and needs no installs. The four insight scripts read files only; the searches (`sweep-boards.py`, `workday-search.py`, `contact-companies.py`, `careers-watch.py`, `check-boards.py`) use the network. Try every one on the fictional data first; the commands are in `examples/README.md`.
 
 When each of these is due is kept in `cadence.json` and reported at the start of every session; see `docs/Running-It.md`. This section explains what each step is for.
 

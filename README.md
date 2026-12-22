@@ -39,7 +39,6 @@ This repository is the public template. Your search lives in your own **private*
 - Looks for the titles you set once in `jobs/target-roles.json`. Every search script reads that file, and none of them assumes a role: with no file, they stop and say so.
 - Sweeps company job boards directly through the public APIs of seven hiring systems: Greenhouse, Ashby, Lever, Workable, SmartRecruiters, Recruitee, and Rippling. The default list names about 320 companies, mostly software companies; about 190 of them answered in December 2026.
 - Checks a short watchlist of careers pages that no board API covers, and searches large employers' Workday sites by title.
-- Optionally pulls a weekly feed of postings from Workday, iCIMS, and about 30 other systems through MobiusEngine Jobs Data, run in a Docker sandbox.
 - Reads LinkedIn's saved jobs and standing searches, the a16z speedrun list, and aggregator boards like JobAiro.
 - Takes roles shared by friends and family on a more generous bar.
 
@@ -156,8 +155,6 @@ Three principles run through everything:
 | **Your resume and LinkedIn text** | Building `Profile.md` | PDF or HTML resume; the LinkedIn text copied from your profile page. |
 | **Two or three seed postings** | The first discovery pass | Roles that represent what you want. |
 | A LinkedIn account | LinkedIn skills, outreach | Signed in once in the desktop app's browser. |
-| Docker (optional) | MobiusEngine feed | Runs the Treg CLI in a sandbox. Colima works on macOS. |
-| A MobiusEngine Jobs key (optional) | MobiusEngine feed | Free credit covers about ten weekly pulls; you add funds only if you choose. |
 | Gmail connector (optional) | Inbox reviews | Connected in Claude; read-only use unless you approve a send. |
 
 ---
@@ -198,14 +195,6 @@ After Path 2, in the Claude desktop app:
 1. **Sign in to LinkedIn** in the app's browser pane once. The skills reuse the session and never sign in for you.
 2. **Connect Gmail** if you want inbox reviews.
 3. **Create `applications/application-profile.json`** from `templates/application-profile-template.json`: contact details, work history with LinkedIn's month dates, and standard answers. Every form-filling skill reads it.
-4. **Optional: the MobiusEngine feed.** Build the sandbox, sign in to Treg, and connect your key inside it:
-   ```bash
-   docker build -t treg-sandbox:0.30.0 scripts/treg-sandbox
-   ```
-   ```bash
-   docker run --rm -it --name treg-sandbox -v treg-sandbox-home:/home/treg treg-sandbox:0.30.0 bash
-   ```
-   Inside the container, run `treg login`, then `treg connections connect --provider mobiusengine-jobs` and paste the key when asked. The key never touches the repository. The weekly reminder for this feed is off until you add `{"id": "mobius-search", "enabled": true}` to `cadence.local.json` (`docs/Running-It.md`).
 
 ### Already running an older copy?
 
@@ -253,7 +242,7 @@ Claude changes `Profile.md` only after showing you the exact edit and getting a 
 | `titles` | Titles to keep. Plain words work (`"senior accountant"`); regular expressions do too |
 | `exclude` | Titles to drop, such as `"intern"` |
 | `seniority` | Optional. An extra match required where whole career sites are read: your contacts' companies and Workday |
-| `queries` | What to type into a search box, for Workday and MobiusEngine |
+| `queries` | What to type into a search box, for Workday |
 | `preset` | Optional. A built-in set to start from: `pm` (product management) or `gtm` (sales, revenue, growth, and partnerships leadership) |
 
 For a one-off search in another direction, pass `--titles` or `--preset` to a script instead; those runs keep their snapshots in a separate folder. If you change direction for good, also edit the company lists in `scripts/sweep-boards.py`. They lean toward software companies, so a search in healthcare, education, or manufacturing will depend more on Workday, LinkedIn, and your own additions.
@@ -266,7 +255,6 @@ For a one-off search in another direction, pass `--titles` or `--preset` to a sc
 | Watched careers pages | The page's own HTML | 10 to 20 companies with no board API, listed in `jobs/watchlist.txt` | `scripts/careers-watch.py` |
 | Workday career sites | Each site's own search | Large employers you name | `scripts/workday-search.py` |
 | Your contacts' companies | LinkedIn's connections export, then public board APIs | Greenhouse, Ashby, and Lever boards at companies where you know someone | `scripts/contact-companies.py` |
-| MobiusEngine Jobs Data | Paid API through Treg, in Docker | Workday, iCIMS, SmartRecruiters, Recruitee, and about 30 more | `scripts/mobius-search.py` |
 | a16z speedrun | Its public job list | Portfolio startups | read through a fetch tool |
 | LinkedIn | Your saved jobs and standing searches, read in the browser | Anything posted there | `linkedin-search` skill |
 | JobAiro | Browser search only (its terms forbid scraping) | About 540,000 ATS postings | by hand; new companies go into the sweep list |
@@ -379,7 +367,7 @@ There is also a pass for phrasing that reads as machine-written: "the shape of,"
 
 ## Command reference
 
-Run scripts from the repository root. Scripts that use Chrome, Docker, or the network need the Claude Code Bash sandbox turned off.
+Run scripts from the repository root. Scripts that use Chrome or the network need the Claude Code Bash sandbox turned off.
 
 | Command | What it does |
 |---|---|
@@ -392,7 +380,6 @@ Run scripts from the repository root. Scripts that use Chrome, Docker, or the ne
 | `python3 -I scripts/check-boards.py [--add system:name]` | Where the sweep's dead board names went |
 | `python3 -I scripts/contact-companies.py Connections.csv out.json` | Job boards at the companies your LinkedIn connections work at, with the roles there that match yours |
 | `python3 -I scripts/workday-search.py tenant:wdN:site ...` | Title search on large employers' Workday career sites (`--query` for another title) |
-| `python3 -I scripts/mobius-search.py out.json` | Weekly MobiusEngine pull: your target roles, US, remote, last 7 days (`--days`, `--max-jobs`, `--count-only`) |
 | `python3 -I scripts/linkedin-reconcile.py ids.txt` | Which LinkedIn job ids are already in the tracker |
 | `python3 -I scripts/hiring-signals.py [--company slug] [--csv out.csv]` | New, reposted, and closed postings per company between the last two sweep snapshots |
 | `python3 -I scripts/pay-bands.py [--slice name=regex] [--figure N]` | Posted base bands by level, remote rule, and slice, with quartiles |
@@ -455,8 +442,6 @@ scripts/
   check-boards.py            finds boards that have moved to another hiring system
   contact-companies.py       boards at your connections' companies
   workday-search.py          Workday career-site title search
-  mobius-search.py           MobiusEngine weekly pull
-  treg-sandbox/              Dockerfile for the Treg CLI sandbox
   linkedin-reconcile.py      LinkedIn ids against the tracker
   jobdata.py                 shared parsing for the four insight scripts below
   hiring-signals.py          new, reposted, and closed postings between sweeps
@@ -487,7 +472,7 @@ docs/                        method and workflow guides
 
 ## Privacy and safety
 
-**Private by design.** Your copy holds contact details, pay expectations, the companies you are talking to, and the names of real people. Keep it private. `network/`, `outreach/`, and `interviews/` name real people; `setup/inputs/` is git-ignored. MobiusEngine data is licensed for personal use only and stays out of any public repository.
+**Private by design.** Your copy holds contact details, pay expectations, the companies you are talking to, and the names of real people. Keep it private. `network/`, `outreach/`, and `interviews/` name real people; `setup/inputs/` is git-ignored.
 
 **What Claude will not do here:**
 - send a message, accept an invitation, apply, post, or spend an InMail credit without your approval of the final text;
@@ -496,8 +481,6 @@ docs/                        method and workflow guides
 - solve a CAPTCHA;
 - add anything to `Profile.md` you have not confirmed;
 - script a site whose terms forbid it (JobAiro is searched by hand for this reason).
-
-**Third-party tools are contained.** The Treg CLI, which the MobiusEngine feed requires, runs inside a Docker container with no access to your files, telemetry off, and without the skill and MCP server its installer would otherwise add to every coding agent on the machine.
 
 ---
 
@@ -511,8 +494,6 @@ docs/                        method and workflow guides
 | `ModuleNotFoundError: requests` | Not a problem; current scripts fall back to the standard library. Pull the latest scripts. |
 | Render button refused in the review page | A claim is still pending, a rejected claim's text is still in a document, or a resume check is undecided. |
 | Resume renders at three pages | Tighten the longest bullets; the build script refuses anything but two. |
-| `treg: ... rejected that token (HTTP 503)` | MobiusEngine's API is down, not a bad key. Its error gives the expected recovery time; reconnect afterwards. |
-| `treg: command not found` | You are on your Mac, not in the sandbox. Run Treg commands in the container's shell. |
 | LinkedIn pages come back empty | Sign in once in the desktop app's browser pane; the skills reuse that session. |
 | A Greenhouse form field reverts after filling | The form ignores programmatic input; the skill falls back to typing it. Note the field in the skill file. |
 | The same posting keeps being re-scored | It is missing from the below-threshold table. Add the row. |

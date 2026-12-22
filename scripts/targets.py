@@ -8,7 +8,7 @@ writes it during setup and whenever you change direction):
   exclude    titles to drop, same form; optional
   seniority  same form; optional. contact-companies.py and workday-search.py, which read whole career
              sites, also require a match here; the board sweep does not
-  queries    plain titles to type into a search box, for mobius-search.py and workday-search.py
+  queries    plain titles to type into a search box, for workday-search.py
 
 Matching ignores case. There is no default role: with no targets file and no flags a search stops and
 says so, rather than quietly looking for somebody else's job. Standard library only.

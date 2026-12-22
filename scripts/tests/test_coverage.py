@@ -38,7 +38,7 @@ class Untracked(unittest.TestCase):
             {"company": self.row["company"], "title": "Another title", "url": self.row["link"] + "?utm=x",
              "date": "2026-12-10", "location": "Remote", "remote": True, "comp": "", "source": "greenhouse"},
             {"company": self.row["company"] + " Inc.", "title": self.row["role"], "url": "https://elsewhere/1",
-             "date": "2026-12-10", "location": "Remote", "remote": True, "comp": "", "source": "mobius"},
+             "date": "2026-12-10", "location": "Remote", "remote": True, "comp": "", "source": "other"},
             {"company": "OldCo", "title": "Senior PM", "url": "https://x/old", "date": "2026-08-01",
              "location": "Remote", "remote": True, "comp": "", "source": "lever"},
             {"company": "OfficeCo", "title": "Senior PM", "url": "https://x/office", "date": "2026-12-11",

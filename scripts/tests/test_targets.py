@@ -135,7 +135,7 @@ class Searches(Base):
             os.makedirs(os.path.dirname(os.path.join(self.root, rel)), exist_ok=True)
             open(os.path.join(self.root, rel), "w").close()
         for cmd in (["sweep-boards.py", "o.json"], ["careers-watch.py"], ["workday-search.py", "a:b:c"],
-                    ["contact-companies.py", "Connections.csv", "o.json"], ["mobius-search.py", "o.json"]):
+                    ["contact-companies.py", "Connections.csv", "o.json"]):
             r = subprocess.run([sys.executable, "-I", os.path.join("scripts", cmd[0])] + cmd[1:],
                                capture_output=True, text=True, cwd=self.root)
             self.assertNotEqual(r.returncode, 0, cmd)

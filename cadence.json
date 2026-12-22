@@ -76,22 +76,6 @@
       ]
     },
     {
-      "id": "mobius-search",
-      "title": "MobiusEngine pull (Workday, iCIMS, and others)",
-      "every": 7,
-      "weekday": "Monday",
-      "where": "anywhere",
-      "enabled": false,
-      "run": "python3 -I scripts/mobius-search.py jobs/mobius-latest.json",
-      "why": "Covers the applicant systems the board sweep cannot read. Off until you set up the Treg sandbox; turn it on in cadence.local.json.",
-      "evidence": [
-        {
-          "headings": "jobs/Similar-Job-Postings.md",
-          "match": "mobius"
-        }
-      ]
-    },
-    {
       "id": "funnel",
       "title": "Funnel review",
       "every": 30,
