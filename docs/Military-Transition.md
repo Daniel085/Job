@@ -29,7 +29,7 @@ With no documents at all, the profile is built from the interview, and the evide
 3. **Translate, then confirm.** Every acronym and term goes into the profile's terms table with its plain equivalent. A translation Claude proposes is a draft until the candidate approves it, because a wrong one is a false claim: a battalion is not a "department," and an inspection by a higher headquarters is not an external audit.
 4. **Record what must never be written.** The profile has a "Not to be written anywhere" list for operational detail, locations, and anything else the candidate has been told not to discuss. Claude treats it as a hard stop.
 
-There are four finished profiles, all fictional, each with a full application package beside it:
+There are seven finished profiles, all fictional, each with a full application package beside it:
 
 | Profile | Record | The problem it works through |
 |---------|--------|------------------------------|
@@ -37,6 +37,9 @@ There are four finished profiles, all fictional, each with a full application pa
 | `examples/Profile-example-veteran-marines.md` | Marine Corps infantry sergeant, five years | No civilian twin. The target comes from what the assignments were: supervising 12 people and scheduling training for 175 |
 | `examples/Profile-example-veteran-navy.md` | Navy IT petty officer first class, nearly nine years | A job that requires a clearance and a certification; describing work on classified networks without describing the networks |
 | `examples/Profile-example-veteran-air-force.md` | Air Force aircraft maintenance technical sergeant, ten years | The work transfers and the civilian license does not; the license status is stated exactly, everywhere |
+| `examples/Profile-example-veteran-coast-guard.md` | Coast Guard marine science technician first class, nine years | A small service where scope is not headcount: inspections, findings corrected, cases investigated. The candidate enforced the rules and is applying to the side that has to meet them |
+| `examples/Profile-example-veteran-space-force.md` | Space Force technical sergeant, satellite operations, eight years | A service most readers do not know, explained in one clause; a transfer between services written as one record; shift operations in numbers with nothing classified named |
+| `examples/Profile-example-guard.md` | Army National Guard sergeant first class, part-time and still serving, with a civilian payroll job | Two records at once. The management evidence is part-time service and is labelled so; the years are never added together |
 
 ## Supervising, leading, and rating
 
@@ -108,14 +111,28 @@ Each veteran example's checklist shows a score reached this way; `examples/appli
 
 If the separation date is ahead: record it and the terminal leave date in the profile, write the current assignment in the present tense, and say in letters when the candidate is available rather than "available now." Applications are usually worth starting about 90 days before availability; earlier than that, build the profile and the target roles and wait.
 
+## Guard and Reserve
+
+A National Guard or Reserve member usually has two records at once: a civilian job, and part-time service that may carry more responsibility than the job does. A payroll administrator who has never managed anyone at work may supervise six people and write their evaluations one weekend a month.
+
+- The profile leads with the civilian job as "Most Recent Role" and carries the service in "Military Service," marked part-time and, where true, still serving.
+- The resume shows both as separate entries with their own dates. The service entry says it is part-time in plain words in its job line, and a mobilization is shown as its own full-time period. A reader must not be able to take eleven part-time years for eleven full-time ones.
+- Supervising and rating people part-time is still supervising and rating them, and the materials say so with the numbers. When a posting asks for management experience and the only evidence is part-time service, the letter says that once, plainly, and does not apologize for it.
+- Full-time and part-time years are stated separately and never added together. Military leave from the civilian job is shown in that job's line.
+- In scoring, the work and its scale count in full. The years do not convert: only full-time periods count toward a posting's "N years," and the entry shows the arithmetic.
+- Using current service as evidence shows the reader that the candidate is serving. That is said before drafting; a candidate who would rather not show it leaves the evidence out and the score is recalculated.
+- A candidate who is still serving has drill weekends, annual training, and possibly a mobilization ahead. Whether and when to raise that is theirs to decide, and the checklist lists it as a decision. USERRA is the federal law on civilian jobs and military service; this repository names it and gives no legal advice.
+
+`examples/Profile-example-guard.md` and its package show the pattern.
+
 ## What is not built yet
 
 - **Federal jobs.** No USAJOBS search, no federal resume pattern, and no handling of veterans' preference documents. Federal applications follow different rules from the two-page private-sector resume here, and those rules have changed recently; they need to be read from OPM's current guidance before anything is built.
 - **Cleared-job boards and SkillBridge.** Not swept. Employer careers pages with veteran programs can be added to `jobs/watchlist.txt` by hand.
 - **Credential mapping.** The services' COOL sites map occupations to civilian certifications and say what the service will pay for. Not read by any script.
-- **Coast Guard and Space Force.** The skill, the crosswalk, and the checks accept both, but neither has an example, and the terms check knows few of their terms.
-- **A veteran's review.** The four examples were written from general knowledge of each service. Details such as course lengths, who signs which evaluation, and typical promotion timing have not yet been checked by people who served in each.
-- **Guard and Reserve** candidates with a civilian job alongside their service, and **military spouses**, whose search has its own shape (gaps from moves, remote work, licensing across states). Neither has an example.
+- **A veteran's review.** The seven examples were written from general knowledge of each service. Details such as course lengths, who signs which evaluation, and typical promotion timing have not yet been checked by people who served in each.
+- **Reserve components other than the Army National Guard**, and full-time Guard and Reserve jobs (Active Guard Reserve, dual-status technicians), have no example.
+- **Military spouses**, whose search has its own shape (gaps from moves, remote work, licensing across states). No example and no rules yet.
 
 ## Attribution
 

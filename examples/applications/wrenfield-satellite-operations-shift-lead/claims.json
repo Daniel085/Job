@@ -1,0 +1,159 @@
+{
+  "role": "Wrenfield",
+  "pdf_prefix": "Quinn-Halvorsen",
+  "posting": "examples/jobs/descriptions/Wrenfield-Imaging-Satellite-Operations-Shift-Lead.md",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Plain-words job title: \"Satellite Operations Shift Lead\"",
+      "why": "A translation of the official title, Crew Chief, proposed by Claude and listed in Profile.md's assignments table. The official title stays beside it once. The award is translated the same way: Crew Chief of the Year is written \"Shift lead of the year.\" Confirm this is what you would call the job to a civilian manager, and that the award may be renamed.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Satellite Operations Shift Lead (Crew Chief)"
+        },
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Shift lead of the year for a 110-person unit, 2024"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c2",
+      "label": "\"Led\" a crew and \"supervised six\": raised from \"helped run the night crew\"",
+      "why": "Your own notes said \"helped run the night crew.\" The 2025 evaluation says \"As Crew Chief, supervised six operators and directed 7,000 satellite contacts with zero crew errors,\" so the weaker wording understates the record. The verbs were raised to meet the evaluation. \"Led\" is used for the crew of eight, because the crew commander was accountable for the shift; \"supervised\" is used only for the six operators, and \"wrote the annual evaluation\" only for the four you rated. Confirm all three.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Led one of five rotating crews in a 24-hour satellite operations center"
+        },
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Supervised six satellite operators at six consoles on rotating 12-hour shifts, days and nights; wrote the annual evaluation for four of them"
+        },
+        {
+          "file": "cover-letter-wrenfield-satellite-operations-shift-lead.md",
+          "text": "I led one of five rotating crews in a 24-hour operations center and supervised six satellite operators"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c3",
+      "label": "The Space Force explained in one clause",
+      "why": "Most civilian readers do not know the service, so it is explained once in the resume and once in the letter, in the words of Profile.md's terms table, and then left alone. The clause is a public fact about the service, not about you. Confirm you are comfortable with it; other organizations also operate government satellites, and the clause does not say otherwise.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "the branch of the armed forces that operates military satellites"
+        },
+        {
+          "file": "cover-letter-wrenfield-satellite-operations-shift-lead.md",
+          "text": "the branch of the armed forces that operates military satellites"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c4",
+      "label": "The Air Force and Space Force years as one record of \"the same work\"",
+      "why": "Profile.md says you transferred in February 2021 with the same job, the same consoles, and the same crew. The materials say so once each and count the eight years together. Confirm nothing about the work changed at the transfer that a reader should know.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "three before that in the U.S. Air Force doing the same work"
+        },
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Transferred to the Space Force in 2021, when the new service took over this work: same job, same operations center."
+        },
+        {
+          "file": "cover-letter-wrenfield-satellite-operations-shift-lead.md",
+          "text": "the first three in the Air Force doing the same work"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c5",
+      "label": "The posting's words \"by written procedure\" and \"escalated\" for working anomalies to the checklist",
+      "why": "The posting says \"respond to satellite and ground-station anomalies by procedure, and escalate to the on-call engineer.\" Profile.md says you worked 190 anomalies to the written checklists and called the on-call engineer and the crew commander on 31. The terms table gives \"written procedure\" for a checklist. Confirm the posting's words describe what you did, and that \"ground-equipment\" is the right plain word for what was on your side.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Responded to 190 satellite and ground-equipment anomalies by written procedure, and escalated 31 that the procedures did not cover to the on-call engineer"
+        },
+        {
+          "file": "cover-letter-wrenfield-satellite-operations-shift-lead.md",
+          "text": "We responded to 190 satellite and ground-equipment anomalies by written procedure, and I escalated the 31 that the procedures didn't cover to the on-call engineer"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c6",
+      "label": "\"Certified\" for combat mission ready",
+      "why": "A translation. Profile.md's terms table gives \"certified to work a console without supervision\" for the unit's qualification, and the posting asks for experience training and certifying operators. A civilian reader may take \"certified\" to mean an outside credential. Confirm the wording, and that \"console certification\" does not suggest one.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Trained nine new operators on shift until each was certified on a console"
+        },
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Trained 23 new operators from arrival to console certification"
+        },
+        {
+          "file": "cover-letter-wrenfield-satellite-operations-shift-lead.md",
+          "text": "I trained 23 new operators to console certification and gave 140 evaluations"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c7",
+      "label": "The counts of contacts: \"about 25 a shift, about 7,000\"",
+      "why": "Profile.md says these counts are among the ones you confirmed with the unit's security manager before separating, and that none was lost to crew error. Nothing is said about contacts lost to equipment or weather, which the profile forbids. Confirm once more that the per-shift count may be written, since Wrenfield's posting gives its own and a reader will compare them.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Directed about 25 scheduled satellite contacts a shift, about 7,000 over 26 months, with none lost to crew error"
+        },
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "Directed about 7,000 satellite contacts with none lost to crew error"
+        },
+        {
+          "file": "cover-letter-wrenfield-satellite-operations-shift-lead.md",
+          "text": "My crew ran about 25 scheduled satellite contacts a shift, about 7,000 in all, and lost none to crew error"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c8",
+      "label": "The sentences that say the systems were classified",
+      "why": "New wording, written so that a commercial reader knows why no satellite, orbit, or software is named. The posting prefers low Earth orbit experience; the letter says you cannot say what orbits the satellites fly, so that preference is neither claimed nor denied. Confirm you are allowed to say this much, and that you want it said in the resume as well as the letter.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-wrenfield-satellite-operations-shift-lead.html",
+          "text": "The satellites and ground systems were classified and are not named here."
+        },
+        {
+          "file": "cover-letter-wrenfield-satellite-operations-shift-lead.md",
+          "text": "The systems I worked on were classified, so I can't name them or say what orbits they fly, here or in an interview."
+        }
+      ],
+      "history": []
+    }
+  ]
+}

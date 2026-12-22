@@ -2,7 +2,7 @@
 
 *Last Updated: [Current Date]*
 
-<!-- This is the single source of truth for all job evaluations and application materials. See /examples/Profile-example.md (a product manager), /examples/Profile-example-accounting.md (an accountant), and the four /examples/Profile-example-veteran*.md files (Army supply, Marine Corps infantry, Navy IT, Air Force aircraft maintenance) for complete references. Rename or drop sections that do not fit your field. -->
+<!-- This is the single source of truth for all job evaluations and application materials. See /examples/Profile-example.md (a product manager), /examples/Profile-example-accounting.md (an accountant), and the /examples/Profile-example-veteran* and /examples/Profile-example-guard.md files (Army supply, Marine Corps infantry, Navy IT, Air Force aircraft maintenance) for complete references. Rename or drop sections that do not fit your field. -->
 
 ---
 
@@ -61,6 +61,7 @@
 
 - **Branch and component:** [U.S. Army, active duty / Army National Guard / Navy Reserve ...]
 - **Dates of service:** [Month Year - Month Year, or "separating Month Year; terminal leave from Month Year"]
+- **Full-time or part-time:** [full-time / part-time (one weekend a month and two to three weeks a year), still serving] <!-- Guard and Reserve: list each mobilization or other full-time order with its dates. See /examples/Profile-example-guard.md. -->
 - **Final rank and pay grade:** [Staff Sergeant, E-6]
 - **Occupation:** [code and official title, e.g., "92Y, Unit Supply Specialist"], [years held]. Secondary: [code and title, if any]
 - **Character of service:** [Honorable] <!-- For forms that ask. Never record separation or reentry codes, or the narrative reason. -->

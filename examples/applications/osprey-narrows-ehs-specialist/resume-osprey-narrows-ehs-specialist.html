@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rowan Pierce - Resume</title>
+  <!-- Fictional example candidate. Every company and figure here is invented. -->
+  <style>
+    /* Same larger type as the accounting example: nine years in three assignments fills two pages at this
+       size. Every Coast Guard term is in plain words; the official duty title follows the first job title
+       once. Scope is counted in inspections, facilities, and findings corrected, not in headcount. */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @page {
+      size: letter;
+      margin: 0.5in 0.6in;
+    }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+      section.experience {
+        page-break-inside: auto;
+      }
+      .job {
+        page-break-inside: avoid;
+      }
+      .two-col {
+        page-break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+      h2 {
+        page-break-after: avoid;
+      }
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #2d3748;
+      background: #fff;
+      padding: 0.5in 0.6in;
+      max-width: 8.5in;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3182ce;
+      margin-bottom: 10px;
+    }
+    h1 {
+      /* Small caps look capitalized but keep the name's own case in the text layer; uppercase
+         text makes parsers guess ("O'rorke"). Write the name in normal case below. */
+      font-variant-caps: all-small-caps;
+      font-size: 32px;
+      font-weight: 600;
+      color: #1a365d;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .contact-info {
+      color: #4a5568;
+      font-size: 14px;
+    }
+    .contact-info a {
+      color: #3182ce;
+      text-decoration: none;
+    }
+    .contact-info span {
+      margin: 0 6px;
+      color: #a0aec0;
+    }
+    .contact-info.portfolio {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    section {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #3182ce;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .summary {
+      color: #4a5568;
+      line-height: 1.4;
+    }
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .job {
+      margin-bottom: 14px;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+    .job-title {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14.5px;
+    }
+    .job-date {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .job-company {
+      color: #4a5568;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .job-location {
+      color: #a0aec0;
+      font-size: 12.5px;
+    }
+    .job-desc {
+      color: #4a5568;
+      font-style: italic;
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    ul {
+      margin-left: 4px;
+      color: #4a5568;
+      list-style: none;
+    }
+    /* The bullet is generated content, not a list marker, so it lands in the PDF's text layer.
+       ATS parsers split on it; with list markers they can run a job's bullets into one paragraph. */
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+    }
+    li::before {
+      content: "\2022\00a0";
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .edu-school {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14px;
+    }
+    .edu-degree {
+      color: #4a5568;
+      font-size: 13px;
+    }
+    .edu-details {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .cert-item {
+      color: #4a5568;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    li, p, .cert-item {
+      text-wrap: pretty;
+    }
+    .contact-info a {
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rowan Pierce</h1>
+    <div class="contact-info">
+      555-010-0158 <span>|</span>
+      <a href="mailto:rowan.pierce@example.com">rowan.pierce@example.com</a> <span>|</span>
+      <a href="https://linkedin.com/in/rowan-pierce-example">linkedin.com/in/rowan-pierce-example</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">Environmental and safety compliance inspector with seven years enforcing federal pollution and port safety regulations in the U.S. Coast Guard. For the last three years and three months, led 212 inspections at 96 regulated waterfront facilities in the Houston area, most of them bulk liquid, chemical, and container terminals, and supervised three inspectors. Wrote 388 deficiencies and confirmed 361 corrected within 30 days. Earlier, investigated 187 pollution reports and represented the Coast Guard on site at 31 spill cleanups.</p>
+  </section>
+
+  <section class="experience">
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Environmental and Safety Compliance Inspector (Lead Facility Inspector)</span>
+        <span class="job-date">Jul 2022 – Oct 2025</span>
+      </div>
+      <div class="job-company">U.S. Coast Guard <span class="job-location">• Houston, TX</span></div>
+      <p class="job-desc">Lead inspector in an office of 11 that inspected the waterfront facilities of a major port for the Coast Guard. Wrote deficiencies and recommended enforcement; penalties were decided by others.</p>
+      <ul>
+        <li>Led 212 inspections at 96 regulated waterfront facilities under the federal waterfront facility regulations (33 CFR 126 and 154)</li>
+        <li>Wrote 388 deficiencies and confirmed corrective actions for 361 by re-inspection within 30 days; recommended written enforcement for the other 27</li>
+        <li>Supervised three inspectors on the container inspection team: daily assignments, training, and written counseling; recommended evaluation marks for each</li>
+        <li>Inspected 1,380 shipping containers of hazardous materials with that team; found 164 with packing, labeling, or paperwork deficiencies and held 41 until corrected</li>
+        <li>Monitored 140 transfers of oil and chemicals between vessels and facilities against each facility's operations manual (33 CFR 156)</li>
+        <li>Reviewed 64 facility response plans and operations manuals for the Coast Guard and returned 22 for correction before recommending approval</li>
+        <li>Wrote a pre-inspection checklist for facility managers; at the 34 facilities that received it, deficiencies per annual inspection fell from 2.4 to 1.3 the next year</li>
+        <li>Trained six new inspectors to qualification; all six passed their oral examinations on the first attempt</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Pollution Investigator and Spill Responder</span>
+        <span class="job-date">Apr 2018 – Jun 2022</span>
+      </div>
+      <div class="job-company">U.S. Coast Guard <span class="job-location">• New Orleans, LA</span></div>
+      <p class="job-desc">One of nine investigators in the pollution response office of a Coast Guard regional office covering a major port.</p>
+      <ul>
+        <li>Investigated 187 reports of oil and chemical pollution, from the scene to the written case, and identified the responsible party in 122</li>
+        <li>Drafted 58 notices of violation, each reviewed and approved by a supervisor before it was issued</li>
+        <li>Represented the Coast Guard on site at 31 spill cleanups, checking the contractor's work, waste handling, and site safety plan each day until sign-off</li>
+        <li>Monitored the nine-day cleanup of a 4,200-gallon diesel spill from a facility pipeline in 2020, done by a 24-person contractor crew</li>
+        <li>Tracked daily costs on six federally funded cleanups totaling $410K against the amount authorized for each; none went over</li>
+        <li>Stood 24-hour duty as the on-call investigator one week in four</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Boat Crew Member</span>
+        <span class="job-date">Aug 2016 – Apr 2018</span>
+      </div>
+      <div class="job-company">U.S. Coast Guard <span class="job-location">• Texas Gulf Coast</span></div>
+      <ul>
+        <li>Crewed a 45-foot rescue boat on 94 search and rescue and law enforcement cases</li>
+        <li>Stood the radio and telephone watch for a 40-person boat station about one day in four</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Regulations and Tools</h2>
+    <div class="cert-item">• <strong>Regulations enforced as an inspector:</strong> 33 CFR 126, 154, and 156 (waterfront facilities and transfers); 49 CFR 171 to 180 (hazardous materials in transport); 40 CFR 300 (National Contingency Plan); federal oil pollution rules</div>
+    <div class="cert-item">• <strong>Systems:</strong> the Coast Guard's inspection and case database (daily user, seven years); Excel (pivot tables, trackers); four-gas air monitors and oil and water sampling in the field</div>
+  </section>
+
+  <section>
+    <h2>Training and Recognition</h2>
+    <div class="cert-item">• HAZWOPER: completed the 40-hour HAZWOPER course in 2018 and the 8-hour refresher every year since, most recently in March 2025</div>
+    <div class="cert-item">• Coast Guard Marine Science Technician course, 2018 (ten weeks: pollution investigation, facility inspection, hazardous materials)</div>
+    <div class="cert-item">• Coast Guard qualifications as facility inspector, container inspector, and pollution responder, each earned by supervised work and an oral examination</div>
+    <div class="cert-item">• Incident Command System 300, 2021</div>
+    <div class="cert-item">• Coast Guard Achievement Medal, 2025, for the facility inspection record above; Letter of Commendation, 2021, for pollution response</div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <!-- One line each for school, degree, and details, so ATS parsers read the degree. -->
+    <div class="education-item">
+      <div class="edu-school">University of Houston-Clear Lake</div>
+      <div class="edu-degree">Coursework toward a Bachelor of Science (B.S.), Environmental Science</div>
+      <div class="edu-details">78 credits completed; enrolled part time since 2023</div>
+    </div>
+  </section>
+</body>
+</html>

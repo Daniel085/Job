@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quinn Halvorsen - Resume</title>
+  <!-- Fictional example candidate. Every company and figure here is invented. -->
+  <style>
+    /* Same larger type as the accounting example: eight years in three assignments fills two pages at this
+       size. Every military term is in plain words, the Space Force is explained in one clause, and no satellite,
+       orbit, site, or software is named. The official duty title follows the first job title once. */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @page {
+      size: letter;
+      margin: 0.5in 0.6in;
+    }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+      section.experience {
+        page-break-inside: auto;
+      }
+      .job {
+        page-break-inside: avoid;
+      }
+      .two-col {
+        page-break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+      h2 {
+        page-break-after: avoid;
+      }
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #2d3748;
+      background: #fff;
+      padding: 0.5in 0.6in;
+      max-width: 8.5in;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3182ce;
+      margin-bottom: 10px;
+    }
+    h1 {
+      /* Small caps look capitalized but keep the name's own case in the text layer; uppercase
+         text makes parsers guess ("O'rorke"). Write the name in normal case below. */
+      font-variant-caps: all-small-caps;
+      font-size: 32px;
+      font-weight: 600;
+      color: #1a365d;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .contact-info {
+      color: #4a5568;
+      font-size: 14px;
+    }
+    .contact-info a {
+      color: #3182ce;
+      text-decoration: none;
+    }
+    .contact-info span {
+      margin: 0 6px;
+      color: #a0aec0;
+    }
+    .contact-info.portfolio {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    section {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #3182ce;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .summary {
+      color: #4a5568;
+      line-height: 1.4;
+    }
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .job {
+      margin-bottom: 14px;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+    .job-title {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14.5px;
+    }
+    .job-date {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .job-company {
+      color: #4a5568;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .job-location {
+      color: #a0aec0;
+      font-size: 12.5px;
+    }
+    .job-desc {
+      color: #4a5568;
+      font-style: italic;
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    ul {
+      margin-left: 4px;
+      color: #4a5568;
+      list-style: none;
+    }
+    /* The bullet is generated content, not a list marker, so it lands in the PDF's text layer.
+       ATS parsers split on it; with list markers they can run a job's bullets into one paragraph. */
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+    }
+    li::before {
+      content: "\2022\00a0";
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .edu-school {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14px;
+    }
+    .edu-degree {
+      color: #4a5568;
+      font-size: 13px;
+    }
+    .edu-details {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .cert-item {
+      color: #4a5568;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    li, p, .cert-item {
+      text-wrap: pretty;
+    }
+    .contact-info a {
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quinn Halvorsen</h1>
+    <div class="contact-info">
+      555-010-0142 <span>|</span>
+      <a href="mailto:quinn.halvorsen@example.com">quinn.halvorsen@example.com</a> <span>|</span>
+      <a href="https://linkedin.com/in/quinn-halvorsen-example">linkedin.com/in/quinn-halvorsen-example</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">Satellite operations shift lead with eight years in military satellite operations: five in the U.S. Space Force, the branch of the armed forces that operates military satellites, and three before that in the U.S. Air Force doing the same work. For the last 26 months, led a crew on rotating shifts in a 24-hour operations center, with six satellite operators to supervise. Directed about 7,000 satellite contacts with none lost to crew error. Earlier trained 23 operators to certification.</p>
+  </section>
+
+  <section class="experience">
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Satellite Operations Shift Lead (Crew Chief)</span>
+        <span class="job-date">Sep 2023 – Nov 2025</span>
+      </div>
+      <div class="job-company">U.S. Space Force <span class="job-location">• Colorado</span></div>
+      <p class="job-desc">Led one of five rotating crews in a 24-hour satellite operations center, as a Technical Sergeant. Reported to the shift's duty officer. The satellites and ground systems were classified and are not named here.</p>
+      <ul>
+        <li>Supervised six satellite operators at six consoles on rotating 12-hour shifts, days and nights; wrote the annual evaluation for four of them</li>
+        <li>Directed about 25 scheduled satellite contacts a shift, about 7,000 over 26 months, with none lost to crew error</li>
+        <li>Responded to 190 satellite and ground-equipment anomalies by written procedure, and escalated 31 that the procedures did not cover to the on-call engineer</li>
+        <li>Wrote a one-page shift handover checklist that all five crews adopted; open items missed at handover fell from 14 in six months to 2</li>
+        <li>Trained nine new operators on shift until each was certified on a console; all nine passed the certification evaluation on the first attempt</li>
+        <li>Led the crew through 11 unannounced evaluations by the unit's evaluators in 26 months, all passed with no critical errors</li>
+        <li>Scheduled leave and training for the crew of eight; in 26 months no shift started with an unfilled console</li>
+        <li>Led the crew's changeover to replacement control software in 2024; all eight people recertified in five weeks of the eight allowed</li>
+        <li>Submitted nine changes to the anomaly procedures after anomaly reviews, seven of which the procedures office adopted</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Operator Trainer and Evaluator</span>
+        <span class="job-date">Apr 2021 – Sep 2023</span>
+      </div>
+      <div class="job-company">U.S. Space Force <span class="job-location">• Colorado</span></div>
+      <p class="job-desc">One of six in the training and evaluation section of a 110-person satellite operations unit.</p>
+      <ul>
+        <li>Trained 23 new operators from arrival to console certification, in the classroom, on the simulator, and on supervised shifts</li>
+        <li>Reordered the training plan around simulator sessions, with the section chief's approval; the average time to certify fell from 11 weeks to 8</li>
+        <li>Wrote 12 simulator scenarios for training new operators in anomaly response</li>
+        <li>Gave 140 evaluations of certified operators at the console, each scored to a written standard</li>
+        <li>Kept the training records for 62 operators; the unit's 2022 inspection found no errors in them</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Satellite Systems Operator</span>
+        <span class="job-date">May 2018 – Apr 2021</span>
+      </div>
+      <div class="job-company">U.S. Air Force, then U.S. Space Force <span class="job-location">• Colorado</span></div>
+      <p class="job-desc">Console operator on a rotating crew. Transferred to the Space Force in 2021, when the new service took over this work: same job, same operations center.</p>
+      <ul>
+        <li>Ran about 3,200 satellite contacts at the console over three years of rotating 12-hour shifts</li>
+        <li>Checked satellite health readings against limits on every contact and reported 64 out-of-limit readings to the shift lead</li>
+        <li>Certified on three of the crew's six consoles within 14 months</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Systems and Tools</h2>
+    <div class="cert-item">• <strong>Operations:</strong> satellite command and control consoles, contact scheduling, and a console simulator (government systems; no commercial ground software)</div>
+    <div class="cert-item">• <strong>Office:</strong> Excel (schedules, sorted and filtered trackers), Word, PowerPoint, Outlook, Teams</div>
+  </section>
+
+  <section>
+    <h2>Training and Recognition</h2>
+    <div class="cert-item">• Qualified as an instructor, 2021, and as an evaluator, 2022, for satellite operators</div>
+    <div class="cert-item">• Airman Leadership School, 2022 (five weeks: first-line supervision)</div>
+    <div class="cert-item">• Shift lead of the year for a 110-person unit, 2024; operator of the year, 2020</div>
+    <div class="cert-item">• Air and Space Commendation Medal, 2025, for sustained performance as a shift lead</div>
+    <div class="cert-item">• Top Secret security clearance, current</div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <!-- One line each for school, degree, and details, so ATS parsers read the degree. -->
+    <div class="education-item">
+      <div class="edu-school">Community College of the Air Force</div>
+      <div class="edu-degree">Associate of Applied Science (A.A.S.), Air and Space Operations Technology</div>
+      <div class="edu-details">2022</div>
+    </div>
+  </section>
+</body>
+</html>

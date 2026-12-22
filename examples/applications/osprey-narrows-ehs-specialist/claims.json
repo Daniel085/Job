@@ -1,0 +1,151 @@
+{
+  "role": "Osprey-Narrows",
+  "pdf_prefix": "Rowan-Pierce",
+  "posting": "examples/jobs/descriptions/Osprey-Narrows-Terminals-EHS-Compliance-Specialist.md",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Plain-words job title: \"Environmental and Safety Compliance Inspector\"",
+      "why": "A translation of the official title, Lead Facility Inspector, proposed during drafting and listed in Profile.md's assignments table. The official title stays beside it. The plain title does not say \"EHS,\" because you have not worked in a company's EHS program. Confirm this is what you would call the job to a terminal manager.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "Environmental and Safety Compliance Inspector (Lead Facility Inspector)"
+        },
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "Environmental and safety compliance inspector with seven years"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c2",
+      "label": "\"Led 212 inspections\": raised from \"assisted with facility inspections\"",
+      "why": "Your own notes said \"assisted with facility inspections.\" The 2025 Achievement Medal citation says \"As lead facility inspector, Petty Officer Pierce led 212 inspections of regulated waterfront facilities,\" so the weaker wording understates the record. The verb was raised to meet the citation. Confirm you were the lead inspector on all 212, not a second inspector on some.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "led 212 inspections at 96 regulated waterfront facilities in the Houston area"
+        },
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "Led 212 inspections at 96 regulated waterfront facilities"
+        },
+        {
+          "file": "cover-letter-osprey-narrows-ehs-specialist.md",
+          "text": "I led 212 inspections at 96 waterfront facilities in the Houston area"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c3",
+      "label": "\"Corrective actions\" for deficiencies corrected and re-inspected",
+      "why": "The posting says \"track corrective actions for every finding until it is closed.\" Profile.md says you wrote 388 deficiencies and confirmed 361 corrected by re-inspection within 30 days. The facility took the corrective action; you confirmed it. Confirm the posting's term fits what you did, and that \"confirmed\" is the right verb.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "confirmed corrective actions for 361 by re-inspection within 30 days"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c4",
+      "label": "\"The inspector on the other side of that visit\"",
+      "why": "New wording for the main point of the letter: you enforced the rules this terminal has to meet and have not worked inside a company that meets them. Profile.md says this under \"Areas for Development.\" Confirm the sentence, and that it does not read as a claim to know this terminal's record.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "cover-letter-osprey-narrows-ehs-specialist.md",
+          "text": "I was the inspector on the other side of that visit"
+        },
+        {
+          "file": "cover-letter-osprey-narrows-ehs-specialist.md",
+          "text": "I have enforced these rules and have never worked inside a company that has to meet them"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c5",
+      "label": "Enforcement verbs: \"recommended\" and \"drafted,\" never \"fined\"",
+      "why": "Profile.md says you recommended written enforcement for 27 deficiencies and drafted 58 notices of violation, and that warnings, violations, and penalties were decided above you. The resume says so in the job line. Confirm who approved a notice of violation in your office, so \"a supervisor\" is accurate.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "recommended written enforcement for the other 27"
+        },
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "Drafted 58 notices of violation, each reviewed and approved by a supervisor before it was issued"
+        },
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "Wrote deficiencies and recommended enforcement; penalties were decided by others."
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c6",
+      "label": "Supervising three inspectors: \"recommended evaluation marks,\" not \"rated\"",
+      "why": "Profile.md says you supervised the three inspectors of the container team and were the supervisor on each one's evaluation: you recommended the marks, a chief petty officer assigned them, and an officer approved them. \"Rated\" would claim more. \"Helped with the team\" would claim less than the citation, which says you supervised it. Confirm the number and the wording.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "Supervised three inspectors on the container inspection team"
+        },
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "recommended evaluation marks for each"
+        },
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "and supervised three inspectors"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c7",
+      "label": "HAZWOPER status, in the same words everywhere",
+      "why": "The posting requires current 40-hour HAZWOPER training. Profile.md holds one sentence of status, and the resume and letter repeat it. Never \"HAZWOPER certified\" on its own. Confirm the 2018 course, the March 2025 refresher, and that you hold the certificates for both; the next refresher is due by March 2026.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "completed the 40-hour HAZWOPER course in 2018 and the 8-hour refresher every year since, most recently in March 2025"
+        },
+        {
+          "file": "cover-letter-osprey-narrows-ehs-specialist.md",
+          "text": "completed the 40-hour HAZWOPER course in 2018 and the 8-hour refresher every year since, most recently in March 2025"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c8",
+      "label": "Site safety plans as the nearest thing to OSHA program work",
+      "why": "The posting prefers experience in an OSHA safety program, and Profile.md says HAZWOPER is the one OSHA standard you have worked under. The letter offers checking cleanup contractors' site safety plans as the closest experience and says you have not run a program. Confirm that checking the plan each day is accurate, and that you did not write or approve those plans.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "cover-letter-osprey-narrows-ehs-specialist.md",
+          "text": "the closest I have come is checking cleanup contractors' site safety plans"
+        },
+        {
+          "file": "resume-osprey-narrows-ehs-specialist.html",
+          "text": "checking the contractor's work, waste handling, and site safety plan each day until sign-off"
+        }
+      ],
+      "history": []
+    }
+  ]
+}

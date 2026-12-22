@@ -1,0 +1,8 @@
+{
+  "_about": "Target roles for Quinn Halvorsen, the fictional Space Force space systems operator. scripts/military-crosswalk.py 5S071 --branch space_force lists only one occupation, Aerospace Engineering and Operations Technologists and Technicians, which is in the crosswalk and is not ranked by shared duties. So the titles were taken from the assignments instead (shift lead, operations center, satellite controller), and Quinn dropped the engineering and software titles that satellite companies post beside them.",
+  "preset": null,
+  "titles": ["satellite (operations |ops )?(shift )?(lead|supervisor|controller|operator|manager)", "(satellite|spacecraft|mission|flight) (operations|controller|operator)", "(shift|crew) (lead|supervisor|manager),? (satellite|mission|network|operations)", "(network|mission|satellite|space) operations cent(er|re) (shift )?(lead|supervisor|manager|technician|operator|controller)", "noc (shift )?(lead|supervisor|manager|technician)", "operations cent(er|re) (shift )?(lead|supervisor)", "ground (station|systems?) (operator|controller|lead|supervisor)"],
+  "exclude": ["software", "engineer", "sales", "intern\\b", "director", "principal", "attendant", "dispatcher"],
+  "seniority": "",
+  "queries": ["satellite operations shift lead", "satellite controller", "mission operations controller", "network operations center shift supervisor", "NOC shift lead", "ground station operator"]
+}

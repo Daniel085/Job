@@ -262,9 +262,12 @@ NCO NCOIC OIC NCOER FITREP CHIEFEVAL TDY CONUS OCONUS MTOE CSDP FLIPL PMCS OPORD
 SNCO SNCOIC JEPES MCTIMS RFMSS NAVMC Sgt Cpl
 DIVO NAVPERS BUPERS ESWS EIWS TAD PO1 PO2 PO3 NIPRNet SIPRNet NMCI CCRI
 A1C SrA EPB IMDS AMXS
+MISLE FOSCR COTP OCMI USSF SOPS CCAF
+ARNG USAR JFHQ USPFO MUTA ADOS IPPS-A iPERMS SIDPERS MEDPROS PERSTAT ACFT APFT HHC
 """.split()
-# Navy rates: a rating and a class, as in IT1 or HM2. A fixed list, so EC2 and S3 are not caught.
-NAVY_RATINGS = "AD AM AO AT BM CS CTN CTR DC EM EN ET FC GM HM HT IS IT LS MA MM OS QM ST YN".split()
+# Navy and Coast Guard rates: a rating and a class, as in IT1, HM2, or MST1. A fixed list, so EC2 and S3 are not caught.
+NAVY_RATINGS = ("AD AM AO AT BM CS CTN CTR DC EM EN ET FC GM HM HT IS IT LS MA MM OS QM ST YN "
+                "AMT AST ME MK MST").split()  # the last five are Coast Guard ratings
 MILITARY_PATTERNS = [
     (r"\b(?:%s)\b" % "|".join(MILITARY_ACRONYMS), False),
     (r"\b(?:%s)[123]\b" % "|".join(NAVY_RATINGS), False),
@@ -273,12 +276,29 @@ MILITARY_PATTERNS = [
     (r"\bMOS\s+\d\d\w*", False),                      # "MOS 92Y"; MOS alone is also a Microsoft credential
     (r"\b[SGJ]-[1-9]\b", False),                        # staff sections: S-4, G-3
     (r"\b(?:platoons?|battalions?|brigades?|regiments?|squadrons?|fire ?teams?|garrison|downrange|"
-     r"in theater|area of operations|chain of command|division officers?|work ?center supervisors?)\b", True),
+     r"in theater|area of operations|chain of command|division officers?|work ?center supervisors?|"
+     r"coxswains?|captain of the port|combat mission ready|battle assembl(?:y|ies)|"
+     r"m-day|title (?:10|32) (?:orders|status|duty))\b", True),
 ]
 
 
+BLOCKS = {"li", "p", "div", "td", "th", "tr", "h1", "h2", "h3", "h4", "ul", "ol", "section", "header", "br"}
+
+
+def spaced_text(node):
+    """Text with a space at every block boundary, so the last word of one bullet and the first of the
+    next are not read as one word."""
+    out = []
+    for k in node.kids:
+        if isinstance(k, str):
+            out.append(k)
+        else:
+            out.append((" %s " if k.tag in BLOCKS else "%s") % spaced_text(k))
+    return "".join(out)
+
+
 def check_military_terms(root):
-    text = root.text()
+    text = re.sub(r"\s+", " ", spaced_text(root))
     found = Counter()
     for pattern, any_case in MILITARY_PATTERNS:
         for m in re.finditer(pattern, text, re.I if any_case else 0):

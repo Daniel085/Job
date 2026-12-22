@@ -180,7 +180,7 @@ I've drafted your Profile.md from your resume and LinkedIn. Let me clarify a few
 **Step 4: Generate Profile.md**
 - Use `/templates/Profile-template.md` as structure guide
 - Map parsed data + user responses to appropriate sections
-- Reference `/examples/Profile-example.md` (product manager) and `/examples/Profile-example-accounting.md` (accountant) for formatting patterns, and, when the record is military service, the closest of `/examples/Profile-example-veteran.md` (Army supply), `-veteran-marines.md` (infantry), `-veteran-navy.md` (IT, cleared work), and `-veteran-air-force.md` (aircraft maintenance, a license not yet held); every candidate is fictional. Drop or rename template sections that do not fit the field
+- Reference `/examples/Profile-example.md` (product manager) and `/examples/Profile-example-accounting.md` (accountant) for formatting patterns, and, when the record is military service, the closest of `/examples/Profile-example-veteran.md` (Army supply), `-veteran-marines.md` (infantry), `-veteran-navy.md` (IT, cleared work), `-veteran-air-force.md` (aircraft maintenance, a license not yet held), `-veteran-coast-guard.md` (inspection and enforcement, scope without headcount), `-veteran-space-force.md` (shift operations, classified work), and `Profile-example-guard.md` (part-time National Guard beside a civilian job); every candidate is fictional. Drop or rename template sections that do not fit the field
 - Ensure all required sections are populated, including "Most Recent Role," "Earlier Roles" (the bullets and figures for each older job), "Areas for Development," and an empty "Approved Wording and Corrections" log
 - Include inline comments where user should add more detail
 - Save to `/Profile.md`
@@ -259,6 +259,14 @@ Full reference: `docs/Military-Transition.md`. The rules that bind every session
 - Years in an assignment count as years of experience in the work that assignment was. A posting's "or equivalent experience" is met by service that did the work; a degree stated as required with no alternative is still a missing requirement.
 - A current clearance the posting requires is direct experience with a named requirement, not just a credential; a lapsed one is stated as lapsed.
 - Veterans' preference and employer veteran-hiring programs do not change the fit score. Note them in the entry; they are a reason to apply at 75, not points.
+
+**Guard and Reserve.**
+
+- Part-time service is its own entry beside the civilian job, with its own dates, and its job line says it is part-time in plain words ("part-time: one weekend a month and two to three weeks a year"). A mobilization or other full-time order is its own dated period, stated as full-time. Nothing may let a reader take eleven part-time years for eleven full-time ones.
+- Supervising and rating people part-time is still supervising and rating them, and rule 8 applies with the numbers. When the management evidence comes only from part-time service, the letter says so once, plainly.
+- Full-time years and part-time years are stated separately and never added together. Military leave from the civilian job is shown in that job's line with its dates.
+- Scoring: the work and its scale score in full, as direct experience. The years do not convert: against a posting's "N years" requirement only full-time periods count toward the number, and when those fall short the deduction applies even if the calendar years exceed N. Show the arithmetic in the entry.
+- Materials that use current service as evidence show that the candidate is serving; say so before drafting, and if the candidate would rather not show it, that evidence is left out and the score is recalculated without it. Beyond that, a candidate who is still serving decides whether and when to raise drill weekends, annual training, or a coming mobilization. The checklist lists it under "Read this first" as their decision. Give no legal advice about what an employer may ask; point to USERRA by name and leave it there. A candidate who is employed does not close a letter with "I am available now"; the close asks for the conversation only.
 
 **Licenses and cleared work.**
 
@@ -569,7 +577,7 @@ Proceed with these updates? (Yes/No)
 
 ### Templates and Examples
 - `templates/` - Blank Profile, target roles, cover letter, resume guide, seed-jobs, application-profile, and CSV templates
-- `examples/` - Six fictional candidates: a product manager (profile, package, target roles, tracker, snapshots), an accountant (profile, package, posting, target roles), and four veterans, each with a profile that has a Military Service section, a package, a posting, and target roles: Army supply sergeant to warehouse supervisor, Marine Corps infantry sergeant to production supervisor, Navy IT petty officer to a cleared systems administrator job, Air Force aircraft maintainer to a civil maintenance shift lead
+- `examples/` - Nine fictional candidates: a product manager (profile, package, target roles, tracker, snapshots), an accountant (profile, package, posting, target roles), and seven with military service, each with a profile that has a Military Service section, a package, a posting, and target roles: Army supply sergeant to warehouse supervisor, Marine Corps infantry sergeant to production supervisor, Navy IT petty officer to a cleared systems administrator job, Air Force aircraft maintainer to a civil maintenance shift lead, Coast Guard marine science technician to an environmental and safety compliance job, Space Force satellite operations crew chief to a commercial shift lead, and a part-time Army National Guard human resources sergeant with a civilian payroll job to a human resources manager
 
 ## Key Constraints
 

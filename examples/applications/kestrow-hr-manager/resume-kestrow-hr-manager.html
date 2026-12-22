@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emerson Pike - Resume</title>
+  <!-- Fictional example candidate. Every company and figure here is invented. -->
+  <style>
+    /* Two records at once: a full-time civilian job and part-time Army National Guard service. Each has its
+       own entry and dates. The Guard entries say "part-time" or "full-time" in the employer line, and the
+       eleven months of active duty are a separate entry, so part-time years cannot be read as full-time. */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @page {
+      size: letter;
+      margin: 0.5in 0.6in;
+    }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      section {
+        page-break-inside: avoid;
+      }
+      section.experience {
+        page-break-inside: auto;
+      }
+      .job {
+        page-break-inside: avoid;
+      }
+      .two-col {
+        page-break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+      h2 {
+        page-break-after: avoid;
+      }
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #2d3748;
+      background: #fff;
+      padding: 0.5in 0.6in;
+      max-width: 8.5in;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #3182ce;
+      margin-bottom: 10px;
+    }
+    h1 {
+      /* Small caps look capitalized but keep the name's own case in the text layer; uppercase
+         text makes parsers guess ("O'rorke"). Write the name in normal case below. */
+      font-variant-caps: all-small-caps;
+      font-size: 32px;
+      font-weight: 600;
+      color: #1a365d;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .contact-info {
+      color: #4a5568;
+      font-size: 14px;
+    }
+    .contact-info a {
+      color: #3182ce;
+      text-decoration: none;
+    }
+    .contact-info span {
+      margin: 0 6px;
+      color: #a0aec0;
+    }
+    .contact-info.portfolio {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    section {
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #3182ce;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .summary {
+      color: #4a5568;
+      line-height: 1.4;
+    }
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .job {
+      margin-bottom: 14px;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+    .job-title {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14.5px;
+    }
+    .job-date {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .job-company {
+      color: #4a5568;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .job-location {
+      color: #a0aec0;
+      font-size: 12.5px;
+    }
+    .job-desc {
+      color: #4a5568;
+      font-style: italic;
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    ul {
+      margin-left: 4px;
+      color: #4a5568;
+      list-style: none;
+    }
+    /* The bullet is generated content, not a list marker, so it lands in the PDF's text layer.
+       ATS parsers split on it; with list markers they can run a job's bullets into one paragraph. */
+    li {
+      padding-left: 10px;
+      text-indent: -10px;
+    }
+    li::before {
+      content: "\2022\00a0";
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .edu-school {
+      font-weight: 600;
+      color: #1a365d;
+      font-size: 14px;
+    }
+    .edu-degree {
+      color: #4a5568;
+      font-size: 13px;
+    }
+    .edu-details {
+      color: #718096;
+      font-size: 12.5px;
+    }
+    .cert-item {
+      color: #4a5568;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+    li, p, .cert-item {
+      text-wrap: pretty;
+    }
+    .contact-info a {
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Emerson Pike</h1>
+    <div class="contact-info">
+      555-010-0183 <span>|</span>
+      <a href="mailto:emerson.pike@example.com">emerson.pike@example.com</a> <span>|</span>
+      <a href="https://linkedin.com/in/emerson-pike-example">linkedin.com/in/emerson-pike-example</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">Payroll and benefits administrator for a 1,150-employee school district since 2020, and a part-time human resources supervisor in the Army National Guard. In the Guard, supervises a six-person section that handles personnel records, pay, promotions, and performance evaluations for a 600-person unit, and writes the annual evaluation for two of the six. Supervised four people full time during an eleven-month call to active duty. The civilian job is individual-contributor work: payroll, benefits administration, and leave administration.</p>
+  </section>
+
+  <section class="experience">
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Payroll and Benefits Administrator</span>
+        <span class="job-date">Jan 2020 – Present</span>
+      </div>
+      <div class="job-company">Larkmoor Community Schools <span class="job-location">• Fort Wayne, IN • Full-time; on military leave Jun 2021 – Apr 2022</span></div>
+      <p class="job-desc">Runs payroll, benefits, and leave for a public school district. One of four in the human resources office; reports to the Director of Human Resources. No direct reports.</p>
+      <ul>
+        <li>Runs the biweekly payroll for 1,150 salaried and hourly employees, about $58M a year</li>
+        <li>Cut correction checks from 14 a pay run in 2020 to 3 in 2025 with a pre-run timesheet checklist</li>
+        <li>Administers medical, dental, vision, life, and retirement benefits for 870 employees and runs open enrollment each November; moved it online in 2023, and 94 percent enrolled online the first year</li>
+        <li>Reconciled carrier invoices against payroll deductions in 2022 and found $46K billed for 31 former employees; carriers credited $41K</li>
+        <li>Administers FMLA and other leave, about 60 cases a year: notices, tracking, and pay adjustments</li>
+        <li>Processes pay and benefits onboarding for about 140 new hires a year</li>
+        <li>Prepares the payroll schedules for the annual state audit; no payroll findings in 2022 through 2025</li>
+        <li>Trains 42 building secretaries and department timekeepers on timesheet entry each August</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Human Resources Section Supervisor (Senior Human Resources Sergeant)</span>
+        <span class="job-date" style="white-space: nowrap">Oct 2022 – Present</span>
+      </div>
+      <div class="job-company">Army National Guard <span class="job-location">• Indiana • Part-time: one weekend a month and two to three weeks a year</span></div>
+      <p class="job-desc">Supervises the personnel section of a 600-person engineer unit. Sergeant First Class since 2023.</p>
+      <ul>
+        <li>Supervises six part-time human resources soldiers: assigns and checks their work, trains them, and reviews their quarterly written performance reviews</li>
+        <li>Writes the annual evaluation for two of the six, both sergeants, each year since 2023</li>
+        <li>Answers for the personnel records, pay actions, promotions, and evaluations of about 600 people</li>
+        <li>Raised on-time annual performance evaluations from 68 percent in 2022 to 95 percent in 2025, about 190 a year, with a tracker and a 90-day notice to each reviewer</li>
+        <li>Cut open pay problems from 140 to 12 in eleven months; each new one since has been resolved or sent to the state pay office within 30 days</li>
+        <li>Reduced promotion packets returned for errors from 19 of 88 in 2022 to 3 of 84 in 2025</li>
+        <li>Passed the state headquarters' annual inspection with no major findings in 2024 and 2025</li>
+      </ul>
+    </div>
+
+    <div class="job page-break-before">
+      <div class="job-header">
+        <span class="job-title">Human Resources Team Leader (Human Resources Sergeant)</span>
+        <span class="job-date">Jun 2021 – Apr 2022</span>
+      </div>
+      <div class="job-company">Army National Guard <span class="job-location">• Full-time: called to federal active duty for eleven months</span></div>
+      <p class="job-desc">The one full-time period of Guard service, on military leave from the school district. Worked for the section's senior sergeant.</p>
+      <ul>
+        <li>Supervised four human resources soldiers full time; wrote the annual evaluation for one and monthly written performance reviews for the other three</li>
+        <li>Processed about 2,300 personnel and pay actions with the team for 560 people in eleven months: leave, pay changes, evaluations, and awards</li>
+        <li>Set up active-duty pay and allowances for 560 people in the first month; 548 were paid correctly on the first payday and the other 12 by the second</li>
+        <li>Completed 310 end-of-tour award recommendations, each approved and presented before release</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Human Resources Sergeant (earlier Human Resources Specialist)</span>
+        <span class="job-date" style="white-space: nowrap">Feb 2015 – Oct 2022</span>
+      </div>
+      <div class="job-company">Army National Guard <span class="job-location">• Indiana • Part-time, except the eleven months above and initial training in 2015</span></div>
+      <ul>
+        <li>Kept personnel records and processed about 400 actions a year as one of five in the same section</li>
+        <li>Supervised two junior specialists on duty weekends from 2019 and wrote their quarterly performance reviews</li>
+        <li>Built the section's evaluation tracker in Excel in 2019; the section still uses it</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-title">Payroll Clerk (temporary)</span>
+        <span class="job-date">Jun 2019 – Dec 2019</span>
+      </div>
+      <div class="job-company">Dunmere Staffing <span class="job-location">• Fort Wayne, IN • Full-time</span></div>
+      <ul>
+        <li>Entered and checked weekly timesheets for about 300 temporary workers placed at client sites</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Systems and Tools</h2>
+    <div class="cert-item">• <strong>Payroll and HRIS:</strong> Tyler Munis payroll and human resources modules (daily user, five years); the Army's personnel and pay system and its electronic records system</div>
+    <div class="cert-item">• <strong>Benefits:</strong> the district's online enrollment portal (plan-year setup and reports)</div>
+    <div class="cert-item">• <strong>Office:</strong> Excel (pivot tables, XLOOKUP, trackers and reconciliations), Word, Outlook, Teams</div>
+  </section>
+
+  <section>
+    <h2>Training and Recognition</h2>
+    <div class="cert-item">• Army Senior Leader Course, Human Resources, 2023 (running a personnel section)</div>
+    <div class="cert-item">• Army Advanced Leader Course, Human Resources, 2020 (supervising a human resources team)</div>
+    <div class="cert-item">• Army Commendation Medal, 2022, for the eleven months of active duty</div>
+    <div class="cert-item">• Larkmoor Community Schools Support Staff Member of the Year, 2023</div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <!-- One line each for school, degree, and details, so ATS parsers read the degree. -->
+    <div class="education-item">
+      <div class="edu-school">Purdue University Fort Wayne</div>
+      <div class="edu-degree">Bachelor of Science (B.S.), Business Administration</div>
+      <div class="edu-details">2019</div>
+    </div>
+  </section>
+</body>
+</html>

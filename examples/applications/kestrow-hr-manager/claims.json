@@ -1,0 +1,143 @@
+{
+  "role": "Kestrow",
+  "pdf_prefix": "Emerson-Pike",
+  "posting": "examples/jobs/descriptions/Kestrow-Motion-Components-Human-Resources-Manager.md",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "Plain-words job title: \"Human Resources Section Supervisor\"",
+      "why": "A proposed translation of the official title, Senior Human Resources Sergeant, listed in Profile.md's assignments table. The official title stays beside it. \"Manager\" was not used: you supervise six and rate two, part-time, and the personnel officer signs for the section. Confirm this is what you would call the job to a civilian manager.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "Human Resources Section Supervisor (Senior Human Resources Sergeant)"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c2",
+      "label": "The sentence that says the Guard service is part-time",
+      "why": "Profile.md: \"one weekend a month and two to three weeks a year, plus a few additional days. 48 paid days in 2025.\" This sentence is what keeps eleven years of part-time service from being read as eleven full-time years, so it sits in the employer line of the resume and in the letter's paragraph on managing people. Confirm the wording matches your orders and pay records, and that it stays wherever the supervising is mentioned.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "Part-time: one weekend a month and two to three weeks a year"
+        },
+        {
+          "file": "cover-letter-kestrow-hr-manager.md",
+          "text": "it is part-time: one weekend a month and two to three weeks a year"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c3",
+      "label": "\"Supervises\" a section of six, rating two: raised from \"helped out in the personnel section\"",
+      "why": "Your own notes said \"helped out in the personnel section.\" The 2024 evaluation says \"responsible for all personnel and pay actions for a battalion of 600 Soldiers,\" and you write the annual evaluation for two of the six, so the weaker wording understates the record. The verb was raised to meet the evaluation. The number rated is stated separately from the number supervised. Confirm both numbers.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "supervises a six-person section"
+        },
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "Supervises the personnel section of a 600-person engineer unit"
+        },
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "Writes the annual evaluation for two of the six"
+        },
+        {
+          "file": "cover-letter-kestrow-hr-manager.md",
+          "text": "I have supervised a section of six and written the annual evaluation for two of them"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c4",
+      "label": "Plain-words title for the active-duty period: \"Human Resources Team Leader\"",
+      "why": "A proposed translation of Human Resources Sergeant for the eleven months when you supervised four people and rated one. \"Supervisor\" was kept for the section job so the two are not confused. Confirm the title and the numbers: four supervised, one annual evaluation written.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "Human Resources Team Leader (Human Resources Sergeant)"
+        },
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "Supervised four human resources soldiers full time"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c5",
+      "label": "The mobilization as its own full-time entry: \"called to federal active duty for eleven months\"",
+      "why": "Profile.md's terms table gives \"a call to full-time federal active duty with the unit\" for a mobilization, and the \"Not to be written anywhere\" list allows the dates and nothing about where or why. The entry is separate from the part-time years so a reader can see which period was full-time. Confirm June 2021 to April 2022 against your orders, and that the eleven months include the training before and the out-processing after.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "Full-time: called to federal active duty for eleven months"
+        },
+        {
+          "file": "cover-letter-kestrow-hr-manager.md",
+          "text": "I was called to active duty and supervised four people full time"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c6",
+      "label": "\"Performance reviews\" for written counseling",
+      "why": "A translation. Counseling on DA Form 4856 is a written review of a soldier's performance; it is not the annual evaluation, and the resume keeps \"annual evaluation\" for the two sergeants you rate. \"Performance reviews\" is also the posting's term. Confirm the two are close enough that you would use the posting's word in an interview.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "reviews their quarterly written performance reviews"
+        },
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "monthly written performance reviews for the other three"
+        },
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "wrote their quarterly performance reviews"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c7",
+      "label": "\"The state headquarters' annual inspection\" for the Organizational Inspection Program inspection",
+      "why": "A translation. An inspection by the state headquarters is not an outside audit, and the wording says who did it. The posting asks for records \"ready for audit\"; the resume does not borrow that word for the Guard. Confirm the 2024 and 2025 results against the inspection memoranda.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "Passed the state headquarters' annual inspection"
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "c8",
+      "label": "\"Answers for\" the unit's records, pay actions, promotions, and evaluations",
+      "why": "Profile.md says you are accountable to the personnel officer, who signs for the section. \"Managed\" or \"owned\" would say more than that; \"helped with\" would say less than the 2024 evaluation does. Confirm \"answers for\" is the right weight, and that \"about 600 people\" is the figure you want used.",
+      "status": "pending",
+      "locations": [
+        {
+          "file": "resume-kestrow-hr-manager.html",
+          "text": "Answers for the personnel records, pay actions, promotions, and evaluations of about 600 people"
+        }
+      ],
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "_about": "Target roles for Emerson Pike, the fictional Army National Guard human resources sergeant with a civilian payroll and benefits job. The starting list came from scripts/military-crosswalk.py 42A --branch army. Emerson kept Human Resources Managers, Human Resources Specialists, and Compensation, Benefits, and Job Analysis Specialists; dropped the clerical ones (Executive Secretaries and Executive Administrative Assistants, Human Resources Assistants, Office Clerks, Word Processors and Typists, Payroll and Timekeeping Clerks), Labor Relations Specialists (no bargaining on the record), Training and Development Specialists, First-Line Supervisors of Office and Administrative Support Workers, Administrative Services Managers, and Facilities Managers; and added the payroll and benefits manager titles that the civilian job, not the occupational code, supports.",
+  "preset": null,
+  "titles": ["(human resources|hr) (manager|supervisor|generalist|business partner)", "(manager|supervisor),? (human resources|hr)", "(payroll|benefits) (and (payroll|benefits) )?(manager|supervisor)", "(manager|supervisor),? (payroll|benefits)", "compensation and benefits (manager|specialist|analyst)"],
+  "exclude": ["assistant", "clerk", "labor relations", "talent acquisition", "recruit", "intern\\b", "software"],
+  "seniority": "",
+  "queries": ["human resources manager", "hr manager", "hr generalist", "payroll manager", "benefits manager", "payroll and benefits supervisor"]
+}

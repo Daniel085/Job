@@ -146,11 +146,20 @@ class MilitaryTerms(unittest.TestCase):
                    "Passed the Level 3 audit at Travis AFB"):
             self.assertEqual(self.found(ok), [], ok)
 
+    def test_coast_guard_space_force_and_guard_terms(self):
+        f = self.found("MST1 in charge; logged cases in MISLE; ARNG readiness, IPPS-A actions; "
+                       "combat mission ready crew; drilled as an M-day soldier")
+        self.assertEqual(len(f), 1)
+        for term in ("MST1", "MISLE", "ARNG", "IPPS-A", "combat mission ready", "M-day"):
+            self.assertIn(term.lower(), " ".join(f[0]["items"]).lower(), term)
+        # Words civilians use for the same things stay.
+        self.assertEqual(self.found("Mobilized a project team; led weekend drills; guardian of the release schedule"), [])
+
     def test_the_veteran_examples_are_clean(self):
         import glob
         pattern = os.path.join(ROOT, "examples", "applications", "*", "resume-*.html")
         resumes = glob.glob(pattern)
-        self.assertEqual(len(resumes), 6)
+        self.assertEqual(len(resumes), 9)
         for path in resumes:
             with open(path, encoding="utf-8") as f:
                 self.assertEqual([x for x in rc.run(f.read()) if x["check"] == "military-terms"], [], path)
