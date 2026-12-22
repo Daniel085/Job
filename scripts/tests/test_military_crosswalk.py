@@ -95,6 +95,12 @@ class Api(unittest.TestCase):
         self.assertTrue(seen[0].full_url.endswith("/veterans/careers/11-3071.00/"))
         self.assertTrue(what.startswith("Plan"))
 
+    def test_web_service_results_carry_its_credit_and_file_results_do_not(self):
+        api = [{"code": "1", "title": "T", "match": "most_duties", "preparation": "", "pay_grade": "", "bright_outlook": False}]
+        self.assertIn("incorporates information from O*NET Web Services (https://services.onetcenter.org/)",
+                      mc.report("92Y", "army", [], api, {}))
+        self.assertNotIn("This site incorporates", mc.report("92Y", "army", [], [dict(api[0], match="file")], {}))
+
     def test_bad_key_says_what_to_do(self):
         def open_(req, timeout=0):
             raise urllib.error.HTTPError(req.full_url, 401, "Unauthorized", {}, io.BytesIO(b"{}"))
@@ -110,6 +116,20 @@ CSV_A = ("Military Crosswalk\n\nSVC,MOC,MOC Title,O*NET-SOC Code,O*NET-SOC Title
          "N,92Y,Something Else,11-1011.00,Chief Executives\n"
          "A,11B,Infantryman,33-9032.00,Security Guards\n")
 CSV_B = "branch,military_code,military_title,civilian_title\narmy,92y,Unit Supply Specialist,Warehouse Supervisor\n"
+
+
+# The layout of the O*NET download (milx0724.csv), with invented rows.
+WIDE_HEAD = ("SVC,MPC,MOC,MOC_TITLE,DODOCC,DODOCC_TITLE,STATUS,SOC1,SOC2,SOC1_TITLE,SOC2_TITLE,"
+             "ONET1,ONET2,ONET1_TITLE,ONET2_TITLE\n")
+CSV_WIDE = (WIDE_HEAD +
+            "N,E,IT,Information Systems Technician,115000,Wrong Title,A,15-1244,49-2011,x,y,"
+            "15-1244.00,49-2011.00,Network Administrators,Machine Repairers\n"
+            "Y,O,IT,Military Observer,-,-,A,,,,,,,,\n"
+            "S,O,IT,A Navy Subspecialty,-,-,A,,,,,11-1011.00,,Chief Executives,\n"
+            "N,E,IT,Old Navy Title,-,-,O,,,,,43-9011.00,,Computer Operators,\n"
+            "F,E,2A551,Maintenance Journeyman,-,-,O,,,,,49-3011.00,,Aircraft Mechanics,\n"
+            "F,E,2A571,Maintenance Craftsman,-,-,A,,,,,49-1011.00,,Supervisors of Mechanics,\n"
+            "F,E,2A531,Maintenance Apprentice,-,-,A,,,,,49-3011.00,,Aircraft Mechanics,\n")
 
 
 def write(text, name="x.csv"):
@@ -139,6 +159,30 @@ class File(unittest.TestCase):
         _, careers, cols = mc.from_file(write(CSV_B), "92Y", "army")
         self.assertEqual(careers[0]["title"], "Warehouse Supervisor")
         self.assertNotIn("soc_code", cols)
+
+    def test_onet_download_reads_every_occupation_column_and_not_the_dod_title(self):
+        military, careers, cols = mc.from_file(write(CSV_WIDE), "IT", "navy")
+        self.assertEqual(cols["soc_title"], "ONET1_TITLE")
+        # Both side-by-side occupations, the subspecialty row (S is Navy here, not Space Force), and
+        # nothing from the rescinded row.
+        self.assertEqual([c["title"] for c in careers], ["Network Administrators", "Machine Repairers", "Chief Executives"])
+        self.assertEqual({m["branch"] for m in military}, {"navy"})
+        self.assertTrue(all(m["active"] for m in military))
+
+    def test_onet_download_service_letters(self):
+        military, _, _ = mc.from_file(write(CSV_WIDE), "IT", "air_force")
+        self.assertEqual([m["title"] for m in military], ["Military Observer"])
+        self.assertEqual(mc.from_file(write(CSV_WIDE), "IT", "space_force")[0], [])
+
+    def test_onet_download_rescinded_code_is_shown_as_such(self):
+        military, careers, _ = mc.from_file(write(CSV_WIDE), "2A551", "air_force")
+        self.assertEqual([m["active"] for m in military], [False])
+        self.assertEqual(careers[0]["title"], "Aircraft Mechanics")
+
+    def test_onet_download_x_stands_for_the_skill_level(self):
+        military, careers, _ = mc.from_file(write(CSV_WIDE), "2A5X1", "air_force")
+        self.assertEqual([m["code"] for m in military], ["2A571", "2A531"])  # current rows only
+        self.assertEqual([c["code"] for c in careers], ["49-1011.00", "49-3011.00"])
 
     def test_unreadable_files_say_why(self):
         with self.assertRaises(mc.CrosswalkError):

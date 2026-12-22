@@ -60,7 +60,7 @@ python3 -I scripts/military-crosswalk.py 92Y --branch army
 python3 -I scripts/military-crosswalk.py 92Y --branch army --pick 2,5 --targets jobs/target-roles-draft.json
 ```
 
-The first command prints related occupations, closest first, with how each matched. The candidate chooses; `--pick` then fetches the job titles employers use for each chosen occupation and `--targets` writes a draft target-roles file. Without a key, `--file` reads a crosswalk CSV downloaded from https://www.onetcenter.org/crosswalks.html, and the same search is at https://www.mynextmove.org/vets/ in a browser.
+The first command prints related occupations, closest first, with how each matched. The candidate chooses; `--pick` then fetches the job titles employers use for each chosen occupation and `--targets` writes a draft target-roles file. Without a key, `--file` reads the CSV inside the military crosswalk download from https://www.onetcenter.org/crosswalks.html (unzip it and pass `milx....csv`), and the same search is at https://www.mynextmove.org/vets/ in a browser. The file lists one to four occupations for a code and nothing else: no ranking by shared duties and no posted job titles, so the web service is the better source when there is a key. An Air Force code written with X for the skill level (2A5X1) matches every level in the file.
 
 Three cautions:
 
@@ -116,8 +116,8 @@ If the separation date is ahead: record it and the terminal leave date in the pr
 - **Coast Guard and Space Force.** The skill, the crosswalk, and the checks accept both, but neither has an example, and the terms check knows few of their terms.
 - **A veteran's review.** The four examples were written from general knowledge of each service. Details such as course lengths, who signs which evaluation, and typical promotion timing have not yet been checked by people who served in each.
 - **Guard and Reserve** candidates with a civilian job alongside their service, and **military spouses**, whose search has its own shape (gaps from moves, remote work, licensing across states). Neither has an example.
-- The crosswalk script has been tested against the web service's published schema and against small files written for the tests, not against a live key or the full downloaded crosswalk.
+- The crosswalk script reads the full downloaded crosswalk (the July 2024 file, checked in December 2026). Against the web service it has been tested with the published schema only, not with a live key.
 
 ## Attribution
 
-The crosswalk script uses O*NET data. This repository includes information from O*NET Web Services and the O*NET Resource Center by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license. O*NET is a trademark of USDOL/ETA. USDOL/ETA has not approved, endorsed, or tested this repository's use of it.
+The crosswalk script uses O*NET data. This site incorporates information from [O*NET Web Services](https://services.onetcenter.org/) by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). The script prints that credit with every result from the web service. This repository includes information from O*NET Web Services and the O*NET Resource Center by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license. O*NET is a trademark of USDOL/ETA. USDOL/ETA has not approved, endorsed, or tested this repository's use of it.

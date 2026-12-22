@@ -17,7 +17,8 @@ Two sources:
   --file crosswalk.csv          A crosswalk you downloaded yourself, as CSV: the military crosswalk from
                                 https://www.onetcenter.org/crosswalks.html, or any CSV with a military
                                 code column and an occupation code or title column. Column names are
-                                matched loosely; --columns shows what was recognized.
+                                matched loosely; --columns shows what was recognized. In the O*NET
+                                file a rescinded code is shown only when it has no current row.
 
   --branch   air_force, army, coast_guard, marine_corps, navy, space_force, or all (default)
   --pick     numbers from the printed list, comma-separated: the occupations the candidate chose
@@ -61,6 +62,11 @@ ATTRIBUTION = ("Includes information from O*NET Web Services and the O*NET Resou
                "CC BY 4.0 license. O*NET(R) is a trademark of USDOL/ETA. This repository has modified all "
                "or some of this information. USDOL/ETA has not approved, endorsed, or tested these "
                "modifications.")
+
+
+# The credit O*NET Web Services asks for wherever its results are shown.
+API_CREDIT = ("This site incorporates information from O*NET Web Services (https://services.onetcenter.org/) "
+              "by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA).")
 
 
 class CrosswalkError(Exception):
@@ -141,6 +147,26 @@ BRANCH_WORDS = {
 }
 
 
+# The O*NET download (milx*.csv, from the Defense Manpower Data Center) is one row per military code with
+# up to four occupations side by side (ONET1..4, ONET1_TITLE..4), a one-letter service code that also says
+# what kind of code the row is, and a status. Letters are from the download's Read Me.
+SVC_LETTERS = {
+    "army": "AJQ", "navy": "NPSV", "air_force": "FXYZ", "marine_corps": "M", "coast_guard": "C",
+    "space_force": "HLOU",
+}
+SVC_NAMES = {letter: name for name, letters in SVC_LETTERS.items() for letter in letters}
+SVC_NAMES.update({"D": "dod", "G": "federal civilian", "K": "federal civilian"})
+
+
+def wide_pairs(headers):
+    """[(code header, title header)] for ONET1..n, or SOC1..n if there are no O*NET columns."""
+    for stem in ("ONET", "SOC"):
+        pairs = [(h, f"{h}_TITLE") for h in headers if re.fullmatch(rf"{stem}\d", h) and f"{h}_TITLE" in headers]
+        if pairs:
+            return sorted(pairs)
+    return []
+
+
 def _key(s):
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
@@ -190,6 +216,10 @@ def from_file(path, code, branch):
                              "column in the first 15 rows. Columns are recognized by name: " +
                              "; ".join(f"{k}: {', '.join(v[:3])}" for k, v in COLUMNS.items()))
     want = _key(code)
+    pairs = wide_pairs(header)
+    if pairs and "branch" in cols:
+        cols = dict(cols, soc_code=pairs[0][0], soc_title=pairs[0][1])
+        return (*_from_wide(body, cols, pairs, want, code, branch), cols)
     military, careers, seen = [], [], set()
     for r in body:
         if _key(r.get(cols["mil_code"])) != want:
@@ -209,6 +239,45 @@ def from_file(path, code, branch):
         careers.append({"code": soc, "title": title or soc, "match": "file", "preparation": "",
                         "pay_grade": "", "bright_outlook": False})
     return military, careers, cols
+
+
+def _from_wide(body, cols, pairs, want, code, branch):
+    """The O*NET download: current rows for the code, or its rescinded rows if it has no current one."""
+    letters = SVC_LETTERS.get(branch)
+    def matching(is_code):
+        found = []
+        for r in body:
+            if not is_code(_key(r.get(cols["mil_code"]))):
+                continue
+            svc = (r.get(cols["branch"]) or "").strip().upper()
+            if letters is not None and svc not in letters:
+                continue
+            if letters is None and branch != "all" and _key(svc) != _key(branch):
+                continue
+            found.append((svc, r))
+        return found
+
+    rows = matching(lambda k: k == want)
+    if not rows and "x" in want:
+        # Air Force codes are often written with X for the skill level: 2A5X1 covers 2A531, 2A551, 2A571.
+        family = re.compile(want.replace("x", "[a-z0-9]"))
+        rows = matching(lambda k: bool(family.fullmatch(k)))
+    current = [p for p in rows if (p[1].get("STATUS") or "A").strip().upper() in ("A", "1")]
+    military, careers, seen = [], [], set()
+    for svc, r in current or rows:
+        name = SVC_NAMES.get(svc, svc).replace("_", " ")
+        mt = (r.get(cols.get("mil_title", ""), "") or "").strip()
+        if (name, mt) not in [(x["branch"], x["title"]) for x in military]:
+            military.append({"branch": name, "code": (r.get(cols["mil_code"]) or code).strip().upper(),
+                             "title": mt, "active": bool(current)})
+        for ch, th in pairs:
+            soc, title = (r.get(ch) or "").strip(), (r.get(th) or "").strip()
+            if not (soc or title) or soc in seen:
+                continue
+            seen.add(soc)
+            careers.append({"code": soc, "title": title or soc, "match": "file", "preparation": "",
+                            "pay_grade": "", "bright_outlook": False})
+    return military, careers
 
 
 # --- Output ---------------------------------------------------------------------------------------
@@ -286,6 +355,8 @@ def report(code, branch, military, careers, picked_titles=None):
     out.append("")
     out.append("Next: go through the list with the candidate, then --pick the numbers they choose "
                "(add --targets FILE for a draft target-roles file).")
+    if any(c["match"] != "file" for c in careers):
+        out.append(API_CREDIT)
     out.append(ATTRIBUTION)
     return "\n".join(out)
 
