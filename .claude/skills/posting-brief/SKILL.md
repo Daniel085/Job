@@ -5,7 +5,7 @@ description: For a posting that scored below the 75 bar (normally 60 to 74), wri
 
 # Posting brief
 
-A partial replacement for Premium's applicant insights and job-post tips. LinkedIn compares you with other applicants using data only it has; this compares you with the posting's own stated bar, which is all the public record allows. See `docs/Premium-Features-Plan.md`.
+A partial replacement for Premium's applicant insights and job-post tips. LinkedIn compares you with other applicants using data only it has; this compares you with the posting's own stated bar, which is all the public record allows.
 
 ## When
 

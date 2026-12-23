@@ -5,7 +5,7 @@ description: Compare the candidate's live LinkedIn profile with Profile.md and t
 
 # Profile check
 
-A replacement for Premium's profile writing help, with one difference: every proposed line traces to Profile.md, so the public profile never claims more than the record. See `docs/Premium-Features-Plan.md`.
+A replacement for Premium's profile writing help, with one difference: every proposed line traces to Profile.md, so the public profile never claims more than the record.
 
 ## Preconditions
 

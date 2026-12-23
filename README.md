@@ -45,7 +45,7 @@ This repository is the public template. Your search lives in your own **private*
 **Decides what is worth your time**
 - Scores every posting from 0 to 100 against your profile, with written strengths and gaps.
 - Keeps every role it evaluated, including the rejected ones and why, so nothing is scored twice.
-- Rebuilds most of LinkedIn Premium's job-search features from public data: hiring signals between sweeps, pay bands from posted ranges, your own funnel and reply rates, company and posting briefs, mock interviews, a profile check, and a study list for recurring gaps (`docs/Premium-Features-Plan.md`).
+- Rebuilds most of LinkedIn Premium's job-search features from public data: hiring signals between sweeps, pay bands from posted ranges, your own funnel and reply rates, company and posting briefs, mock interviews, a profile check, and a study list for recurring gaps.
 
 **Builds the application**
 - Writes a two-page resume and a one-page cover letter tailored to each posting, plus a checklist with the form fields filled in and the decisions you need to make.
@@ -75,7 +75,6 @@ This repository is the public template. Your search lives in your own **private*
 | Find referral paths | [`docs/Network-Lead-Research.md`](docs/Network-Lead-Research.md) |
 | Understand form filling and the autofill tools we rejected | [`docs/Form-Fill-Design.md`](docs/Form-Fill-Design.md) |
 | Make drafts sound like you | [`docs/Writing-Style.md`](docs/Writing-Style.md) |
-| Decide what LinkedIn Premium is worth to you | [`docs/Premium-Features-Plan.md`](docs/Premium-Features-Plan.md) |
 | See the rules Claude follows | [`CLAUDE.md`](CLAUDE.md) |
 | Know what runs on its own and what is due when | [`docs/Running-It.md`](docs/Running-It.md) |
 | Start from military service records instead of a resume | [`docs/Military-Transition.md`](docs/Military-Transition.md) |

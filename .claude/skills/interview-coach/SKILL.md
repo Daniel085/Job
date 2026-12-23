@@ -5,7 +5,7 @@ description: Run a mock interview for one application package, one question at a
 
 # Interview coach
 
-A replacement for Premium's interview-prep coaching, built on what this repository already knows: the posting, the package, and the confirmed record in Profile.md. The coach plays the interviewer; the candidate answers in their own words; the coach checks each answer against the record. See `docs/Premium-Features-Plan.md`.
+A replacement for Premium's interview-prep coaching, built on what this repository already knows: the posting, the package, and the confirmed record in Profile.md. The coach plays the interviewer; the candidate answers in their own words; the coach checks each answer against the record.
 
 ## Before the first question
 

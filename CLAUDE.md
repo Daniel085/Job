@@ -509,7 +509,6 @@ Proceed with these updates? (Yes/No)
 - `LinkedIn-Workflow.md` - Pulling the LinkedIn tracker and searches, and recording them
 - `Network-Lead-Research.md` - Finding and ranking referral paths in the user's network
 - `Military-Transition.md` - The path for veterans and transitioning service members: which records to bring and redact, how assignments are translated, the occupational crosswalk, clearance and disclosure rules, and what is not built yet
-- `Premium-Features-Plan.md` - Which LinkedIn Premium Career features the repository covers, the scripts and skills that replace the rest from public data, and what only LinkedIn can provide
 
 ### Recurring work (`cadence.json`, `docs/Running-It.md`)
 - `cadence.json` is the schedule: board sweep, weekly round, and follow-up review weekly; LinkedIn every two weeks; discovery re-run every three weeks; funnel, gap study, and resume interview monthly; profile check quarterly. `cadence.local.json`, if present, holds the user's changes and private tasks.

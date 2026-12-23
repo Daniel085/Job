@@ -5,7 +5,7 @@ description: Write a one-page brief on a target company before outreach or an in
 
 # Company brief
 
-A replacement for Premium's company insights. LinkedIn's version shows headcount trends and hires from its own data; this one uses the sweep snapshots, public sources, and the candidate's own network files. See `docs/Premium-Features-Plan.md`.
+A replacement for Premium's company insights. LinkedIn's version shows headcount trends and hires from its own data; this one uses the sweep snapshots, public sources, and the candidate's own network files.
 
 ## Gather
 
