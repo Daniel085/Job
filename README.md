@@ -203,15 +203,15 @@ Copies made before December 2026 looked for product-management titles unless tol
 
 ## A week of running it
 
-You do not have to remember a schedule. Every Claude session starts by checking `cadence.json` against the files your work leaves behind and says what is due; the board sweep can run on its own each Monday. The full guide, including how to change the schedule, is `docs/Running-It.md`.
+You do not have to remember a schedule. Every Claude session starts by checking `cadence.json` against the files your work leaves behind and says what is due, and a session you keep open says it again with your first message of the day; the board sweep can run on its own each Monday. The full guide, including how to change the schedule, is `docs/Running-It.md`.
 
 | When | Say or run | What happens |
 |---|---|---|
 | Monday, on its own | `python3 -I scripts/schedule.py install board-sweep` once | The board sweep runs unattended and saves a dated snapshot and the week's hiring signals |
 | Monday | "Run this week's round" | The sweep's finds, LinkedIn, and other sources scored and recorded |
-| Monday | "Review email and LinkedIn for follow-ups" | A list of what needs an answer, with drafts; nothing sent until you approve the text |
-| Every two weeks | "Check LinkedIn" | LinkedIn's tracker and standing searches, in the desktop app's browser |
-| Every three weeks | "Run the discovery search again" | Web searches from the seed patterns, for employers the board lists do not know |
+| Wednesday | "Review email and LinkedIn for follow-ups" | A list of what needs an answer, with drafts; nothing sent until you approve the text |
+| Every two weeks, Tuesday | "Check LinkedIn" | LinkedIn's tracker and standing searches, in the desktop app's browser |
+| Every three weeks, Thursday | "Run the discovery search again" | Web searches from the seed patterns, for employers the board lists do not know |
 | Monthly | "Run the gap study", `scripts/funnel.py`, "Interview me about [role]" | What keeps costing points, which sources get answers, new evidence for the profile |
 | Quarterly | "Check my LinkedIn profile" | The live profile against `Profile.md` |
 | As needed | "Build the [Company] [Role] package", "Open the claims review", "Who do I know at [Company]?", "Fill the application", "Submitted [Company]" | Packages, claims decided and PDFs rendered, lead maps, forms up to Submit, and the tracker kept current |
@@ -459,7 +459,7 @@ scripts/
   tests/                     tests for the scripts, run on the fictional data
 
 .claude/
-  settings.json              runs the schedule reminder when a session starts
+  settings.json              runs the schedule reminder when a session starts and on the first message of each day
   launch.json                attaches the desktop browser pane to the review page
   skills/                    linkedin-search, network-leads, resume-interview, ats-apply, workday-apply,
                              interview-coach, company-brief, posting-brief, profile-check

@@ -343,6 +343,15 @@ class RateLimited(Exception):
     """A board that answered 429 is busy, not gone; reported as an error so check-boards.py skips it."""
 
 
+UNREACHABLE_EXIT = 75  # "try again later"; weekly-sweep.sh retries on this code only
+
+
+def unreachable(boards):
+    """True when more than half of the boards errored: the network was down, not the market empty."""
+    errors = sum(1 for s in boards.values() if s.startswith("ERR"))
+    return bool(boards) and errors * 2 > len(boards)
+
+
 def run(fn, slug):
     try:
         res = fn(slug)
@@ -387,6 +396,12 @@ def main():
             print(f"{ats:11s} {slug:22s} {status}", file=sys.stderr)
             boards[f"{ {'gh': 'greenhouse'}.get(ats, ats)}:{slug}"] = status
             jobs.extend(res)
+    errors = sum(1 for s in boards.values() if s.startswith("ERR"))
+    if unreachable(boards):
+        print(f"\n{errors} of {len(boards)} boards could not be reached. Nothing written: an empty sweep would "
+              "look like a finished one. Check the connection and run it again.", file=sys.stderr)
+        sys.exit(UNREACHABLE_EXIT)
+    print(f"\n{errors} of {len(boards)} boards could not be reached", file=sys.stderr)
     # de-dup by url
     seen = {}
     for j in jobs:

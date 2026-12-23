@@ -26,7 +26,8 @@
       "why": "Postings close within weeks; the sweep's finds are only useful once they are scored.",
       "evidence": [
         {
-          "headings": "jobs/Similar-Job-Postings.md"
+          "headings": "jobs/Similar-Job-Postings.md",
+          "match": "weekly round"
         }
       ]
     },
@@ -34,22 +35,17 @@
       "id": "follow-ups",
       "title": "Follow-up review: email and LinkedIn",
       "every": 7,
-      "weekday": "Monday",
+      "weekday": "Wednesday",
       "where": "desktop",
       "ask": "Review email and LinkedIn for follow-ups",
-      "why": "Unanswered recruiter notes and four-day follow-ups are where referrals are won or lost.",
-      "evidence": [
-        {
-          "csv": "jobs/outreach.csv",
-          "column": "sent_date"
-        }
-      ]
+      "why": "Unanswered recruiter notes and four-day follow-ups are where referrals are won or lost. Recorded with due.py --done follow-ups after each review: one sent message is not a review.",
+      "evidence": []
     },
     {
       "id": "linkedin-search",
       "title": "LinkedIn tracker pull and standing searches",
       "every": 14,
-      "weekday": "Monday",
+      "weekday": "Tuesday",
       "where": "desktop",
       "ask": "Check LinkedIn",
       "why": "LinkedIn carries roles the board sweep cannot see. Needs the desktop app's browser, signed in.",
@@ -64,7 +60,7 @@
       "id": "discovery-rerun",
       "title": "Discovery re-run from the seed patterns",
       "every": 21,
-      "weekday": "Monday",
+      "weekday": "Thursday",
       "where": "anywhere",
       "ask": "Run the discovery search again",
       "why": "Web searches from the seed-job patterns find employers the board sweep's slug lists do not know yet.",

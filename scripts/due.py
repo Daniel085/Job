@@ -4,6 +4,9 @@
   python3 -I scripts/due.py                 every task: last run, next due, how to run it
   python3 -I scripts/due.py --hook          short form for the start of a Claude session: only
                                             what is due now or within two days
+  python3 -I scripts/due.py --hook --daily  the same, but once per session per day and only when something
+                                            is due; for the hook that runs on every message, so a session
+                                            kept open for days still hears about it
   python3 -I scripts/due.py --done ID       record that a task ran today (for work that leaves
                                             no file, such as a follow-up review with nothing to send)
   python3 -I scripts/due.py --json          the same table as JSON
@@ -35,6 +38,7 @@ import glob
 import json
 import os
 import re
+import select
 import subprocess
 import sys
 
@@ -237,12 +241,51 @@ def hook_text(root, today):
         place = " (desktop app browser)" if r["where"] == "desktop" else ""
         lines.append(f"- DUE: {r['title']}: {when}. To do it, {r['how']}{place}.")
     if len(now) > 5:
-        lines.append(f"- And {len(now) - 5} more; run python3 -I scripts/due.py for the full table.")
+        lines.append(f"- Also due: {'; '.join(r['title'] for r in now[5:])}. Run python3 -I scripts/due.py for the table.")
     for r in soon:
         lines.append(f"- Soon: {r['title']} on {r['due']}.")
-    lines.append("Mention what is due at the start of your first reply, once. Do not start any of it unasked. "
+    lines.append("Mention what is due at the start of your next reply, once. Do not start any of it unasked. "
                  "After a task that leaves no file is done, run: python3 -I scripts/due.py --done <id>")
     return "\n".join(lines)
+
+
+def hook_session():
+    """The session id Claude Code passes to a hook as JSON on standard input, or "" if there is none."""
+    try:
+        if sys.stdin is None or sys.stdin.isatty() or not select.select([sys.stdin], [], [], 2)[0]:
+            return ""
+        return str(json.loads(sys.stdin.read()).get("session_id") or "")
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
+def first_today(root, session, today):
+    """True the first time a session asks on a given day; remembers it in jobs/logs/reminder-shown.json."""
+    p = os.path.join(root, "jobs", "logs", "reminder-shown.json")
+    try:
+        with open(p) as f:
+            shown = json.load(f)
+        shown = shown if isinstance(shown, dict) else {}
+    except (OSError, ValueError):
+        shown = {}
+    day = today.isoformat()
+    if shown.get(session) == day:
+        return False
+    shown = {k: v for k, v in shown.items() if v == day}
+    shown[session] = day
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w") as f:
+        json.dump(shown, f, indent=1)
+    return True
+
+
+def daily_text(root, session, today):
+    """The reminder for a session's first message of the day, or "" when it was shown or nothing is due."""
+    if not first_today(root, session, today) or not os.path.exists(os.path.join(root, "Profile.md")):
+        return ""
+    if not any(r["state"] in ("overdue", "due today", "never run") for r in status(root, today)):
+        return ""
+    return hook_text(root, today)
 
 
 def table(rows):
@@ -256,6 +299,7 @@ def table(rows):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Show recurring work that is due.")
     ap.add_argument("--hook", action="store_true", help="short form for a session-start hook")
+    ap.add_argument("--daily", action="store_true", help="with --hook: once per session per day, only if something is due")
     ap.add_argument("--json", action="store_true", help="print JSON")
     ap.add_argument("--done", metavar="ID", help="record that task ID ran (today, or --date)")
     ap.add_argument("--date", help="date for --done (YYYY-MM-DD)")
@@ -266,7 +310,14 @@ def main(argv=None):
 
     if a.hook:
         try:
-            print(hook_text(a.root, today))
+            session = hook_session()
+            if a.daily:
+                text = daily_text(a.root, session, today)
+                if text:
+                    print(text)
+            else:
+                print(hook_text(a.root, today))
+                first_today(a.root, session, today)  # the first message need not repeat it
         except Exception as e:  # a broken schedule must never block a session from starting
             print(f"Recurring work: scripts/due.py could not read the schedule ({e}).")
         return 0

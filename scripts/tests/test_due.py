@@ -57,10 +57,12 @@ class Repo(unittest.TestCase):
         write(self.root, "jobs/snapshots/2026-11-30.json", "{}")
         write(self.root, "jobs/snapshots/gtm/2026-12-02.json", "{}")  # one-off searches do not count
         write(self.root, "jobs/Similar-Job-Postings.md",
-              "# Tracker\n## LinkedIn pass, November 16, 2026\n## Discovery Re-run, November 30, 2026\n"
+              "# Tracker\n## LinkedIn pass, November 16, 2026\n## Discovery Re-run, November 29, 2026\n"
+              "## Weekly round, November 30, 2026\n## Single find, December 1, 2026\n"
               "## Notes on January 4, 2027 plans\n")
         write(self.root, "jobs/outreach.csv", "id,sent_date\no1,2026-11-20\no2,2026-11-26\n")
         write(self.root, "interviews/acme-2026-10-01.md")
+        write(self.root, "jobs/cadence-log.json", json.dumps({"follow-ups": "2026-11-18"}))
         self.today = D("2026-12-02")
 
     def set_up_on(self, day):
@@ -79,10 +81,10 @@ class Repo(unittest.TestCase):
         self.assertEqual(r["board-sweep"]["last"], "2026-11-30")
         self.assertEqual(r["board-sweep"]["due"], "2026-12-07")
         self.assertEqual(r["board-sweep"]["state"], "ok")
-        self.assertEqual(r["weekly-round"]["last"], "2026-11-30")  # the future-dated heading is ignored
-        self.assertEqual(r["follow-ups"]["last"], "2026-11-26")
-        self.assertEqual(r["follow-ups"]["state"], "overdue")  # due Monday Nov 30
-        self.assertEqual(r["linkedin-search"]["due"], "2026-11-30")
+        self.assertEqual(r["weekly-round"]["last"], "2026-11-30")  # a single find on Dec 1 is not a round
+        self.assertEqual(r["follow-ups"]["last"], "2026-11-18")  # the message sent Nov 26 is not a review
+        self.assertEqual(r["follow-ups"]["state"], "overdue")  # due Wednesday Nov 25
+        self.assertEqual(r["linkedin-search"]["due"], "2026-11-24")
         self.assertEqual(r["resume-interview"]["state"], "overdue")
         self.assertEqual(r["profile-check"]["state"], "never run")
 
@@ -113,13 +115,13 @@ class Repo(unittest.TestCase):
             self.assertEqual(due.main(["--root", self.root, "--done", "follow-ups", "--date", "2026-12-01"]), 0)
         r = self.rows()
         self.assertEqual(r["follow-ups"]["last"], "2026-12-01")
-        self.assertEqual(r["follow-ups"]["due"], "2026-12-07")
+        self.assertEqual(r["follow-ups"]["due"], "2026-12-02")
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(due.main(["--root", self.root, "--done", "no-such-task"]), 2)
 
     def test_hook(self):
         text = due.hook_text(self.root, self.today)
-        self.assertIn("DUE: Follow-up review", text)
+        self.assertIn("Follow-up review", text)  # the sixth item is still named
         self.assertIn("never run", text)
         self.assertNotIn("Board sweep", text)  # not due until Monday Dec 7
         self.assertIn("Set my target roles", text)
@@ -128,10 +130,36 @@ class Repo(unittest.TestCase):
         os.remove(os.path.join(self.root, "Profile.md"))
         self.assertIn("not set up", due.hook_text(self.root, self.today))
 
+    def test_csv_evidence(self):
+        ev = {"csv": "jobs/outreach.csv", "column": "sent_date"}
+        self.assertEqual(due.evidence_date(self.root, ev, self.today), ("last", D("2026-11-26")))
+
+    def test_daily_reminder(self):
+        self.assertIn("DUE:", due.daily_text(self.root, "a", self.today))
+        self.assertEqual(due.daily_text(self.root, "a", self.today), "")  # once per session per day
+        self.assertIn("DUE:", due.daily_text(self.root, "b", self.today))  # another session hears it too
+        self.assertIn("DUE:", due.daily_text(self.root, "a", D("2026-12-03")))  # and so does the next day
+
+    def test_daily_reminder_is_silent_when_nothing_is_due(self):
+        off = [{"id": t["id"], "enabled": t["id"] == "board-sweep"} for t in due.load_schedule(self.root)]
+        write(self.root, "cadence.local.json", json.dumps({"tasks": off}))
+        self.assertEqual(due.daily_text(self.root, "a", self.today), "")
+
+    def hook(self, *args):
+        r = subprocess.run([sys.executable, "-I", os.path.join(SCRIPTS, "due.py"), "--hook", *args,
+                            "--root", self.root, "--today", "2026-12-02"], capture_output=True, text=True,
+                           input=json.dumps({"session_id": "s1", "prompt": "hello"}))
+        self.assertEqual(r.returncode, 0)
+        return r.stdout
+
+    def test_session_start_counts_as_the_days_reminder(self):
+        self.assertIn("DUE:", self.hook())
+        self.assertEqual(self.hook("--daily"), "")
+
     def test_hook_never_fails(self):
         os.remove(os.path.join(self.root, "cadence.json"))
         r = subprocess.run([sys.executable, "-I", os.path.join(SCRIPTS, "due.py"), "--hook", "--root", self.root],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL)
         self.assertEqual(r.returncode, 0)
         self.assertIn("could not read the schedule", r.stdout)
 
