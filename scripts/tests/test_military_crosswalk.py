@@ -232,6 +232,20 @@ class Draft(unittest.TestCase):
         self.assertIn("not what employers post", d["_about"])
         targets.build(d)
 
+    def test_draft_drops_bracketed_abbreviations_and_one_word_titles(self):
+        picked = [{"code": "49-1011.00", "title": "First-Line Supervisors of Mechanics"}]
+        d = mc.draft_targets("91B", "army", picked, {"49-1011.00": [
+            "Electrical and Instrumentation Supervisor (E and I Supervisor)", "Carman", "Inspector",
+            "Maintenance Supervisor", "Shop Foreman"]})
+        self.assertEqual(d["queries"], ["electrical and instrumentation supervisor", "maintenance supervisor", "shop foreman"])
+        self.assertIn("jobs the candidate actually held", d["_about"])
+
+    def test_picks_accept_occupation_codes(self):
+        codes = ["49-1011.00", "49-3031.00", "53-6051.07"]
+        self.assertEqual(mc.parse_picks("53-6051.07, 1", 3, codes), [3, 1])
+        with self.assertRaises(mc.CrosswalkError):
+            mc.parse_picks("99-9999.00", 3, codes)
+
     def test_picks_are_checked(self):
         self.assertEqual(mc.parse_picks("2, 1,2", 3), [2, 1])
         for bad in ("4", "0", "a"):

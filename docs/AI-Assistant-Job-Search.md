@@ -54,6 +54,8 @@ For a candidate whose record is military service (`docs/Military-Transition.md`)
 - Veterans' preference and employer veteran-hiring programs are noted in the entry and never added to the score.
 - "No civilian employer yet" is not a deduction by itself. Missing commercial software, profit-and-loss responsibility, or an industry are, where the posting asks for them.
 
+A requirement the profile does not yet speak to is not the same as one the candidate lacks. When a posting names a skill or tool that Profile.md neither shows nor rules out, mark it "not asked yet," give the score as a range, and ask before logging a number; deduct only for what the candidate confirms they have not done. Count a posting's duties as one "direct experience" row per distinct responsibility it names, three at most, so that splitting one duty into several rows cannot lift a score over the bar.
+
 The bar is 75. A role at or above it gets a full entry and a package. A role under it gets a row in the below-threshold table.
 
 Two deliberate exceptions are written into `CLAUDE.md`. A role shared by a friend or family member is packaged at 65 or above if the candidate accepts its location, with the location presented as their decision rather than a reason to exclude. And the candidate may ask for a package below the bar for reasons of their own (a local office, a former employer); the tracker records the score honestly and notes that the package was built at their request.

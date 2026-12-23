@@ -10,7 +10,7 @@ The rest of this repository guards against claiming too much. Here the more comm
 
 ## What to bring
 
-A resume and a LinkedIn profile are not required. Service records go in `setup/inputs/service/`, which is never committed. `setup/inputs/README.md` lists them; in order of usefulness:
+A resume and a LinkedIn profile are not required. Service records go in `setup/inputs/service/`, which is never committed. Before Claude reads them, `python3 -I scripts/scan-identity.py` lists any file and line that shows a Social Security number or DoD ID, without printing the number, so it can be blacked out first. `setup/inputs/README.md` lists them; in order of usefulness:
 
 1. Performance evaluations. They are the evidence for nearly everything.
 2. Award citations and narratives.

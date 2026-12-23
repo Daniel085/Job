@@ -99,7 +99,7 @@ You do not need a resume or a LinkedIn profile to start. If you are leaving or h
 - On the DD-214: the separation code, reentry code, and narrative reason for separation. No employer needs them, and Claude will not ask for them.
 - Anything classified or marked for controlled distribution does not go in this folder at all, redacted or not.
 
-Claude reads these files only to draft your Profile.md. If it finds a Social Security number in a file, it stops and tells you which file, and copies nothing from that page until you have redacted it. The folder is git-ignored.
+Claude reads these files only to draft your Profile.md. It first runs `python3 -I scripts/scan-identity.py`, which lists any file and line that shows a Social Security number or DoD ID without printing the number; you can run it yourself to check your redactions. A flagged file is not opened until you have replaced the digits with X. A PDF or image cannot be scanned this way: Claude reads it a page at a time and, if a page shows a number, stops on that file, tells you which, and copies nothing from that page.
 
 If you have none of these to hand, say so. Claude will build the profile by interviewing you, and you can add the documents later. To request your records: milConnect (DD-214, VMET), the JST website, or the National Archives for older service.
 

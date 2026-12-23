@@ -316,12 +316,20 @@ def title_pattern(title):
     return plain
 
 
+def clean_title(title):
+    """A posted title fit for a search: the abbreviation in brackets dropped ("Electrical and
+    Instrumentation Supervisor (E and I Supervisor)"), and a one-word title ("Inspector", "Carman")
+    refused, because as a search it matches every posting that contains the word."""
+    t = re.sub(r"\s*\([^)]*\)", "", title or "").strip(" ,;")
+    return t if len(t.split()) >= 2 else ""
+
+
 def draft_targets(code, branch, picked, with_titles):
     """A target-roles draft from the picked occupations. `with_titles` maps an occupation code to the
     job titles employers use for it (empty when the source was a file)."""
     queries, about = [], []
     for c in picked:
-        names = with_titles.get(c["code"]) or []
+        names = [t for t in (clean_title(n) for n in with_titles.get(c["code"]) or []) if t]
         about.append(c["title"])
         for n in (names[:6] if names else [c["title"]]):
             if n.lower() not in [q.lower() for q in queries]:
@@ -331,7 +339,9 @@ def draft_targets(code, branch, picked, with_titles):
     return {
         "_about": (f"DRAFT from the O*NET military crosswalk for {branch} {code.upper()}, for the candidate to edit: "
                    f"occupations picked were {'; '.join(about)}. Titles and queries are {note}. Read "
-                   "postings before trusting them, add exclusions, then save as jobs/target-roles.json. "
+                   "postings before trusting them, add the titles of the jobs the candidate actually held "
+                   "(from the assignments in Profile.md: the crosswalk knows the code, not the person), add "
+                   "exclusions, then save as jobs/target-roles.json. "
                    "The crosswalk says where to look, not what the candidate did. " + ATTRIBUTION),
         "preset": None,
         "titles": [p for p in (title_pattern(q) for q in queries) if p],
@@ -372,6 +382,10 @@ def report(code, branch, military, careers, picked_titles=None, hidden=0):
     if hidden:
         out.append(f"  {hidden} more are listed in the crosswalk without shared duties; --all shows them.")
     out.append("")
+    if any(c["preparation"] or c["pay_grade"] for c in careers):
+        out.append("\"Preparation\" is O*NET's estimate of how much service the occupation draws on (a first term, a "
+                   "first term plus further training, or a long career); the pay grade is where people in this code "
+                   "typically start doing that work. Both describe the code in general, not this candidate.")
     out.append("Next: go through the list with the candidate, then --pick the numbers they choose "
                "(add --targets FILE for a draft target-roles file).")
     if any(c["match"] != "file" for c in careers):
@@ -380,14 +394,19 @@ def report(code, branch, military, careers, picked_titles=None, hidden=0):
     return "\n".join(out)
 
 
-def parse_picks(text, n):
+def parse_picks(text, n, codes=None):
+    """Picks as numbers from the printed list. An occupation code (49-1011.00) works too, and does not
+    change when the list is shown to the candidate in another order."""
     picks = []
     for part in (text or "").split(","):
         part = part.strip()
         if not part:
             continue
+        if codes and part in codes:
+            part = str(codes.index(part) + 1)
         if not part.isdigit() or not 1 <= int(part) <= n:
-            raise CrosswalkError(f"--pick takes numbers from 1 to {n} from the printed list; got \"{part}\".")
+            raise CrosswalkError(f"--pick takes numbers from 1 to {n} from the printed list, or the occupation "
+                                 f"codes in square brackets beside them; got \"{part}\".")
         if int(part) not in picks:
             picks.append(int(part))
     return picks
@@ -399,7 +418,7 @@ def main(argv=None):
     ap.add_argument("--branch", choices=BRANCHES, default="all")
     ap.add_argument("--file", help="a crosswalk CSV you downloaded, instead of the web service")
     ap.add_argument("--columns", action="store_true", help="with --file: show which columns were recognized")
-    ap.add_argument("--pick", help="numbers from the list, comma-separated")
+    ap.add_argument("--pick", help="numbers from the list, or occupation codes such as 49-1011.00, comma-separated")
     ap.add_argument("--targets", help="write a draft target-roles file from the picked occupations")
     ap.add_argument("--limit", type=int, default=40)
     ap.add_argument("--all", action="store_true",
@@ -429,7 +448,7 @@ def main(argv=None):
         careers = ranked(careers, args.limit)
         if not args.file and not args.all:
             careers, hidden = closest(careers, meta.get("total", 0))
-        picks = parse_picks(args.pick, len(careers)) if args.pick else []
+        picks = parse_picks(args.pick, len(careers), [c["code"] for c in careers]) if args.pick else []
         picked = [careers[i - 1] for i in picks]
         titles = {}
         if picked and key and not args.file:

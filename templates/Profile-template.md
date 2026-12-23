@@ -79,13 +79,13 @@
 
 ### Terms and their plain equivalents
 
-<!-- Every acronym or military term that appears anywhere in this profile, with the wording a civilian reader gets instead. Claude uses this list when writing, and scripts/resume-checks.py flags military terms left in a resume. Add to it whenever a term comes up. -->
+<!-- Every acronym or military term that appears anywhere in this profile, with the wording a civilian reader gets instead. Claude uses this list when writing, and scripts/resume-checks.py flags military terms left in a resume. Add to it whenever a term comes up. A translation Claude proposed is a draft until the Confirmed cell is filled; once it is, packages use it without asking again. -->
 
-| Term | Plain words |
-|------|-------------|
-| [NCOIC] | [supervisor of the section] |
-| [GCSS-Army] | [the Army's SAP-based supply and maintenance system] |
-| [CSDP inspection] | [the Army's recurring audit of a unit's property and supply records] |
+| Term | Plain words | Confirmed |
+|------|-------------|-----------|
+| [NCOIC] | [supervisor of the section] | [yes, Month Year / blank until you say yes] |
+| [GCSS-Army] | [the Army's SAP-based supply and maintenance system] | |
+| [CSDP inspection] | [the Army's recurring audit of a unit's property and supply records] | |
 
 ### Not to be written anywhere
 
