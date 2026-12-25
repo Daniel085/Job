@@ -31,6 +31,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import jobdata as jd  # noqa: E402
 import targets  # noqa: E402
 
 
@@ -187,7 +188,7 @@ def ashby(slug):
             "date": (j.get("publishedAt") or "")[:10],
             "first_published": (j.get("publishedAt") or "")[:10],
             "url": j.get("jobUrl"),
-            "remote": bool(j.get("isRemote")),
+            "remote": jd.ashby_remote(j),
             "comp": comp,
             "dept": j.get("department", ""),
             "desc": j.get("descriptionPlain", ""),

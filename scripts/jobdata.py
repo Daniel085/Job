@@ -159,6 +159,16 @@ def remote_rule(location="", remote=None, text=""):
     return "unknown"
 
 
+def ashby_remote(j):
+    """True when an Ashby posting can be done remotely. isRemote alone is wrong both ways: it is true for
+    hybrid roles, and empty on some postings whose location is "Remote (US)"."""
+    places = [j.get("location")] + [s.get("location") for s in j.get("secondaryLocations") or []]
+    if any("remote" in (p or "").lower() for p in places):
+        return True
+    kind = (j.get("workplaceType") or "").lower()
+    return kind == "remote" if kind else bool(j.get("isRemote"))
+
+
 def norm_title(t):
     t = (t or "").lower()
     t = re.sub(r"\(.*?\)|\[.*?\]", " ", t)

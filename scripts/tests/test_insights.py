@@ -205,6 +205,34 @@ class ReviewRegressions(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("different title filters", r.stderr)
 
+    def test_changed_filter_compares_the_titles_both_keep(self):
+        """An edited filter must not stop the report, or make a newly dropped title look closed."""
+        with tempfile.TemporaryDirectory() as tmp:
+            write_snaps(tmp, [
+                snap("2026-01-01", ("Product Manager A", "a", ""), ("Product Manager B", "b", ""),
+                     ("Director of Production", "p", ""), filt={"preset": "pm", "titles": "product", "exclude": ""}),
+                snap("2026-01-15", ("Product Manager A", "a", ""), ("Product Manager C", "c", ""),
+                     ("Program Lead", "l", ""), filt={"preset": "pm", "titles": r"product(?!ion)|program", "exclude": ""}),
+            ])
+            st = self.statuses(tmp, "--dir", tmp)
+            md = run("hiring-signals.py", "--dir", tmp)
+        self.assertEqual(st, {"a": "open", "b": "closed", "c": "new"})
+        self.assertIn("left out: 1 from 2026-01-01, 1 from 2026-01-15", md)
+
+    def test_ashby_remote(self):
+        cases = [
+            ({"isRemote": True, "workplaceType": "Hybrid", "location": "San Francisco"}, False),
+            ({"isRemote": False, "workplaceType": "OnSite", "location": "New York"}, False),
+            ({"isRemote": True, "workplaceType": "Remote", "location": "San Francisco"}, True),
+            ({"isRemote": None, "workplaceType": None, "location": "Remote (US)"}, True),
+            ({"isRemote": None, "workplaceType": None, "location": "Austin"}, False),
+            ({"isRemote": True, "location": "Austin"}, True),
+            ({"isRemote": True, "workplaceType": "Hybrid", "location": "San Francisco",
+              "secondaryLocations": [{"location": "United States, Remote"}]}, True),
+        ]
+        for posting, want in cases:
+            self.assertIs(jd.ashby_remote(posting), want, posting)
+
     def test_company_name_matches_slug(self):
         md = run("hiring-signals.py", "--dir", os.path.join(EX, "snapshots"), "--company", "Northwind Payments")
         self.assertIn("| northwind | 3 |", md)

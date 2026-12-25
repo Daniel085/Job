@@ -22,12 +22,15 @@ posting for a chart or spreadsheet.
              newer snapshot, or to the last snapshot that showed it, for a closed posting
 
 The signal is only as wide as the sweep: boards not in the slug lists, and roles the title filter
-drops, are invisible here. Workday and other systems are not snapshotted. Two snapshots made with
-different title filters are refused, since a posting missing from one would look closed.
+drops, are invisible here. Workday and other systems are not snapshotted. When the two snapshots were
+made with different title filters, only titles both filters keep are compared, and the report says so: a
+title that one of them drops would look new or closed. If the filters have no posting in common, there is
+nothing to compare and the script stops.
 """
 import argparse
 import csv
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -93,6 +96,27 @@ def compare(snaps):
     return old, new, rows, unanswered
 
 
+def common_titles(snaps):
+    """The snapshots cut to the titles that both of the last two filters keep, and a note when that applied."""
+    f_old, f_new = snaps[-2].get("filter"), snaps[-1].get("filter")
+    if not f_old or not f_new or (f_old.get("titles"), f_old.get("exclude") or "") == (f_new.get("titles"), f_new.get("exclude") or ""):
+        return snaps, ""
+
+    def keeps(title):
+        return all(re.search(f.get("titles") or "", title, re.I)
+                   and not (f.get("exclude") and re.search(f["exclude"], title, re.I)) for f in (f_old, f_new))
+
+    cut = [dict(s, jobs=[j for j in s["jobs"] if keeps(j.get("title") or "")]) for s in snaps]
+    left = [len(s["jobs"]) for s in cut[-2:]]
+    if not any(left):
+        sys.exit(f"The two snapshots used different title filters ({snaps[-2]['date']} and {snaps[-1]['date']}) with no "
+                 "posting in common, so there is nothing to compare. If you changed your target roles, the next sweep "
+                 "makes a pair that compares; until then use --old and --new on two snapshots from the same filter.")
+    out = [len(s["jobs"]) - n for s, n in zip(snaps[-2:], left)]
+    return cut, (f"The title filter changed between the two sweeps, so only titles both filters keep are compared "
+                 f"(left out: {out[0]} from {snaps[-2]['date']}, {out[1]} from {snaps[-1]['date']}).")
+
+
 def describe(j):
     bits = [j.get("location") or "", j.get("comp") or ""]
     if j.get("first_published"):
@@ -102,7 +126,7 @@ def describe(j):
     return f"{j['company']}: {j['title']} ({'; '.join(b for b in bits if b)})"
 
 
-def report(old, new, rows, unanswered, company=None):
+def report(old, new, rows, unanswered, company=None, note=""):
     if company:
         rows = [r for r in rows if jd.same_company(r["company"], company)]
         unanswered = [u for u in unanswered if jd.same_company(u["company"], company)]
@@ -112,6 +136,8 @@ def report(old, new, rows, unanswered, company=None):
     if boards:
         out.append(f"Boards checked in the newer sweep: {len(boards)}; did not answer: {len(bad)}"
                    + (f" ({', '.join(bad)})." if bad else "."))
+    if note:
+        out.append(note)
     if unanswered:
         n = len(unanswered)
         out.append(f"Not counted as closed, because their board did not answer: {n} posting{'s' if n != 1 else ''}.")
@@ -164,14 +190,9 @@ def main():
     if len(snaps) < 2:
         sys.exit(f"Need two snapshots; found {len(snaps)} in {directory or jd.path('jobs', 'snapshots')}. "
                  "Run scripts/sweep-boards.py on two different days first.")
-    f_old, f_new = snaps[-2].get("filter"), snaps[-1].get("filter")
-    if f_old and f_new and (f_old.get("titles"), f_old.get("exclude")) != (f_new.get("titles"), f_new.get("exclude")):
-        sys.exit(f"The two snapshots used different title filters ({snaps[-2]['date']}: {f_old.get('preset')}, "
-                 f"{snaps[-1]['date']}: {f_new.get('preset')}), so postings missing from one are not closed. "
-                 "If you changed your target roles, the next sweep makes a pair that compares; until then use "
-                 "--old and --new on two snapshots from the same filter.")
+    snaps, note = common_titles(snaps)
     old, new, rows, unanswered = compare(snaps)
-    print(report(old, new, rows, unanswered, a.company))
+    print(report(old, new, rows, unanswered, a.company, note))
     if a.csv:
         fields = ["status", "company", "title", "url", "first_published", "first_seen", "days_open", "location", "remote", "comp"]
         with open(a.csv, "w", newline="") as f:

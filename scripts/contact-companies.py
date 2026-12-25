@@ -28,6 +28,9 @@ import urllib.request
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import jobdata as jd  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import targets  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -89,7 +92,7 @@ def boards_for(slug):
                                "updated": j.get("updated_at", "")[:10]} for j in d["jobs"]]
     d = get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}")
     if d and d.get("jobs") is not None:
-        return "ashby", [{"title": j["title"], "location": (j.get("location") or "") + (" (remote)" if j.get("isRemote") else ""),
+        return "ashby", [{"title": j["title"], "location": (j.get("location") or "") + (" (remote)" if jd.ashby_remote(j) else ""),
                           "url": j.get("jobUrl", ""), "updated": (j.get("publishedAt") or "")[:10]} for j in d["jobs"]]
     d = get(f"https://api.lever.co/v0/postings/{slug}?mode=json")
     if isinstance(d, list) and d:

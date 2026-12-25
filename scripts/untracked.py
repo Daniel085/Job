@@ -13,7 +13,7 @@ when its link appears in pipeline.csv or the tracker, or when pipeline.csv alrea
 company and title (any stage, screened_out included). Everything else is listed, newest first, with the
 quick screens applied as labels rather than drops, so the round still logs each screen-out:
   stale     first published more than --max-age days ago (60 by default)
-  not-remote  the posting says nothing about remote work
+  not-remote  the posting says nothing about remote work, or its board marks it hybrid or on-site
 Rows labeled only "ok" are the ones to read and score.
 """
 import argparse

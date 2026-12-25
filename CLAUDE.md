@@ -285,7 +285,7 @@ When the seed patterns are confirmed, when the user says "set my target roles" o
 2. Keep `titles` broad enough to catch the employer's variants ("Manager, Accounting" as well as "Accounting Manager") and `exclude` narrow: an excluded title is never logged
 3. Show the user the titles, exclusions, and queries in plain words, and save the file on their yes
 4. Check whether the company lists in `scripts/sweep-boards.py` suit the field. They are mostly software companies; for other fields, ask which employers the user cares about and add their boards, Workday sites (`workday-search.py`), or careers pages (`jobs/watchlist.txt`)
-5. Tell the user that after a change, `hiring-signals.py` has nothing to compare until the second sweep with the new titles
+5. Tell the user that after a change, `hiring-signals.py` compares only the titles both filters keep, and has nothing to compare if they share none, until the second sweep with the new titles
 
 ### Adding a Single Job Posting
 
