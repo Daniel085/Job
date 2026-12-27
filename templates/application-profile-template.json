@@ -10,6 +10,8 @@
     "phone_device_type": "Mobile",
     "country": "United States of America",
     "state": "Your state",
+    "location": "",
+    "_location_note": "City, State as a resume header or a form's location field shows it. Left empty, Profile.md's Location line is used",
     "address": "You type the street address, city, and postal code yourself"
   },
   "standard_answers": {

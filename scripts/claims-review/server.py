@@ -30,6 +30,9 @@ fixed in the resume (it then disappears), marked "keep as is", or, for findings 
 in claims.json under "check_decisions", keyed by the finding's exact text, so a changed finding has to be decided
 again. A finding sent to the interview counts as decided: the package can go out now, and what the interview finds
 reaches later packages through Profile.md.
+A missing location can also be set from the page: typed, or recalled from the profile (contact.location in
+applications/application-profile.json, else the Location line in Profile.md). It is written into the resume header
+and recorded in claims.json under "header_location", so it can be changed or removed there later.
 """
 import datetime
 import hashlib
@@ -47,6 +50,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 APPS = os.path.join(ROOT, "applications")
 HERE = os.path.dirname(os.path.abspath(__file__))
+PROFILE = os.path.join(ROOT, "Profile.md")
 CHROME_APP = "Google Chrome"
 # On macOS, Chrome launched as a bare binary can fail at startup (path_service 1001), so it is launched through
 # LaunchServices with its own profile. Elsewhere, the binary is run directly.
@@ -195,7 +199,8 @@ def resume_checks(pkg, data):
             f["interview"] = f["check"] in INTERVIEW_CHECKS
             if f["interview"]:
                 f["interview_prompt"] = interview_prompt(pkg, f)
-        return {"findings": found, "posting": os.path.relpath(posting, ROOT) if posting else None}
+        return {"findings": found, "posting": os.path.relpath(posting, ROOT) if posting else None,
+                "location": {"set": header_location(pkg, data, resume[0]), "profile": profile_location()}}
     except Exception as e:  # a checker fault must not take the review page down
         return {"findings": [], "posting": None, "error": str(e)}
 
@@ -243,6 +248,80 @@ def decide_check(pkg, key, body):
     return data
 
 
+# ---------- location in the resume header ----------
+
+CONTACT_RE = re.compile(r'<header\b.*?<div class="contact-info[^"]*"[^>]*>\s*', re.S)
+LOCATION_SEP = " <span>|</span>\n      "
+
+
+def profile_location():
+    """The candidate's location as a header shows it ("Portland, Oregon"), or None when no profile has one."""
+    found = None
+    try:
+        contact = json.loads(read(os.path.join(APPS, "application-profile.json"))).get("contact") or {}
+        found = contact.get("location") or ", ".join(x for x in (contact.get("city"), contact.get("state")) if x)
+        if "," not in (found or ""):
+            found = None  # a state alone is not enough; Profile.md may have the city
+    except (OSError, ValueError, AttributeError):
+        pass
+    if not found and os.path.isfile(PROFILE):
+        m = re.search(r"^[-*]?\s*\*\*Location:\*\*[ \t]*(.+)$", read(PROFILE), re.M)
+        found = re.sub(r"\s*(\(.*?\)|<!--.*?-->)", "", m.group(1)).strip() if m else None
+    if not found or found.startswith("["):
+        return None
+    return re.sub(r"(,[^,]+),\s*(United States( of America)?|USA?|U\.S\.A?\.?)$", r"\1", found.strip())
+
+
+def header_location(pkg, data, fname):
+    """The location this tool put in the header, while it is still there as written."""
+    text = (data.get("header_location") or {}).get("text")
+    if not text:
+        return None
+    src = read(safe_file(pkg, fname))
+    m = CONTACT_RE.search(src)
+    return text if m and src.startswith(esc_for(fname, text) + LOCATION_SEP, m.end()) else None
+
+
+def set_location(pkg, body):
+    """Put a location first in the resume header, replace the one set here before, or (empty text) remove it."""
+    data = load(pkg)
+    resume = [f for f in files_of(pkg) if f.endswith(".html")]
+    if not resume:
+        raise ValueError("this package has no resume")
+    fname = resume[0]
+    text = re.sub(r"\s+", " ", str(body.get("text") or "")).strip()
+    mod = _load_checks()
+    if text and not mod.is_location(text):
+        raise ValueError('write the location as "City, State", "City, Country", or "Remote, US"')
+    path = safe_file(pkg, fname)
+    src = read(path)
+    m = CONTACT_RE.search(src)
+    if not m:
+        raise ValueError("no contact line found in the resume header; add the location by hand")
+    head, rest = src[:m.end()], src[m.end():]
+    old = header_location(pkg, data, fname)
+    if old:
+        rest = rest[len(esc_for(fname, old) + LOCATION_SEP):]
+    elif not text:
+        raise ValueError("no location set here to remove; edit the resume header by hand")
+    elif not mod.check_location(mod.parse(src)):
+        raise ValueError("the resume header already has a location; change it in the resume")
+    new = head + (esc_for(fname, text) + LOCATION_SEP if text else "") + rest
+    if text and mod.check_location(mod.parse(new)):
+        raise ValueError("that location would not be read from the header; the resume was not changed")
+    write(path, new)
+    if text:
+        data["header_location"] = {"text": text, "at": now()}
+    else:
+        data.pop("header_location", None)
+    dec = data.get("check_decisions") or {}
+    current = {f["key"] for f in resume_checks(pkg, data)["findings"]}
+    for k in [k for k, d in dec.items() if d.get("check") == "location" and k not in current]:
+        dec.pop(k)
+    save(pkg, data)
+    return data
+
+
 # ---------- checklist sync ----------
 
 STATUS_WORD = {"pending": "PENDING", "approved": "Approved", "edited": "Edited", "rejected": "Rejected"}
@@ -275,6 +354,9 @@ def sync_checklist(pkg, data):
     if asked:
         lines += ["", "Resume checks sent to the resume interview (answers reach later packages through Profile.md):"]
         lines += ["- %s (%s): %s Prompt: %s" % (k["check"], k["at"][:10], k["message"], k.get("prompt", "")) for k in asked]
+    where = data.get("header_location")
+    if where:
+        lines += ["", "Location set in the resume header: %s (%s)." % (where["text"], where["at"][:10])]
     lines += ["", end]
     a, b = s.index(start), s.index(end) + len(end)
     write(p, s[:a] + "\n".join(lines) + s[b:])
@@ -577,6 +659,9 @@ class H(BaseHTTPRequestHandler):
                 return self.j({"ok": True})
             if len(parts) == 5 and parts[:2] == ["api", "pkg"] and parts[3] == "check":
                 decide_check(parts[2], parts[4], body)
+                return self.j({"ok": True})
+            if len(parts) == 4 and parts[:2] == ["api", "pkg"] and parts[3] == "location":
+                set_location(parts[2], body)
                 return self.j({"ok": True})
             if len(parts) == 4 and parts[:2] == ["api", "pkg"] and parts[3] == "render":
                 return self.j({"ok": True, "results": render(parts[2])})

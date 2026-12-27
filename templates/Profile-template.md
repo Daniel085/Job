@@ -10,6 +10,7 @@
 
 - **Email:** [your.email@example.com]
 - **Phone:** [Your phone number]
+- **Location:** [City, State]
 - **LinkedIn:** [linkedin.com/in/yourprofile]
 - **GitHub:** [github.com/yourusername] *(Optional - remove if not applicable)*
 

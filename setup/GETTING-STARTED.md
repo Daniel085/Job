@@ -127,7 +127,7 @@ Review the claims on the review page. Ask Claude to start it ("open the claims r
 python3 -I scripts/claims-review/server.py        # then open http://127.0.0.1:8765
 ```
 
-In the desktop app it opens in the browser pane. Each claim is highlighted in the resume and letter as they will print. Press A to approve, E to edit (your edit is written into the document), R to reject. Fix anything the line-break check flags, and decide each item in the resume checks: fix it, or press Keep as is. When nothing is pending, press Render PDFs; both files are built and their page counts checked. You can try the page first on the bundled examples: `python3 -I scripts/claims-review/server.py 8765 examples/applications`.
+In the desktop app it opens in the browser pane. Each claim is highlighted in the resume and letter as they will print. Press A to approve, E to edit (your edit is written into the document), R to reject. Fix anything the line-break check flags, and decide each item in the resume checks: fix it, or press Keep as is. If your resume shows no location, you can type one there, or take it from your profile, and press Set as. When nothing is pending, press Render PDFs; both files are built and their page counts checked. You can try the page first on the bundled examples: `python3 -I scripts/claims-review/server.py 8765 examples/applications`.
 
 If you would rather answer in chat, reply by number ("1 and 2 yes. 3: that number was for the whole platform, not my product; say 'the platform's' not 'my'. 4 cut") and Claude applies it the same way. Corrections also go into your profile and the phrase linter. Open the checklist, follow it, and submit. Then tell Claude:
 

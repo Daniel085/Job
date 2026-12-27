@@ -153,7 +153,7 @@ def is_contact(item):
 def is_location(item):
     if is_contact(item) or len(item.split()) > 6:
         return False
-    return bool(re.search(r"\bRemote\b", item) or re.fullmatch(r"[A-Z][\w .'-]+,\s*[A-Z][\w .]+", item)
+    return bool(re.search(r"\bRemote\b", item) or re.fullmatch(r"[A-Z][\w .'-]+(,\s*[A-Z][\w .'-]+){1,2}", item)
                 or re.search(r"\b(Area|County)$", item))
 
 

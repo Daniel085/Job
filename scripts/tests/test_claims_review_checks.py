@@ -100,5 +100,84 @@ class CheckGate(unittest.TestCase):
             self.srv.decide_check(self.pkg, "000000000000", {"action": "keep"})
 
 
+
+class SetLocation(CheckGate):
+    """The location finding can be settled from the page: typed, or recalled from the profile."""
+
+    def setUp(self):
+        super().setUp()
+        self.srv.PROFILE = os.path.join(self.tmp, "Profile.md")
+        self.path = os.path.join(self.tmp, self.pkg, "resume-acme-pm.html")
+        self.src = RESUME.replace("<h1>Pat Example</h1>", """<header><h1>Pat Example</h1>
+    <div class="contact-info">
+      555-010-0199 <span>|</span>
+      <a href="mailto:pat@example.com">pat@example.com</a>
+    </div></header>""")
+        with open(self.path, "w") as f:
+            f.write(self.src)
+
+    def resume(self):
+        with open(self.path) as f:
+            return f.read()
+
+    def has_location_finding(self):
+        return any(f["check"] == "location" for f in self.findings())
+
+    def checks(self):
+        return self.srv.resume_checks(self.pkg, self.srv.load(self.pkg))
+
+    def test_set_change_and_remove(self):
+        self.assertTrue(self.has_location_finding())
+        self.srv.set_location(self.pkg, {"text": "  Portland,  Oregon "})
+        self.assertFalse(self.has_location_finding())
+        self.assertIn("Portland, Oregon <span>|</span>\n      555-010-0199", self.resume())
+        self.assertEqual(self.checks()["location"]["set"], "Portland, Oregon")
+        self.srv.set_location(self.pkg, {"text": "Remote, US"})
+        self.assertNotIn("Portland", self.resume())
+        self.assertIn("Remote, US", self.resume())
+        self.srv.set_location(self.pkg, {"text": ""})
+        self.assertEqual(self.resume(), self.src)
+        self.assertTrue(self.has_location_finding())
+        self.assertNotIn("header_location", self.srv.load(self.pkg))
+
+    def test_text_that_is_not_a_location_changes_nothing(self):
+        for bad in ("somewhere nice", "pat@example.com", "<b>Portland</b>, Oregon"):
+            with self.assertRaises(ValueError):
+                self.srv.set_location(self.pkg, {"text": bad})
+        self.assertEqual(self.resume(), self.src)
+
+    def test_a_location_written_by_hand_is_left_alone(self):
+        by_hand = self.src.replace("555-010-0199", "Salem, Oregon <span>|</span> 555-010-0199")
+        with open(self.path, "w") as f:
+            f.write(by_hand)
+        for text in ("Portland, Oregon", ""):
+            with self.assertRaises(ValueError):
+                self.srv.set_location(self.pkg, {"text": text})
+        self.assertEqual(self.resume(), by_hand)
+
+    def test_setting_a_location_clears_an_earlier_keep(self):
+        f = next(x for x in self.findings() if x["check"] == "location")
+        self.srv.decide_check(self.pkg, f["key"], {"action": "keep"})
+        self.srv.set_location(self.pkg, {"text": "Toronto, Ontario, Canada"})
+        self.assertEqual(self.srv.load(self.pkg)["check_decisions"], {})
+
+    def test_profile_location(self):
+        self.assertIsNone(self.srv.profile_location())
+        with open(self.srv.PROFILE, "w") as f:
+            f.write("## Contact\n- **Location:** Portland, Oregon (remote)\n")
+        self.assertEqual(self.srv.profile_location(), "Portland, Oregon")
+        form = os.path.join(self.tmp, "application-profile.json")
+        with open(form, "w") as f:
+            json.dump({"contact": {"state": "Oregon"}}, f)
+        self.assertEqual(self.srv.profile_location(), "Portland, Oregon")
+        with open(form, "w") as f:
+            json.dump({"contact": {"location": "Salem, Oregon, United States"}}, f)
+        self.assertEqual(self.srv.profile_location(), "Salem, Oregon")
+        with open(self.srv.PROFILE, "w") as f:
+            f.write("- **Location:** [City, State]\n")
+        os.remove(form)
+        self.assertIsNone(self.srv.profile_location())
+
+
 if __name__ == "__main__":
     unittest.main()
