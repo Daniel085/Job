@@ -1,0 +1,519 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<!-- The page of the pipeline dashboard: stored unchanged as files/index.html in a claude.ai dashboard artifact by the pipeline-dashboard skill. It reads two datasets, roles (jobs/pipeline.csv) and outreach (jobs/outreach.csv). -->
+<style>
+  /* Layout: what needs doing first (tiles, then to-do tables), how the week went, then what works; history closed at the foot. */
+  .jp { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg); }
+  .jp h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .jp h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-md); text-wrap: balance; }
+  .jp h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+  .jp .lede { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; max-width: 70ch; line-height: 1.5; }
+  .jp .lede b, .jp .note b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .jp .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .jp .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; max-width: 70ch; line-height: 1.5; }
+  .jp h2 + .note { margin: calc(-1 * var(--cds-gap-sm)) 0 var(--cds-gap-md); }
+  .jp .empty { color: var(--color-fg-muted); margin: 0; }
+
+  .jp .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: var(--cds-gap-md); margin: 0; }
+  .jp .tile { display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+  .jp .tile dt { order: 0; }
+  .jp .tile dd { margin: 0; }
+  .jp .tile .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .jp .tile .s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .jp .tile.due.on { border-color: var(--color-warn); }
+  .jp .tile.due.on .v { color: var(--color-warn); }
+
+  .jp .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--cds-gap-lg); }
+  .jp .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--cds-gap-lg); }
+  .jp .three > div { min-width: 0; }
+
+  .jp .chart { position: relative; min-height: 200px; }
+  .jp .chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .jp .chart svg text.val { fill: var(--color-fg); }
+  .jp .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+
+  .jp .rates { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-height: 96px; }
+  .jp .rrow { display: grid; grid-template-columns: minmax(5rem, 8.5rem) 1fr auto; gap: var(--cds-gap-sm); align-items: center; }
+  .jp .rrow .lab { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+  .jp .rrow .track { height: 14px; border-radius: var(--cds-radius); background: var(--cds-chart-grid); overflow: hidden; }
+  .jp .rrow .bar { height: 100%; border-radius: var(--cds-radius); min-width: 2px; }
+  .jp .rrow .val { min-width: 3rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jp .rrow .val .m { color: var(--color-fg-muted); }
+
+  .jp .scroll { overflow-x: auto; }
+  .jp .scroll:focus-visible, .jp summary:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .jp table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .jp th, .jp td { text-align: left; padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); vertical-align: top; line-height: 1.45; }
+  .jp th:first-child, .jp td:first-child { padding-left: 0; }
+  .jp th:last-child, .jp td:last-child { padding-right: 0; }
+  .jp tbody tr:last-child td { border-bottom: 0; }
+  .jp th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .jp td.num, .jp th.num { text-align: right; white-space: nowrap; }
+  .jp td.date { white-space: nowrap; color: var(--color-fg-muted); }
+  .jp td.who { min-width: 13ch; }
+  .jp td.long { min-width: 18ch; max-width: 52ch; }
+  .jp td.msg { color: var(--color-fg-muted); }
+  .jp td .co { display: block; font-weight: var(--cds-font-weight-medium); }
+  .jp td .sub { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .jp .tag { display: inline-block; padding: 0 var(--cds-pad-sm); border-radius: 999px; border: 1px solid var(--color-ok); color: var(--color-fg); white-space: nowrap; }
+  .jp .tag.good { border-color: var(--color-ok); }
+
+  .jp details.more { border-top: 1px solid var(--color-border-line); padding: var(--cds-pad-md) 0 0; margin-top: var(--cds-gap-md); }
+  .jp details.more:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .jp details.more > summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .jp details.more > summary .c { color: var(--color-fg-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .jp details.more[open] > summary { margin-bottom: var(--cds-gap-sm); }
+  .jp [data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="jp">
+  <header id="top">
+    <h1>Job Search Pipeline</h1>
+    <p class="lede"><b data-draw="applied" data-source="summary" data-field="applied" data-row="0">—</b> applications sent so far. <b data-draw="answered" data-source="summary" data-field="answered" data-row="0">—</b> have an answer, and <b data-draw="interviews" data-source="summary" data-field="interviews" data-row="0">—</b> reached a recruiter screen or interview. <b data-draw="replies" data-source="summary" data-field="replies" data-row="0">—</b> of <b data-draw="sent" data-source="summary" data-field="messages" data-row="0">—</b> outreach messages have a reply.</p>
+  </header>
+
+  <dl class="tiles" id="tiles">
+    <div class="tile card due"><dt>Follow-up due</dt><dd class="v" data-draw="t-due" data-source="summary" data-field="follow_up_due" data-row="0">—</dd><dd class="s">Applied 14 or more days ago, no answer</dd></div>
+    <div class="tile card"><dt>Ready to submit</dt><dd class="v" data-draw="t-prepared" data-source="summary" data-field="prepared" data-row="0">—</dd><dd class="s">Package built, not sent</dd></div>
+    <div class="tile card"><dt>Outreach awaiting a reply</dt><dd class="v" data-draw="t-out" data-source="summary" data-field="outreach_waiting" data-row="0">—</dd><dd class="s">Messages with no reply recorded</dd></div>
+    <div class="tile card"><dt>Applied this week</dt><dd class="v" data-draw="t-week" data-source="summary" data-field="applied_this_week" data-row="0">—</dd><dd class="s">Sunday to Saturday</dd></div>
+  </dl>
+
+  <section class="card" id="active" hidden>
+    <h2 id="active-h">Screens and interviews</h2>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="active-h">
+      <table data-source="applied_list" data-row-key="id">
+        <thead><tr><th scope="col" data-field="company">Company and role</th><th scope="col" data-field="status">Stage</th><th scope="col" data-field="next_step">Next step</th></tr></thead>
+        <tbody data-draw="active-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="follow-up">
+    <h2 id="follow-up-h">Follow up on these applications</h2>
+    <p class="note">Applied 14 or more days ago with no answer, longest wait first.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="follow-up-h">
+      <table data-source="applied_list" data-row-key="id">
+        <thead><tr><th scope="col" data-field="company">Company and role</th><th scope="col" class="num" data-field="days">Days</th><th scope="col" data-field="next_step">Next step</th></tr></thead>
+        <tbody data-draw="follow-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="ready">
+    <h2 id="ready-h">Ready to submit</h2>
+    <p class="empty" id="ready-empty" hidden>No packages are waiting to be sent.</p>
+    <div class="scroll" id="ready-table" tabindex="0" role="region" aria-labelledby="ready-h">
+      <table data-source="prepared_list" data-row-key="id">
+        <thead><tr><th scope="col" data-field="company">Company and role</th><th scope="col" data-field="next_step">Next step</th></tr></thead>
+        <tbody data-draw="prepared-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="outreach">
+    <h2 id="outreach-h">Outreach awaiting a reply</h2>
+    <p class="note">Sent in the last 30 days, newest first.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="outreach-h">
+      <table data-source="waiting_outreach" data-row-key="id">
+        <thead><tr><th scope="col" data-field="sent_date">Sent</th><th scope="col" data-field="company">Contact</th><th scope="col" data-field="purpose">About</th><th scope="col" data-field="next_step">Next step</th></tr></thead>
+        <tbody data-draw="outreach-rows"></tbody>
+      </table>
+    </div>
+    <details class="more" id="outreach-older">
+      <summary>Older than 30 days <span class="c">(<span data-draw="c-older" data-source="summary" data-field="outreach_older" data-row="0">—</span>)</span></summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Outreach older than 30 days">
+        <table data-source="waiting_outreach" data-row-key="id">
+          <thead><tr><th scope="col" data-field="sent_date">Sent</th><th scope="col" data-field="company">Contact</th><th scope="col" data-field="purpose">About</th><th scope="col" data-field="next_step">Next step</th></tr></thead>
+          <tbody data-draw="outreach-old-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <div class="two">
+    <section class="card" id="weekly">
+      <h2>Applications per week</h2>
+      <div class="chart" data-draw="weekchart" data-source="weekly"></div>
+      <p class="note">The last 12 weeks at most, Sunday to Saturday, by submitted date. The lighter bar is the week in progress.</p>
+    </section>
+    <section class="card" id="funnel">
+      <h2>From evaluated to interview</h2>
+      <div class="rates" data-draw="funnel" data-source="funnel"></div>
+      <p class="note">Evaluated roles were scored against the profile, out of <b data-draw="seen" data-source="summary" data-field="seen" data-row="0">—</b> postings seen; the rest were screened out before scoring.</p>
+    </section>
+  </div>
+
+  <section class="card" id="answers">
+    <h2>What gets an answer</h2>
+    <p class="note">Share of applications answered, by how the role was found, whether it had a referral, and its fit score. An answer is a screen invitation or a rejection; an application still waiting counts as unanswered. <span id="all-rej" hidden>Every answer so far is a rejection.</span></p>
+    <div class="three">
+      <div id="by-source"><h3>By source</h3><div class="rates" data-draw="rates" data-dim="Source" data-source="answer_rates"></div></div>
+      <div id="by-referral"><h3>By referral</h3><div class="rates" data-draw="rates" data-dim="Referral" data-source="answer_rates"></div></div>
+      <div id="by-score"><h3>By fit score</h3><div class="rates" data-draw="rates" data-dim="Fit score" data-source="answer_rates"></div></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card" id="days">
+      <h2>Days from applying to an answer</h2>
+      <div class="rates" data-draw="days" data-source="answer_buckets"></div>
+      <p class="note">Median <b data-draw="median-days" data-source="answer_median">—</b> days, from the applied date to the email that answered. Bars count answered applications.</p>
+    </section>
+    <section class="card" id="outreach-replies">
+      <h2>Outreach replies by contact type</h2>
+      <div class="rates" data-draw="outreach-rates" data-source="outreach_rates"></div>
+      <p class="note">Messages about the search, by who they went to; a reply is any answer.</p>
+    </section>
+  </div>
+
+  <section class="card" id="applications">
+    <h2>Other applications</h2>
+    <details class="more" id="waiting">
+      <summary>Waiting, applied under 14 days ago <span class="c">(<span data-draw="c-waiting" data-source="summary" data-field="waiting" data-row="0">—</span>)</span></summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Applications waiting under 14 days">
+        <table data-source="applied_list" data-row-key="id">
+          <thead><tr><th scope="col" data-field="company">Company and role</th><th scope="col" class="num" data-field="days">Days</th><th scope="col" data-field="next_step">Next step</th></tr></thead>
+          <tbody data-draw="waiting-rows"></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="more" id="rejected">
+      <summary>Rejected <span class="c">(<span data-draw="c-rejected" data-source="summary" data-field="rejected" data-row="0">—</span>)</span></summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Rejected applications">
+        <table data-source="applied_list" data-row-key="id">
+          <thead><tr><th scope="col" data-field="company">Company and role</th><th scope="col" data-field="applied_date">Applied</th><th scope="col" class="num" data-field="answer_days">Days to answer</th></tr></thead>
+          <tbody data-draw="rejected-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</div>
+
+<script>
+  window.jp = {
+    num: (v) => (v === null || v === undefined || v === '' ? null : +v),
+    day: d3.utcParse('%Y-%m-%d'),
+    fmtDay: d3.utcFormat('%b %-d'),
+    todayUTC: () => { const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); },
+    monday: (d) => { const x = new Date(d); const wd = x.getUTCDay(); x.setUTCDate(x.getUTCDate() - wd); return x; },
+    responded: ['screen', 'interview', 'offer', 'rejected'],
+    sentStages: ['applied', 'screen', 'interview', 'offer', 'rejected'],
+    cap: (s) => { const t = String(s || '').replace(/_/g, ' '); return t ? t[0].toUpperCase() + t.slice(1) : ''; },
+  };
+
+  dash.calc('summary', {
+    title: 'Pipeline totals',
+    description: 'Counts of applications, answers, outreach replies and follow-ups, from the roles and outreach lists.',
+    inputs: ['roles', 'outreach'],
+    fn: (roles, outreach) => {
+      const today = jp.todayUTC(), mon = jp.monday(today);
+      const applied = roles.filter((r) => r.applied_date && jp.sentStages.includes(r.stage));
+      const open = roles.filter((r) => r.stage === 'applied' && r.applied_date);
+      const due = open.filter((r) => (today - jp.day(r.applied_date)) / 864e5 >= 14).length;
+      const waitingOut = outreach.filter((o) => o.replied !== 'yes');
+      return [{
+        applied: applied.length,
+        applied_this_week: applied.filter((r) => jp.day(r.applied_date) >= mon).length,
+        prepared: roles.filter((r) => r.stage === 'prepared').length,
+        follow_up_due: due,
+        waiting: open.length - due,
+        rejected: applied.filter((r) => r.stage === 'rejected').length,
+        answered: applied.filter((r) => jp.responded.includes(r.stage)).length,
+        seen: roles.length,
+        evaluated: roles.filter((r) => r.stage !== 'screened_out').length,
+        interviews: roles.filter((r) => ['screen', 'interview', 'offer'].includes(r.stage)).length,
+        messages: outreach.length,
+        replies: outreach.filter((o) => o.replied === 'yes').length,
+        outreach_waiting: waitingOut.length,
+        outreach_older: waitingOut.filter((o) => o.sent_date && (today - jp.day(o.sent_date)) / 864e5 > 30).length,
+      }];
+    },
+  });
+
+  dash.calc('weekly', {
+    title: 'Applications per week',
+    description: 'Submitted applications grouped by the Sunday their week starts on, for the last 12 weeks at most.',
+    inputs: ['roles'],
+    fn: (roles) => {
+      const dates = roles.filter((r) => r.applied_date).map((r) => jp.day(r.applied_date)).filter(Boolean);
+      if (!dates.length) return [];
+      const start = jp.monday(d3.min(dates)), end = jp.monday(jp.todayUTC());
+      const out = [];
+      for (let w = new Date(start); w <= end; w.setUTCDate(w.getUTCDate() + 7)) {
+        const next = new Date(w); next.setUTCDate(next.getUTCDate() + 7);
+        out.push({ week: d3.utcFormat('%Y-%m-%d')(w), applied: dates.filter((d) => d >= w && d < next).length });
+      }
+      return out.slice(-12);
+    },
+  });
+
+  dash.calc('funnel', {
+    title: 'Pipeline funnel',
+    description: 'How many roles reached each step, from scored against the profile to a screen or interview.',
+    inputs: ['roles'],
+    fn: (roles) => {
+      const sent = roles.filter((r) => r.applied_date && jp.sentStages.includes(r.stage));
+      return [
+        { step: 'Evaluated', n: roles.filter((r) => r.stage !== 'screened_out').length },
+        { step: 'Package built', n: roles.filter((r) => r.package).length },
+        { step: 'Applied', n: sent.length },
+        { step: 'Heard back', n: sent.filter((r) => jp.responded.includes(r.stage)).length },
+        { step: 'Screen or interview', n: roles.filter((r) => ['screen', 'interview', 'offer'].includes(r.stage)).length },
+      ];
+    },
+  });
+
+  dash.calc('applied_list', {
+    title: 'Applications',
+    description: 'Every submitted application with days since applying, days to its answer, and a follow-up flag at 14 days.',
+    inputs: ['roles'],
+    fn: (roles) => {
+      const today = jp.todayUTC();
+      return roles.filter((r) => r.applied_date && jp.sentStages.includes(r.stage))
+        .map((r) => {
+          const days = Math.round((today - jp.day(r.applied_date)) / 864e5);
+          const status = r.stage === 'applied' ? (days >= 14 ? 'Follow up' : 'Waiting') : jp.cap(r.stage);
+          const answer_days = r.outcome_date && jp.responded.includes(r.stage) ? Math.round((jp.day(r.outcome_date) - jp.day(r.applied_date)) / 864e5) : null;
+          return { id: r.id, company: r.company, role: r.role, score: jp.num(r.score), applied_date: r.applied_date, days, answer_days, status, referral: r.referral === 'yes' ? 'Yes' : '', next_step: r.next_step || '' };
+        })
+        .sort((a, b) => d3.descending(a.applied_date, b.applied_date));
+    },
+  });
+
+  dash.calc('prepared_list', {
+    title: 'Ready to submit',
+    description: 'Roles with a finished package that has not been sent.',
+    inputs: ['roles'],
+    fn: (roles) => roles.filter((r) => r.stage === 'prepared')
+      .map((r) => ({ id: r.id, company: r.company, role: r.role, score: jp.num(r.score), referral: r.referral === 'yes' ? 'Yes' : '', next_step: r.next_step || '' }))
+      .sort((a, b) => d3.descending(a.score, b.score)),
+  });
+
+  dash.calc('waiting_outreach', {
+    title: 'Outreach awaiting a reply',
+    description: 'Messages sent with no reply recorded, newest first, with days since each was sent.',
+    inputs: ['outreach'],
+    fn: (outreach) => {
+      const today = jp.todayUTC();
+      return outreach.filter((o) => o.replied !== 'yes')
+        .map((o) => ({ id: o.id, sent_date: o.sent_date, age: o.sent_date ? Math.round((today - jp.day(o.sent_date)) / 864e5) : null, contact_type: o.contact_type, company: o.company, purpose: o.purpose, next_step: o.next_step || '' }))
+        .sort((a, b) => d3.descending(a.sent_date, b.sent_date));
+    },
+  });
+
+  const SRC = { sweep: 'Board sweep', direct: 'Company site', linkedin: 'LinkedIn', recruiter: 'Recruiter', referral: 'Referral', builtin: 'Built In', discovery: 'Discovery', email: 'Email alert' };
+  const BANDS = [['90+', 90, 101], ['80-89', 80, 90], ['75-79', 75, 80], ['65-74', 65, 75], ['Under 65', -1, 65]];
+
+  dash.calc('answer_rates', {
+    title: 'Answer rate by source, referral and fit score',
+    description: 'Submitted applications and how many got a screen invitation or a rejection, grouped three ways. With more than 5 sources, those with fewer than 3 applications are combined as Other sources.',
+    inputs: ['roles'],
+    fn: (roles) => {
+      const sent = roles.filter((r) => r.applied_date && jp.sentStages.includes(r.stage));
+      const answered = (r) => jp.responded.includes(r.stage);
+      const row = (dim, group, rs) => ({ dim, group, applied: rs.length, answered: rs.filter(answered).length, rate: rs.length ? Math.round(100 * rs.filter(answered).length / rs.length) : 0 });
+      const out = [];
+      const small = [];
+      const groups = d3.groups(sent, (r) => SRC[r.source] || jp.cap(r.source) || 'Unknown').sort((a, b) => b[1].length - a[1].length);
+      groups.forEach(([g, rs]) => { if (groups.length <= 5 || rs.length >= 3) out.push(row('Source', g, rs)); else small.push(...rs); });
+      if (small.length) out.push(row('Source', 'Other sources', small));
+      out.push(row('Referral', 'Referred', sent.filter((r) => r.referral === 'yes')));
+      out.push(row('Referral', 'Not referred', sent.filter((r) => r.referral !== 'yes')));
+      BANDS.forEach(([g, lo, hi]) => {
+        const rs = sent.filter((r) => jp.num(r.score) !== null && jp.num(r.score) >= lo && jp.num(r.score) < hi);
+        if (rs.length) out.push(row('Fit score', g, rs));
+      });
+      const un = sent.filter((r) => jp.num(r.score) === null);
+      if (un.length) out.push(row('Fit score', 'Unscored', un));
+      return out;
+    },
+  });
+
+  dash.calc('answer_days', {
+    title: 'Days to an answer',
+    description: 'For each answered application, days from the applied date to the outcome date, fastest first.',
+    inputs: ['roles'],
+    fn: (roles) => roles.filter((r) => r.applied_date && r.outcome_date && jp.responded.includes(r.stage))
+      .map((r) => ({ id: r.id, company: r.company, role: r.role, stage: r.stage, days: Math.round((jp.day(r.outcome_date) - jp.day(r.applied_date)) / 864e5) }))
+      .sort((a, b) => d3.ascending(a.days, b.days)),
+  });
+
+  dash.calc('answer_buckets', {
+    title: 'Answered applications by days to the answer',
+    description: 'Answered applications counted in four ranges of days from applying to the answer.',
+    inputs: ['answer_days'],
+    fn: (answerDays) => [['0 to 5 days', 0, 5], ['6 to 10 days', 6, 10], ['11 to 20 days', 11, 20], ['21 days or more', 21, Infinity]]
+      .map(([group, lo, hi]) => ({ group, n: answerDays.filter((r) => r.days >= lo && r.days <= hi).length })),
+  });
+
+  dash.calc('answer_median', {
+    title: 'Median days to an answer',
+    description: 'The middle value of days from applying to an answer, across answered applications.',
+    inputs: ['answer_days'],
+    fn: (answerDays) => (answerDays.length ? d3.median(answerDays, (r) => r.days) : null),
+  });
+
+  dash.calc('outreach_rates', {
+    title: 'Outreach reply rate by contact type',
+    description: 'Messages sent and replies received, grouped by the kind of contact.',
+    inputs: ['outreach'],
+    fn: (outreach) => d3.groups(outreach, (o) => o.contact_type || 'other')
+      .map(([g, os]) => ({ group: jp.cap(g), sent: os.length, replied: os.filter((o) => o.replied === 'yes').length, rate: Math.round(100 * os.filter((o) => o.replied === 'yes').length / os.length) }))
+      .sort((a, b) => b.sent - a.sent),
+  });
+</script>
+
+<script>
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
+  const markd = (e, src, field, i) => { e.setAttribute('data-source', src); e.setAttribute('data-field', field); e.setAttribute('data-row', String(i)); return e; };
+  const failed = (el, d) => { if (d.status === 'error') { el.textContent = 'Failed to load'; return true; } if (d.status !== 'ok' || !d.data) { el.textContent = '—'; return true; } return false; };
+
+  const one = (field) => (el) => {
+    const s = dash.data('summary');
+    el.textContent = s.status === 'ok' && s.data && s.data[0] ? d3.format(',')(s.data[0][field]) : '—';
+  };
+  [['applied', 'applied'], ['answered', 'answered'], ['interviews', 'interviews'], ['replies', 'replies'], ['sent', 'messages'], ['seen', 'seen'],
+   ['t-due', 'follow_up_due'], ['t-prepared', 'prepared'], ['t-out', 'outreach_waiting'], ['t-week', 'applied_this_week'],
+   ['c-older', 'outreach_older'], ['c-waiting', 'waiting'], ['c-rejected', 'rejected']]
+    .forEach(([name, field]) => dash.draw(name, one(field)));
+
+  // Show or hide whole parts by what the totals say; drawings cannot unhide themselves.
+  dash.onData(() => {
+    const s = dash.data('summary');
+    const ok = s.status === 'ok' && s.data && s.data[0];
+    const v = ok ? s.data[0] : {};
+    const each = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+    each('.jp .tile.due', (e) => e.classList.toggle('on', !!ok && v.follow_up_due > 0));
+    each('#active', (e) => { e.hidden = !(ok && v.interviews > 0); });
+    each('#ready-empty', (e) => { e.hidden = !(ok && v.prepared === 0); });
+    each('#ready-table', (e) => { e.hidden = !!ok && v.prepared === 0; });
+    each('#all-rej', (e) => { e.hidden = !(ok && v.answered > 0 && v.interviews === 0); });
+  });
+
+  dash.draw('weekchart', (el) => {
+    const w = dash.data('weekly');
+    el.replaceChildren();
+    if (w.status === 'error') { el.textContent = 'Failed to load'; return; }
+    if (w.status !== 'ok' || !w.data || !w.data.length) { el.textContent = '—'; return; }
+    const rows = w.data, W = Math.max(260, el.clientWidth), H = 200, m = { t: 20, r: 8, b: 26, l: 8 };
+    const x = d3.scaleBand().domain(rows.map((r) => r.week)).range([m.l, W - m.r]).padding(0.25);
+    const y = d3.scaleLinear().domain([0, Math.max(1, d3.max(rows, (r) => r.applied))]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Applications submitted per week: ' + rows.map((r) => `${jp.fmtDay(jp.day(r.week))} ${r.applied}`).join(', '));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    const g = svg.selectAll('g.b').data(rows).join('g').attr('class', 'b');
+    g.append('rect').attr('x', (r) => x(r.week)).attr('width', x.bandwidth()).attr('y', (r) => y(r.applied)).attr('height', (r) => y(0) - y(r.applied))
+      .attr('rx', 2).style('fill', (r, i) => (i === rows.length - 1 ? 'var(--cds-chart-muted)' : dash.colors[0]));
+    g.append('text').attr('class', 'val').attr('x', (r) => x(r.week) + x.bandwidth() / 2).attr('y', (r) => y(r.applied) - 5).attr('text-anchor', 'middle').text((r) => r.applied);
+    const step = Math.ceil(rows.length / Math.max(1, Math.floor(W / 70)));
+    g.append('text').attr('x', (r) => x(r.week) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle')
+      .text((r, i) => ((rows.length - 1 - i) % step === 0 ? jp.fmtDay(jp.day(r.week)) : ''));
+    g.append('rect').attr('x', (r) => x(r.week)).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => {
+        const [px, py] = d3.pointer(ev, el);
+        tip.style('display', null).text(`Week of ${jp.fmtDay(jp.day(r.week))}: ${r.applied} applied`)
+          .style('left', Math.max(0, Math.min(px + 10, el.clientWidth - 180)) + 'px').style('top', Math.max(0, py - 30) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+
+  // One row of label, bar on a track, and value; used by every bar list.
+  const barRow = (el, label, frac, color, valueParts) => {
+    const row = mk('div', 'rrow');
+    const track = mk('div', 'track'); const bar = mk('div', 'bar');
+    bar.style.width = Math.max(0, Math.min(100, frac * 100)) + '%'; bar.style.background = color; track.append(bar);
+    if (!frac) bar.style.display = 'none';
+    const val = mk('span', 'val'); val.append(...valueParts);
+    row.append(mk('span', 'lab', label), track, val); el.append(row);
+  };
+
+  dash.draw('funnel', (el) => {
+    const f = dash.data('funnel');
+    el.replaceChildren();
+    if (failed(el, f)) return;
+    const max = Math.max(1, d3.max(f.data, (r) => r.n));
+    f.data.forEach((r, i) => barRow(el, r.step, r.n / max, dash.colors[0], [markd(mk('span', '', d3.format(',')(r.n)), 'funnel', 'n', i)]));
+  });
+
+  dash.draw('rates', (el) => {
+    const d = dash.data('answer_rates');
+    el.replaceChildren();
+    if (failed(el, d)) return;
+    const dim = el.getAttribute('data-dim');
+    d.data.forEach((r, i) => {
+      if (r.dim !== dim) return;
+      barRow(el, r.group, r.rate / 100, dash.colors[0], [markd(mk('span', '', r.answered), 'answer_rates', 'answered', i), mk('span', 'm', ' of '), markd(mk('span', '', r.applied), 'answer_rates', 'applied', i), mk('span', 'm', ' · '), markd(mk('span', '', r.rate), 'answer_rates', 'rate', i), mk('span', 'm', '%')]);
+    });
+  });
+
+  dash.draw('days', (el) => {
+    const d = dash.data('answer_buckets');
+    el.replaceChildren();
+    if (failed(el, d)) return;
+    const max = d3.max(d.data, (r) => r.n);
+    if (!max) { el.textContent = 'No answers yet'; return; }
+    d.data.forEach((r, i) => barRow(el, r.group, r.n / max, dash.colors[0], [markd(mk('span', '', r.n), 'answer_buckets', 'n', i)]));
+  });
+
+  dash.draw('median-days', (el) => {
+    const d = dash.data('answer_median');
+    el.textContent = d.status === 'ok' && d.data !== null && d.data !== undefined ? d3.format(',.1~f')(d.data) : '—';
+  });
+
+  dash.draw('outreach-rates', (el) => {
+    const d = dash.data('outreach_rates');
+    el.replaceChildren();
+    if (failed(el, d)) return;
+    d.data.forEach((r, i) => barRow(el, r.group, r.rate / 100, dash.colors[1] || dash.colors[0], [markd(mk('span', '', r.replied), 'outreach_rates', 'replied', i), mk('span', 'm', ' of '), markd(mk('span', '', r.sent), 'outreach_rates', 'sent', i), mk('span', 'm', ' · '), markd(mk('span', '', r.rate), 'outreach_rates', 'rate', i), mk('span', 'm', '%')]));
+  });
+
+  // Tables. Each column is [field, class, optional cell writer]; keep and sort pick this table's rows.
+  const tableDraw = (id, cols, keep, sort) => (tb) => {
+    const d = dash.data(id);
+    tb.replaceChildren();
+    const msg = (t) => { const td = tb.insertRow().insertCell(); td.colSpan = cols.length; td.className = 'msg'; td.textContent = t; };
+    if (d.status === 'error') { msg('Failed to load'); return; }
+    if (d.status !== 'ok' || !d.data) { msg(d.status === 'loading' ? 'Loading' : '—'); return; }
+    let rows = keep ? d.data.filter(keep) : d.data.slice();
+    if (sort) rows = rows.slice().sort(sort);
+    if (!rows.length) { msg('None right now'); return; }
+    rows.forEach((r) => {
+      const tr = tb.insertRow(); tr.setAttribute('data-key', encodeURIComponent(r.id));
+      cols.forEach(([f, cls, write]) => {
+        const td = tr.insertCell();
+        if (cls) td.className = cls;
+        if (write) write(td, r); else td.textContent = r[f] === null || r[f] === undefined ? '' : r[f];
+      });
+    });
+  };
+  const dateCell = (f) => (td, r) => { td.textContent = r[f] ? jp.fmtDay(jp.day(r[f])) : ''; };
+  const roleCell = (src) => (td, r) => {
+    const sub = mk('span', 'sub'); sub.append(r.role || '');
+    if (r.score !== null && r.score !== undefined) {
+      const s = mk('span', '', r.score);
+      s.setAttribute('data-source', src); s.setAttribute('data-field', 'score'); s.setAttribute('data-where', 'id=' + encodeURIComponent(r.id));
+      sub.append(' · Fit ', s);
+    }
+    if (r.referral) sub.append(' · ', mk('span', 'tag', 'Referral'));
+    td.append(mk('span', 'co', r.company), sub);
+  };
+  const contactCell = (td, r) => {
+    const type = jp.cap(r.contact_type);
+    td.append(mk('span', 'co', r.company || type));
+    if (r.company && type) td.append(mk('span', 'sub', type));
+  };
+  const stageCell = (td, r) => { td.append(mk('span', 'tag good', r.status)); };
+
+  const who = ['company', 'who', roleCell('applied_list')];
+  const byDays = (a, b) => d3.descending(a.days, b.days);
+  dash.draw('active-rows', tableDraw('applied_list', [who, ['status', '', stageCell], ['next_step', 'long']], (r) => !['Follow up', 'Waiting', 'Rejected'].includes(r.status)));
+  dash.draw('follow-rows', tableDraw('applied_list', [who, ['days', 'num'], ['next_step', 'long']], (r) => r.status === 'Follow up', byDays));
+  dash.draw('waiting-rows', tableDraw('applied_list', [who, ['days', 'num'], ['next_step', 'long']], (r) => r.status === 'Waiting', byDays));
+  dash.draw('rejected-rows', tableDraw('applied_list', [who, ['applied_date', 'date', dateCell('applied_date')], ['answer_days', 'num']], (r) => r.status === 'Rejected'));
+  dash.draw('prepared-rows', tableDraw('prepared_list', [['company', 'who', roleCell('prepared_list')], ['next_step', 'long']]));
+  const outCols = [['sent_date', 'date', dateCell('sent_date')], ['company', 'who', contactCell], ['purpose', 'long'], ['next_step', 'long']];
+  dash.draw('outreach-rows', tableDraw('waiting_outreach', outCols, (r) => r.age === null || r.age <= 30));
+  dash.draw('outreach-old-rows', tableDraw('waiting_outreach', outCols, (r) => r.age !== null && r.age > 30));
+</script>

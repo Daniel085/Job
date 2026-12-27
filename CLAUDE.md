@@ -562,6 +562,7 @@ Proceed with these updates? (Yes/No)
 - `interview-coach` - Mock interview for one package (recruiter screen, hiring manager, or the skills round the field uses), one question at a time, each answer checked against Profile.md for numbers and verbs; notes to `interviews/{company-role}-coach-{date}.md`. Never writes an answer or supplies a number.
 - `company-brief <company>` - One page before outreach or an interview: open roles and trend from the snapshots, dated and sourced news, contacts from `network/`, questions to ask. Writes `network/brief-{company}.md`.
 - `posting-brief` - For roles scored 60 to 74: the posting's bar requirement by requirement against Profile.md, words to mirror, gaps, questions, and a build-or-pass recommendation. Writes `jobs/briefs/{company-role}.md`; never changes the score.
+- `pipeline-dashboard` - Build or refresh a private claude.ai dashboard from `jobs/pipeline.csv` and `jobs/outreach.csv`: follow-ups due, packages ready, outreach awaiting a reply, the funnel, and answer rates. The page is `templates/dashboard.html`. Needs the claude.ai artifacts connector; no names on the dashboard.
 - `profile-check` - Quarterly: the live LinkedIn profile side by side with Profile.md (stale, stronger than the record, not on the record, missing). Writes `jobs/profile-check-{date}.md`. Desktop app only; never edits LinkedIn.
 
 ### Network and outreach (`network/`, `outreach/`)
@@ -577,7 +578,7 @@ Proceed with these updates? (Yes/No)
 - `Seed-Jobs.md` - Seed jobs, extracted patterns, and the log of sweep re-runs
 - `descriptions/` - Saved job descriptions (`generic-api-pm.md` is a reference example, a product-management posting)
 - `snapshots/YYYY-MM-DD.json` - Written by every `sweep-boards.py` run: matching postings plus each board's status. Inputs to `hiring-signals.py`, `pay-bands.py`, and `gap-study.py`
-- `pipeline.csv`, `outreach.csv` - Optional one-row-per-role and one-row-per-message counts for `funnel.py` and `pay-bands.py`; names stay in `outreach/log.md`
+- `pipeline.csv`, `outreach.csv` - Optional one-row-per-role and one-row-per-message counts for `funnel.py`, `pay-bands.py`, and the `pipeline-dashboard` skill; names stay in `outreach/log.md`
 - `briefs/` - Posting briefs; `gap-study.md` - the monthly study list; `profile-check-{date}.md` - LinkedIn profile checks
 
 ### Templates and Examples

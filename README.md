@@ -325,6 +325,7 @@ Skills are instruction sets Claude loads when a task calls for them. The browser
 | `interview-coach` | "Mock interview for X" | Recruiter screen, hiring manager, or the skills round your field uses, one question at a time, each answer checked against `Profile.md` | Write your answer or supply a number |
 | `company-brief` | "Brief me on X" | One page: open roles and trend, dated news, your contacts, questions to ask, in `network/brief-<company>.md` | State a fact without a source and date |
 | `posting-brief` | "Is X worth applying to?" | For a role scored 60 to 74: the bar requirement by requirement, words to mirror, gaps, and a recommendation | Change the score |
+| `pipeline-dashboard` | "Build my dashboard" | A private claude.ai dashboard from `pipeline.csv` and `outreach.csv`: what to follow up, what is ready, the funnel, answer rates | Put a person's name on it, or share it |
 | `profile-check` | "Check my LinkedIn profile" | Your live profile side by side with `Profile.md`: stale, unsupported, missing | Edit LinkedIn |
 
 ### Form filling
@@ -462,7 +463,8 @@ scripts/
   settings.json              runs the schedule reminder when a session starts
   launch.json                attaches the desktop browser pane to the review page
   skills/                    linkedin-search, network-leads, resume-interview, ats-apply, workday-apply,
-                             interview-coach, company-brief, posting-brief, profile-check
+                             interview-coach, company-brief, posting-brief, profile-check,
+                             pipeline-dashboard
 
 docs/                        method and workflow guides
 ```
