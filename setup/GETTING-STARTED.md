@@ -119,7 +119,9 @@ Claude reports what it found and asks which roles to package.
 
 > Build the [Company] [Role] package.
 
-Claude writes four files into `applications/<company-role>/`: a resume tailored from your base, a one-page cover letter, an application checklist with the form fields filled in from your profile, and `claims.json`, the list of everything inferred, combined, or newly worded, with the exact text and where it appears.
+Claude first shares the job description, says how your record lines up with it, and asks what you would add: experience it did not list, what to lead with, why this company. Answer in a sentence or two, or say "go ahead." Your answer shapes everything that follows.
+
+Then Claude writes four files into `applications/<company-role>/`: a resume tailored from your base, a one-page cover letter, an application checklist with the form fields filled in from your profile, and `claims.json`, the list of everything inferred, combined, or newly worded, with the exact text and where it appears.
 
 Review the claims on the review page. Ask Claude to start it ("open the claims review"), or run it yourself:
 

@@ -183,7 +183,7 @@ Open http://127.0.0.1:8765. Pick a package and you will see its resume and lette
    > Help me set up this job search repository. I've placed my resume and LinkedIn profile in setup/inputs/.
 4. Claude drafts `Profile.md`, asks about the titles you want, pay, location, priorities, seniority, and whether you have formally managed people, and shows you the draft. Correct it until it is right.
 5. Give it your seed postings. It shows you the pattern it found and the titles it will search for, and on your yes saves them to `jobs/target-roles.json` and searches.
-6. Pick a role and say "Build the [Company] [Role] package."
+6. Pick a role and say "Build the [Company] [Role] package." Claude shares the job description first and asks what you would add, then builds.
 
 [`setup/GETTING-STARTED.md`](setup/GETTING-STARTED.md) has every step with the exact prompts and timings.
 

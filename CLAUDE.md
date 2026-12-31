@@ -59,7 +59,7 @@ When adding jobs to `jobs/Similar-Job-Postings.md`, always read the complete `Pr
 All resume HTML files follow a 2-page print-optimized format with CSS page breaks. When creating new tailored resumes:
 
 1. Read `applications/generic/resume-designed.html` as the base template (the user builds it once from one of the two example resumes: `examples/applications/northwind-platform-pm/` for a long record, `examples/applications/alder-creek-accounting-manager/` for a shorter one with a tools section)
-2. Read target job requirements from `jobs/descriptions/` or the job posting URL
+2. Share the posting and get the user's input first ("Share the Posting Before Building"), then read the job requirements from `jobs/descriptions/`
 3. Read `Profile.md` for relevant experience matching job requirements
 4. Read `docs/Writing-Style.md` and run `python3 -I scripts/style-examples.py` to see the user's latest wording edits. Then customize the summary and bullets to the posting, to this formula:
    - Every bullet opens with a true past-tense verb at the weakest tier the evidence supports, carries one accomplishment in about 20 words, and ends on the result where Profile.md has one. Never invent a number.
@@ -395,7 +395,7 @@ Found [X] jobs matching your criteria:
 
 All jobs saved to /jobs/Similar-Job-Postings.md
 
-Ready to create tailored resumes for top matches? (Yes/No)
+Which of these should we look at first? I will share the job description and ask for your input before I build anything.
 ```
 
 **Edge Cases:**
@@ -403,9 +403,24 @@ Ready to create tailored resumes for top matches? (Yes/No)
 - If >30 jobs found: Consider if patterns were too broad, offer to narrow
 - If fit scores all <80: May indicate seed jobs don't align well with Profile.md - review gaps
 
+### Share the Posting Before Building
+
+Before writing any resume or letter text for a scored role, at any score, show the user the job description and ask what they would bring to it. They know things about their own work that `Profile.md` does not, and the posting is what brings them to mind. Asking to build a package starts this step; it does not skip it.
+
+1. **Check the posting is still open** and save its full text to `jobs/descriptions/{Company}-{Role}.md`, with the link, posted date, location, and pay at the top. If it cannot be read in full, say what is missing and ask the user to paste it.
+2. **Share it:** a link to the saved file and one to the live posting, so the user can read the employer's own words. Then, in the reply:
+   - what the job is, in two or three plain sentences;
+   - the fit score, with the main strengths and gaps;
+   - each main requirement marked backed, thin, or absent in `Profile.md` (reuse the posting brief if there is one);
+   - what the resume and letter would lead with, and how the letter would handle the biggest gap.
+3. **Ask, in one message:** What stands out to you in this posting? What have you done that fits it and is not in what I listed? Is there anything you would lead with, leave out, or say differently? Why this company?
+4. **Wait for the answer.** "Go ahead" is enough. For several roles at once, share them all, one block each, and build each one only after its answer.
+5. **Use it.** Write the answer in the package's `application-checklist.md` under "Your input", with the date. New facts follow "Dynamic Profile Updates": show the `Profile.md` edit and get a yes first. New wording is still a claim to confirm, and the attribution rules still apply. If the answer changes what the score rests on, offer to re-score.
+
 ### Creating Tailored Application Materials
 
 ```bash
+# 0. Share the job description and get the user's input ("Share the Posting Before Building" above)
 # 1. Read Profile.md and the target job description
 # 2. Create applications/{company-role}/resume-{company-role}.html from applications/generic/resume-designed.html
 # 3. Create applications/{company-role}/cover-letter-{company-role}.md
@@ -648,6 +663,7 @@ When the user provides a job posting URL or description:
 5. **Add to jobs/Similar-Job-Postings.md** - Full entry at 75 or above, below-threshold row otherwise, in score-sorted order
 6. **Update "Last Updated" date** at top of file
 7. **Save the full description** to jobs/descriptions/ when a package is likely
+8. **Before any package, share the posting and ask for input** - See "Share the Posting Before Building"
 
 ## Notes
 
